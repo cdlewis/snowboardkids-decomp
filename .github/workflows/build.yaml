@@ -7,7 +7,8 @@ on:
 jobs:
   build:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'push' }}
-    runs-on: ubuntu-latest
+    # Ubuntu 26.04 does not provide binutils-mips-linux-gnu.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
