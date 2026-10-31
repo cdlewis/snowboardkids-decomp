@@ -1035,125 +1035,53 @@ void initCharacterSelectCoursePreviewFrame(CharacterSelectCourseWidgetActor *arg
 }
 
 void drawCharacterSelectCoursePreviewPanel1(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    s32 shouldDraw;
-#endif
     s32 i;
-#if defined(VERSION_JP)
     for (i = 0; i < 16; i++) {
-#else
-    s32 tileOffset;
-    s32 offset;
 
-    tileOffset = 0;
-    shouldDraw = 1;
-    for (i = 0; i < 16; i++, tileOffset++) {
-#endif
         drawMenuSpriteTileClipped(
-#if defined(VERSION_JP)
             arg0->x + ((i & 3) << 5),
             arg0->y + ((i / 4) << 5),
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
-#else
-            (s16)(arg0->x + ((i & 3) << 5)),
-            (s16)(arg0->y + ((i / 4) << 5)),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileOffset],
-#endif
+            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     for (i = 0; i < 2; i++) {
         drawMenuSpriteTileClipped(
             arg0->x + 0x80,
             arg0->y + i * 0x40,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
             arg0->y + 0x80,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
-        getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-        gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
-        0,
-        0x100,
-        gMenuViewportWidth / 2,
-        gMenuViewportHeight / 2 - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
-        );
-    }
-
-#if defined(VERSION_US)
-    if (shouldDraw) {
-        tileOffset = 0;
-        i = 0x80;
-    }
-    offset = 0;
-    do {
-        drawMenuSpriteTileClipped(
-            (s16)(arg0->x + 0x80),
-            (s16)(arg0->y + offset),
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        drawMenuSpriteTileClipped(
-            (s16)(arg0->x + offset),
-            (s16)(arg0->y + 0x80),
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        i = 0x80;
-        offset += 0x40;
-        tileOffset++;
-    } while (offset != i);
-    i++;
-    i--;
-#endif
-
-#if defined(VERSION_US)
-    drawMenuSpriteTileClipped(
-        (s16)(arg0->x + 0x80),
-        (s16)(arg0->y + 0x80),
         getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-        0xA0,
-        0x49
+        MENU_CLIP_HALF_WIDTH,
+        MENU_CLIP_HALF_HEIGHT - 0x2F
     );
 }
-#endif
 
 void updateCharacterSelectCoursePreviewPanel1(CharacterSelectCourseWidgetActor *arg0) {
     int state;
@@ -1234,113 +1162,42 @@ void initCharacterSelectCoursePreviewPanel1(CharacterSelectCourseWidgetActor *ar
 }
 
 void drawCharacterSelectCoursePreviewPanel2(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    s32 shouldDraw;
-#endif
     s32 i;
-#if defined(VERSION_JP)
     for (i = 0; i < 16; i++) {
-#else
-    s32 tileOffset;
-    s32 offset;
 
-    tileOffset = 0;
-    shouldDraw = 1;
-    for (i = 0; i < 16; i++, tileOffset++) {
-#endif
         drawMenuSpriteTileClipped(
-#if defined(VERSION_JP)
             arg0->x + ((i & 3) * 32),
             arg0->y + ((i / 4) * 32),
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
-#else
-            arg0->x + ((i & 3) << 5),
-            arg0->y + ((i / 4) << 5),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileOffset],
-#endif
+            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     for (i = 0; i < 2; i++) {
         drawMenuSpriteTileClipped(
             arg0->x + 0x80,
             arg0->y + i * 0x40,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
             arg0->y + 0x80,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
-    drawMenuSpriteTileClipped(
-        arg0->x + 0x80,
-        arg0->y + 0x80,
-        getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-        gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
-        0,
-        0x100,
-        gMenuViewportWidth / 2,
-        gMenuViewportHeight / 2 - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
-        );
-    }
-
-#if defined(VERSION_US)
-    if (shouldDraw) {
-        tileOffset = 0;
-        i = 0x80;
-    }
-    offset = 0;
-    do {
-        drawMenuSpriteTileClipped(
-            arg0->x + 0x80,
-            arg0->y + offset,
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        drawMenuSpriteTileClipped(
-            arg0->x + offset,
-            arg0->y + 0x80,
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        i = 0x80;
-        offset += 0x40;
-        tileOffset++;
-    } while (offset != i);
-    i++;
-    i--;
-#endif
-
-#if defined(VERSION_US)
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
@@ -1348,11 +1205,10 @@ void drawCharacterSelectCoursePreviewPanel2(CharacterSelectCourseWidgetActor *ar
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-        0xA0,
-        0x49
+        MENU_CLIP_HALF_WIDTH,
+        MENU_CLIP_HALF_HEIGHT - 0x2F
     );
 }
-#endif
 
 void updateCharacterSelectCoursePreviewPanel2(CharacterSelectCourseWidgetActor *arg0) {
     int state;
@@ -1442,13 +1298,8 @@ void drawCharacterSelectCoursePreviewPanel3(CharacterSelectCourseWidgetActor *ar
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT)-0x2F
         );
     }
 
@@ -1461,13 +1312,8 @@ void drawCharacterSelectCoursePreviewPanel3(CharacterSelectCourseWidgetActor *ar
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT)-0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
@@ -1476,13 +1322,8 @@ void drawCharacterSelectCoursePreviewPanel3(CharacterSelectCourseWidgetActor *ar
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT)-0x2F
         );
         tileOffset++;
     }
@@ -1494,13 +1335,8 @@ void drawCharacterSelectCoursePreviewPanel3(CharacterSelectCourseWidgetActor *ar
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT)-0x2F
     );
 }
 
@@ -1580,125 +1416,53 @@ void initCharacterSelectCoursePreviewPanel3(CharacterSelectCourseWidgetActor *ar
 }
 
 void drawCharacterSelectCoursePreviewPanel4(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    s32 shouldDraw;
-#endif
     s32 i;
-#if defined(VERSION_JP)
     for (i = 0; i < 16; i++) {
-#else
-    s32 tileOffset;
-    s32 offset;
 
-    tileOffset = 0;
-    shouldDraw = 1;
-    for (i = 0; i < 16; i++, tileOffset++) {
-#endif
         drawMenuSpriteTileClipped(
-#if defined(VERSION_JP)
             arg0->x + ((i & 3) * 32),
             arg0->y + ((i / 4) * 32),
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
-#else
-            (s16)(arg0->x + ((i & 3) << 5)),
-            (s16)(arg0->y + ((i / 4) << 5)),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileOffset],
-#endif
+            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     for (i = 0; i < 2; i++) {
         drawMenuSpriteTileClipped(
             arg0->x + 0x80,
             arg0->y + i * 0x40,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
             arg0->y + 0x80,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
-        getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-        gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
-        0,
-        0x100,
-        gMenuViewportWidth / 2,
-        gMenuViewportHeight / 2 - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
-        );
-    }
-
-#if defined(VERSION_US)
-    if (shouldDraw) {
-        tileOffset = 0;
-        i = 0x80;
-    }
-    offset = 0;
-    do {
-        drawMenuSpriteTileClipped(
-            (s16)(arg0->x + 0x80),
-            (s16)(arg0->y + offset),
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        drawMenuSpriteTileClipped(
-            (s16)(arg0->x + offset),
-            (s16)(arg0->y + 0x80),
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        i = 0x80;
-        offset += 0x40;
-        tileOffset++;
-    } while (offset != i);
-    i++;
-    i--;
-#endif
-
-#if defined(VERSION_US)
-    drawMenuSpriteTileClipped(
-        (s16)(arg0->x + 0x80),
-        (s16)(arg0->y + 0x80),
         getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-        0xA0,
-        0x49
+        MENU_CLIP_HALF_WIDTH,
+        MENU_CLIP_HALF_HEIGHT - 0x2F
     );
 }
-#endif
 
 void updateCharacterSelectCoursePreviewPanel4(CharacterSelectCourseWidgetActor *arg0) {
     int state;
@@ -1776,113 +1540,42 @@ void initCharacterSelectCoursePreviewPanel4(CharacterSelectCourseWidgetActor *ar
 }
 
 void drawCharacterSelectCoursePreviewPanel5(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    s32 shouldDraw;
-#endif
     s32 i;
-#if defined(VERSION_JP)
     for (i = 0; i < 16; i++) {
-#else
-    s32 tileOffset;
-    s32 offset;
 
-    tileOffset = 0;
-    shouldDraw = 1;
-    for (i = 0; i < 16; i++, tileOffset++) {
-#endif
         drawMenuSpriteTileClipped(
-#if defined(VERSION_JP)
             arg0->x + ((i & 3) * 32),
             arg0->y + ((i / 4) * 32),
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
-#else
-            arg0->x + ((i & 3) << 5),
-            arg0->y + ((i / 4) << 5),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileOffset],
-#endif
+            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     for (i = 0; i < 2; i++) {
         drawMenuSpriteTileClipped(
             arg0->x + 0x80,
             arg0->y + i * 0x40,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
             arg0->y + 0x80,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
-    drawMenuSpriteTileClipped(
-        arg0->x + 0x80,
-        arg0->y + 0x80,
-        getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-        gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
-        0,
-        0x100,
-        gMenuViewportWidth / 2,
-        gMenuViewportHeight / 2 - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
-        );
-    }
-
-#if defined(VERSION_US)
-    if (shouldDraw) {
-        tileOffset = 0;
-        i = 0x80;
-    }
-    offset = 0;
-    do {
-        drawMenuSpriteTileClipped(
-            arg0->x + 0x80,
-            arg0->y + offset,
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        drawMenuSpriteTileClipped(
-            arg0->x + offset,
-            arg0->y + 0x80,
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        i = 0x80;
-        offset += 0x40;
-        tileOffset++;
-    } while (offset != i);
-    i++;
-    i--;
-#endif
-
-#if defined(VERSION_US)
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
@@ -1890,11 +1583,10 @@ void drawCharacterSelectCoursePreviewPanel5(CharacterSelectCourseWidgetActor *ar
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-        0xA0,
-        0x49
+        MENU_CLIP_HALF_WIDTH,
+        MENU_CLIP_HALF_HEIGHT - 0x2F
     );
 }
-#endif
 
 void updateCharacterSelectCoursePreviewPanel5(CharacterSelectCourseWidgetActor *arg0) {
     int state;
@@ -1972,125 +1664,53 @@ void initCharacterSelectCoursePreviewPanel5(CharacterSelectCourseWidgetActor *ar
 }
 
 void drawCharacterSelectCoursePreviewPanel6(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    s32 shouldDraw;
-#endif
     s32 i;
-#if defined(VERSION_JP)
     for (i = 0; i < 16; i++) {
-#else
-    s32 tileOffset;
-    s32 offset;
 
-    tileOffset = 0;
-    shouldDraw = 1;
-    for (i = 0; i < 16; i++, tileOffset++) {
-#endif
         drawMenuSpriteTileClipped(
-#if defined(VERSION_JP)
             arg0->x + ((i & 3) * 32),
             arg0->y + ((i / 4) * 32),
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
-#else
-            (s16)(arg0->x + ((i & 3) << 5)),
-            (s16)(arg0->y + ((i / 4) << 5)),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileOffset],
-#endif
+            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     for (i = 0; i < 2; i++) {
         drawMenuSpriteTileClipped(
             arg0->x + 0x80,
             arg0->y + i * 0x40,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
             arg0->y + 0x80,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
-        getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-        gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
-        0,
-        0x100,
-        gMenuViewportWidth / 2,
-        gMenuViewportHeight / 2 - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
-        );
-    }
-
-#if defined(VERSION_US)
-    if (shouldDraw) {
-        tileOffset = 0;
-        i = 0x80;
-    }
-    offset = 0;
-    do {
-        drawMenuSpriteTileClipped(
-            (s16)(arg0->x + 0x80),
-            (s16)(arg0->y + offset),
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        drawMenuSpriteTileClipped(
-            (s16)(arg0->x + offset),
-            (s16)(arg0->y + 0x80),
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        i = 0x80;
-        offset += 0x40;
-        tileOffset++;
-    } while (offset != i);
-    i++;
-    i--;
-#endif
-
-#if defined(VERSION_US)
-    drawMenuSpriteTileClipped(
-        (s16)(arg0->x + 0x80),
-        (s16)(arg0->y + 0x80),
         getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-        0xA0,
-        0x49
+        MENU_CLIP_HALF_WIDTH,
+        MENU_CLIP_HALF_HEIGHT - 0x2F
     );
 }
-#endif
 
 void updateCharacterSelectCoursePreviewPanel6(CharacterSelectCourseWidgetActor *arg0) {
     int state;
@@ -2168,113 +1788,42 @@ void initCharacterSelectCoursePreviewPanel6(CharacterSelectCourseWidgetActor *ar
 }
 
 void drawCharacterSelectCoursePreviewPanel7(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    s32 shouldDraw;
-#endif
     s32 i;
-#if defined(VERSION_JP)
     for (i = 0; i < 16; i++) {
-#else
-    s32 tileOffset;
-    s32 offset;
 
-    tileOffset = 0;
-    shouldDraw = 1;
-    for (i = 0; i < 16; i++, tileOffset++) {
-#endif
         drawMenuSpriteTileClipped(
-#if defined(VERSION_JP)
             arg0->x + ((i & 3) * 32),
             arg0->y + ((i / 4) * 32),
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
-#else
-            arg0->x + ((i & 3) << 5),
-            arg0->y + ((i / 4) << 5),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileOffset],
-#endif
+            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     for (i = 0; i < 2; i++) {
         drawMenuSpriteTileClipped(
             arg0->x + 0x80,
             arg0->y + i * 0x40,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
             arg0->y + 0x80,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
-    drawMenuSpriteTileClipped(
-        arg0->x + 0x80,
-        arg0->y + 0x80,
-        getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-        gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
-        0,
-        0x100,
-        gMenuViewportWidth / 2,
-        gMenuViewportHeight / 2 - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
-        );
-    }
-
-#if defined(VERSION_US)
-    if (shouldDraw) {
-        tileOffset = 0;
-        i = 0x80;
-    }
-    offset = 0;
-    do {
-        drawMenuSpriteTileClipped(
-            arg0->x + 0x80,
-            arg0->y + offset,
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        drawMenuSpriteTileClipped(
-            arg0->x + offset,
-            arg0->y + 0x80,
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        i = 0x80;
-        offset += 0x40;
-        tileOffset++;
-    } while (offset != i);
-    i++;
-    i--;
-#endif
-
-#if defined(VERSION_US)
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
@@ -2282,11 +1831,10 @@ void drawCharacterSelectCoursePreviewPanel7(CharacterSelectCourseWidgetActor *ar
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-        0xA0,
-        0x49
+        MENU_CLIP_HALF_WIDTH,
+        MENU_CLIP_HALF_HEIGHT - 0x2F
     );
 }
-#endif
 
 void updateCharacterSelectCoursePreviewPanel7(CharacterSelectCourseWidgetActor *arg0) {
     int state;
@@ -2364,125 +1912,53 @@ void initCharacterSelectCoursePreviewPanel7(CharacterSelectCourseWidgetActor *ar
 }
 
 void drawCharacterSelectCoursePreviewPanel8(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    s32 shouldDraw;
-#endif
     s32 i;
-#if defined(VERSION_JP)
     for (i = 0; i < 16; i++) {
-#else
-    s32 tileIndex;
-    s32 offset;
 
-    tileIndex = 0;
-    shouldDraw = 1;
-    for (i = 0; i < 16; i++, tileIndex++) {
-#endif
         drawMenuSpriteTileClipped(
-#if defined(VERSION_JP)
             arg0->x + ((i & 3) * 32),
             arg0->y + ((i / 4) * 32),
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
-#else
-            (s16)(arg0->x + ((i & 3) << 5)),
-            (s16)(arg0->y + ((i / 4) << 5)),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileIndex],
-#endif
+            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     for (i = 0; i < 2; i++) {
         drawMenuSpriteTileClipped(
             arg0->x + 0x80,
             arg0->y + i * 0x40,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
             arg0->y + 0x80,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
-        getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-        gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
-        0,
-        0x100,
-        gMenuViewportWidth / 2,
-        gMenuViewportHeight / 2 - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
-        );
-    }
-
-#if defined(VERSION_US)
-    if (shouldDraw) {
-        tileIndex = 0;
-        i = 0x80;
-    }
-    offset = 0;
-    do {
-        drawMenuSpriteTileClipped(
-            (s16)(arg0->x + 0x80),
-            (s16)(arg0->y + offset),
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileIndex],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        drawMenuSpriteTileClipped(
-            (s16)(arg0->x + offset),
-            (s16)(arg0->y + 0x80),
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileIndex],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        i = 0x80;
-        offset += 0x40;
-        tileIndex++;
-    } while (offset != i);
-    i++;
-    i--;
-#endif
-
-#if defined(VERSION_US)
-    drawMenuSpriteTileClipped(
-        (s16)(arg0->x + 0x80),
-        (s16)(arg0->y + 0x80),
         getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-        0xA0,
-        0x49
+        MENU_CLIP_HALF_WIDTH,
+        MENU_CLIP_HALF_HEIGHT - 0x2F
     );
 }
-#endif
 
 void updateCharacterSelectCoursePreviewPanel8(CharacterSelectCourseWidgetActor *arg0) {
     int state;
@@ -2560,113 +2036,42 @@ void initCharacterSelectCoursePreviewPanel8(CharacterSelectCourseWidgetActor *ar
 }
 
 void drawCharacterSelectCoursePreviewPanel9(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    s32 shouldDraw;
-#endif
     s32 i;
-#if defined(VERSION_JP)
     for (i = 0; i < 16; i++) {
-#else
-    s32 tileOffset;
-    s32 offset;
 
-    tileOffset = 0;
-    shouldDraw = 1;
-    for (i = 0; i < 16; i++, tileOffset++) {
-#endif
         drawMenuSpriteTileClipped(
-#if defined(VERSION_JP)
             arg0->x + ((i & 3) * 32),
             arg0->y + ((i / 4) * 32),
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
-#else
-            arg0->x + ((i & 3) << 5),
-            arg0->y + ((i / 4) << 5),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[tileOffset],
-#endif
+            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
     for (i = 0; i < 2; i++) {
         drawMenuSpriteTileClipped(
             arg0->x + 0x80,
             arg0->y + i * 0x40,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
             arg0->y + 0x80,
-            getRelocatableHeapBlockBase(gAssetHandles[0x21]),
+            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
             gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            gMenuViewportHeight / 2 - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            MENU_CLIP_HALF_HEIGHT - 0x2F
         );
     }
-    drawMenuSpriteTileClipped(
-        arg0->x + 0x80,
-        arg0->y + 0x80,
-        getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-        gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
-        0,
-        0x100,
-        gMenuViewportWidth / 2,
-        gMenuViewportHeight / 2 - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
-        );
-    }
-
-#if defined(VERSION_US)
-    if (shouldDraw) {
-        tileOffset = 0;
-        i = 0x80;
-    }
-    offset = 0;
-    do {
-        drawMenuSpriteTileClipped(
-            arg0->x + 0x80,
-            arg0->y + offset,
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].right[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        drawMenuSpriteTileClipped(
-            arg0->x + offset,
-            arg0->y + 0x80,
-            getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].bottom[tileOffset],
-            0,
-            0x100,
-            0xA0,
-            0x49
-        );
-        i = 0x80;
-        offset += 0x40;
-        tileOffset++;
-    } while (offset != i);
-    i++;
-    i--;
-#endif
-
-#if defined(VERSION_US)
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
@@ -2674,11 +2079,10 @@ void drawCharacterSelectCoursePreviewPanel9(CharacterSelectCourseWidgetActor *ar
         gCharacterSelectCoursePreviewFrameTileMaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-        0xA0,
-        0x49
+        MENU_CLIP_HALF_WIDTH,
+        MENU_CLIP_HALF_HEIGHT - 0x2F
     );
 }
-#endif
 
 void updateCharacterSelectCoursePreviewPanel9(CharacterSelectCourseWidgetActor *arg0) {
     int state;
@@ -2764,7 +2168,6 @@ void drawCharacterSelectCourseExitPreviewPanel(CharacterSelectCourseWidgetActor 
 
     tileOffset = 0;
     for (i = 0; i < 16; i++, tileOffset++) {
-#if defined(VERSION_JP)
         drawMenuSpriteTileClipped(
             arg0->x + ((i & 3) << 5),
             arg0->y + ((i / 4) << 5),
@@ -2772,31 +2175,19 @@ void drawCharacterSelectCourseExitPreviewPanel(CharacterSelectCourseWidgetActor 
             gCharacterSelectCoursePreviewFrameTileMaps[10].center[tileOffset],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
-#else
-        drawMenuSpriteTileClipped(arg0->x + ((i & 3) << 5), arg0->y + ((i / 4) << 5), getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-                      gCharacterSelectCoursePreviewFrameTileMaps[10].center[tileOffset], 0, 0x100, 0xA0, 0x49);
-#endif
     }
 
     tileOffset = 0; offset = 0; i = 0x80; do {
         drawMenuSpriteTileClipped(arg0->x + 0x80, arg0->y + offset, getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-#if defined(VERSION_JP)
-                      gCharacterSelectCoursePreviewFrameTileMaps[10].right[tileOffset], 0, 0x100, gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F);
-#else
-                      gCharacterSelectCoursePreviewFrameTileMaps[10].right[tileOffset], 0, 0x100, 0xA0, 0x49);
-#endif
+                      gCharacterSelectCoursePreviewFrameTileMaps[10].right[tileOffset], 0, 0x100, MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F);
         drawMenuSpriteTileClipped(arg0->x + offset, arg0->y + 0x80, getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-#if defined(VERSION_JP)
-                      gCharacterSelectCoursePreviewFrameTileMaps[10].bottom[tileOffset], 0, 0x100, gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F);
+                      gCharacterSelectCoursePreviewFrameTileMaps[10].bottom[tileOffset], 0, 0x100, MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F);
         // clang-format on
-#else
-                      gCharacterSelectCoursePreviewFrameTileMaps[10].bottom[tileOffset], 0, 0x100, 0xA0, 0x49);
-#endif
         i = 0x80;
         offset += 0x40;
         tileOffset++;
@@ -2805,7 +2196,6 @@ void drawCharacterSelectCourseExitPreviewPanel(CharacterSelectCourseWidgetActor 
     i++;
     i--;
 
-#if defined(VERSION_JP)
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
@@ -2813,13 +2203,9 @@ void drawCharacterSelectCourseExitPreviewPanel(CharacterSelectCourseWidgetActor 
         gCharacterSelectCourseExitPreviewCornerTile,
         0,
         0x100,
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
-#else
-    drawMenuSpriteTileClipped(arg0->x + 0x80, arg0->y + 0x80, getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-                  gCharacterSelectCourseExitPreviewCornerTile, 0, 0x100, 0xA0, 0x49);
-#endif
 }
 // clang-format on
 
@@ -3087,15 +2473,9 @@ void initCharacterSelectCourseTitleCursor(CharacterSelectCourseWidgetActor *arg0
 }
 
 void drawCharacterSelectCourseStatsBadge(CharacterSelectCourseWidgetActor *arg0) {
-#if defined(VERSION_US)
-    char pad[8];
-    char buf[4];
-#endif
     s32 temp_v0;
     s32 xOffset;
-#if defined(VERSION_JP)
     char buf[8];
-#endif
     s32 i;
     s32 var_t8;
 
@@ -3113,19 +2493,11 @@ void drawCharacterSelectCourseStatsBadge(CharacterSelectCourseWidgetActor *arg0)
             0
         );
         sprintf(
-#if defined(VERSION_JP)
             buf,
-#else
-            buf - 4,
-#endif
             gCharacterSelectCourseStatsScoreFormat,
             gCharacterSelectCourseStatsScoreValues[gRaceCourseIndex.signedValue]
         );
-#if defined(VERSION_JP)
         drawMenuAsciiText((s16)(arg0->x + 8), (s16)(arg0->y + 0xC), buf, 0, arg0->sprite.index);
-#else
-        drawMenuAsciiText((s16)(arg0->x + 8), (s16)(arg0->y + 0xC), buf - 4, 0, arg0->sprite.index);
-#endif
         drawMenuSpriteWithAlpha(
             (s16)(arg0->x + 0x28),
             (s16)(arg0->y + 0xC),

@@ -372,18 +372,9 @@ void initCharacterSelectConfirmationBanner(CharacterSelectUiBannerActor *arg0) {
 void drawCharacterSelectPlayerPanelFrames(CharacterSelectUiPlayerPanelFrameActor *actor) {
     s32 i;
     u16 alpha;
-#if defined(VERSION_JP)
-    register CharacterSelectUiPlayerPanelFrameActor *panel;
-#else
     CharacterSelectUiPlayerPanelFrameActor *panel;
-#endif
     s32 playerNumber;
-#if defined(VERSION_JP)
-    volatile s32 unusedStackPadding;
-    char text[8];
-#else
     char text[0xC];
-#endif
 
     for (i = 0; i < 4; i++) {
         if ((gPlayerCount - 1) < i) {
@@ -653,8 +644,6 @@ void initCharacterSelectRosterIcons(CharacterSelectUiRosterIconActor *arg0) {
     setCallbackTaskCallback(actor, (CallbackTaskCallback)updateCharacterSelectRosterIcons);
 }
 
-// IDO code generation for this function is sensitive to source line layout.
-// clang-format off
 void drawCharacterSelectPlayerCursorMarkers(CharacterSelectUiPlayerCursorActor *arg0) {
     s32 i;
     s32 j;
@@ -663,11 +652,7 @@ void drawCharacterSelectPlayerCursorMarkers(CharacterSelectUiPlayerCursorActor *
     u16 alpha;
     u16 *tiles;
     RacePlayer *player;
-#if defined(VERSION_US)
-    CharacterSelectUiPlayerCursorActor *actorX;
-#endif
 
-#if defined(VERSION_JP)
     if (arg0->mode != 0) {
         for (i = 0; i < (s32)gPlayerCount; i++) {
             player = &gRacePlayers[i];
@@ -679,79 +664,14 @@ void drawCharacterSelectPlayerCursorMarkers(CharacterSelectUiPlayerCursorActor *
                 alpha = 0x100;
             } else {
                 alpha = arg0->scale;
-#else
-    do { \
-        if (arg0->mode != 0) { \
-            i = 0; \
-            if (((s32)gPlayerCount) > 0) { \
-                player = gRacePlayers; \
-                tiles = gCharacterSelectPlayerMarkerTiles; \
-                actorX = arg0; \
-                do { \
-                    evenMatch = 0; \
-                    oddMatch = 0; \
-                    j = 0; \
-                    if (player->menuState != 0) { \
-                        alpha = 0x100; \
-                    } else { \
-                        alpha = arg0->scale; \
-                    } \
-                    if (((s32)gPlayerCount) > 0) { \
-                        do { \
-                            if ((j != i) && (gCharacterSelectHighlightedRosterIndices[i] == \
-                                             gCharacterSelectHighlightedRosterIndices[j])) { \
-                                if (!(j & 1)) { \
-                                    evenMatch = 1; \
-                                } else { \
-                                    oddMatch = 2; \
-                                } \
-                            } \
-                            j++; \
-                        } while (j < ((s32)gPlayerCount)); \
-                    } \
-                    drawMenuSpriteWithAlpha( \
-                        actorX->x[0], \
-                        arg0->y, \
-                        getRelocatableHeapBlockBase(gAssetHandles[0x21]), \
-                        tiles[evenMatch + oddMatch], \
-                        0x20, \
-                        0x20, \
-                        0, \
-                        alpha, \
-                        0 \
-                    ); \
-                    i++; \
-                    player++; \
-                    tiles += 4; \
-                    actorX = (CharacterSelectUiPlayerCursorActor *)(((u8 *)actorX) + 2); \
-                } while (i < ((s32)gPlayerCount)); \
-            } \
-        } \
-    } while (0);
-#endif
-}
-#if defined(VERSION_JP)
-            if (((s32)gPlayerCount) > 0) {
-                for (;;) {
-                    if ((j != i) &&
-                        (gCharacterSelectHighlightedRosterIndices[i] == gCharacterSelectHighlightedRosterIndices[j])) {
-#endif
-// clang-format on
-
-// IDO code generation for this function is sensitive to source line layout.
-#if defined(VERSION_JP)
-                        for (;;) {
-                            if (!(j & 1)) {
-                                evenMatch = 1;
-                            } else {
-                                oddMatch = 2;
-                            }
-                            break;
-                        }
-                    }
-                    j++;
-                    if (!(j < (s32)gPlayerCount)) {
-                        break;
+            }
+            for (; j < (s32)gPlayerCount; j++) {
+                if ((j != i) &&
+                    (gCharacterSelectHighlightedRosterIndices[i] == gCharacterSelectHighlightedRosterIndices[j])) {
+                    if (!(j & 1)) {
+                        evenMatch = 1;
+                    } else {
+                        oddMatch = 2;
                     }
                 }
             }
@@ -769,7 +689,7 @@ void drawCharacterSelectPlayerCursorMarkers(CharacterSelectUiPlayerCursorActor *
         }
     }
 }
-#endif
+
 // clang-format off
 void updateCharacterSelectPlayerCursorMarkers(CharacterSelectUiPlayerCursorActor *arg0) {
     s32 i;

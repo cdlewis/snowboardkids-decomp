@@ -114,6 +114,74 @@ class TextConverterTests(unittest.TestCase):
         self.assertEqual(textconv.encode_text(textconv.decode_text(values, characters, named_values),
                                              characters, named_values, False), values)
 
+    def test_ascii_text_changes_case_only_for_jp(self):
+        source = '#include "font_encoding.h"\nconst char *s = ASCII_TEXT("  -Make Bonus- 50G");\n'
+        us = textconv.process_source(source, self.characters, self.named_values, version="us")
+        jp = textconv.process_source(source, self.characters, self.named_values, version="jp")
+        self.assertIn('"  -Make Bonus- 50G"', us)
+        self.assertIn('"  -MAKE BONUS- 50G"', jp)
+        self.assertNotIn('ASCII_TEXT(', us + jp)
+
+    def test_ascii_text_accepts_wrapping_and_preserves_escape_values(self):
+        source = '#include "font_encoding.h"\nconst char *s = ASCII_TEXT (\n "Lap\\n" /* split */ "Time\\t\\\"Ok\\\""\n );\n'
+        converted = textconv.process_source(source, self.characters, self.named_values, version="jp")
+        self.assertIn(r'"LAP\nTIME\t\"OK\""', converted)
+        self.assertEqual(converted.count("\n"), source.count("\n"))
+
+    def test_ascii_text_decodes_numeric_escapes_per_literal(self):
+        source = '#include "font_encoding.h"\nconst char *s = ASCII_TEXT("\\x61\\141z" "\\x6" "1" "\\0007\\200");'
+        us = textconv.process_source(source, self.characters, self.named_values, version="us")
+        jp = textconv.process_source(source, self.characters, self.named_values, version="jp")
+        self.assertIn(r'"aaz\0061\0007\200"', us)
+        self.assertIn(r'"AAZ\0061\0007\200"', jp)
+
+    def test_ascii_text_ignores_macro_names_in_comments_and_strings(self):
+        source = '#include "font_encoding.h"\n// ASCII_TEXT("Comment")\nconst char *s = "ASCII_TEXT(\\\"Literal\\\")";'
+        self.assertEqual(textconv.process_source(source, self.characters, self.named_values, version="jp"), source)
+
+    def test_ascii_text_rejects_invalid_escapes_and_non_ascii_input(self):
+        for text in (r'\q', r'\x', r'\x100', '雪'):
+            with self.subTest(text=text), self.assertRaises(textconv.TextConversionError):
+                textconv.process_source('#include "font_encoding.h"\nconst char *s = ASCII_TEXT("' + text + '");',
+                                        self.characters, self.named_values, version="jp")
+
+    def test_us_or_jp_selects_text_before_glyph_encoding(self):
+        source = '#include "font_encoding.h"\nu16 t[] = { _(US_OR_JP("A", "あ")) };'
+        self.assertIn('{ 0x000A, 0xFFFF }', textconv.process_source(source, self.characters, self.named_values))
+        self.assertIn('{ 0x0090, 0xFFFF }', textconv.process_source(source, self.characters, self.named_values, version="jp"))
+
+    def test_us_or_jp_supports_wrapping_comments_and_adjacent_text(self):
+        source = '#include "font_encoding.h"\nu16 t[] = { _("A" US_OR_JP( /* US */ "B",\n /* JP */ "C" "D") "E") };'
+        us = textconv.process_source(source, self.characters, self.named_values)
+        jp = textconv.process_source(source, self.characters, self.named_values, version="jp")
+        self.assertIn('0x000A, 0x000B, 0x000E, 0xFFFF', us)
+        self.assertIn('0x000A, 0x000C, 0x000D, 0x000E, 0xFFFF', jp)
+        self.assertEqual(us.count("\n"), source.count("\n"))
+
+    def test_us_or_jp_rejects_invalid_selected_text_arguments(self):
+        for arguments in ('"A"', ', "B"', '"A", "B", "C"'):
+            with self.subTest(arguments=arguments), self.assertRaises(textconv.TextConversionError):
+                textconv.process_source('#include "font_encoding.h"\nu16 t[] = { _(US_OR_JP(' + arguments + ')) };',
+                                        self.characters, self.named_values)
+        source = '#include "font_encoding.h"\nu16 t[] = { _(US_OR_JP("A", variable)) };'
+        self.assertIn('0x000A', textconv.process_source(source, self.characters, self.named_values))
+        with self.assertRaises(textconv.TextConversionError):
+            textconv.process_source(source, self.characters, self.named_values, version="jp")
+
+    def test_us_or_jp_handles_c_statements_without_a_glyph_header(self):
+        source = 'US_OR_JP(\n { f(1, 2);\n g(3); },\n {}\n);\n'
+        us = textconv.process_source(source, self.characters, self.named_values)
+        jp = textconv.process_source(source, self.characters, self.named_values, version="jp")
+        self.assertIn('f(1, 2);\n g(3);', us)
+        self.assertNotIn('f(', jp)
+        self.assertEqual(us.count("\n"), source.count("\n"))
+        self.assertEqual(jp.count("\n"), source.count("\n"))
+
+    def test_us_or_jp_handles_nested_selection_and_empty_arguments(self):
+        source = 'US_OR_JP(US_OR_JP(1, 2), 3) + US_OR_JP(, 4)'
+        self.assertEqual(textconv.process_source(source, self.characters, self.named_values).strip(), '1 +')
+        self.assertEqual(textconv.process_source(source, self.characters, self.named_values, version="jp").strip(), '3 +  4')
+
     def test_menu_font_has_no_unmapped_glyphs(self):
         mapped = set(self.characters.values()) | set(self.named_values.values())
         self.assertEqual(set(range(0x12E)) - mapped, set())

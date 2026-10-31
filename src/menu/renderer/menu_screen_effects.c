@@ -2,6 +2,7 @@
 #include "game/engine/game_task_scheduler.h"
 #include "game/race/race_state.h"
 #include "common.h"
+#include "font_encoding.h"
 #include "game/audio/sound_manager.h"
 #include "game/menu/renderer/menu_renderer.h"
 #include "game/menu/renderer/menu_render_utils.h"
@@ -119,10 +120,6 @@ s16 passAwardLabelFlashTileOffsets[538] = {
     0xF4E3, 0x7F05, 0xD688, 0x7A09, 0x0100, 0x0000, 0xF52D, 0x87B9, 0xF4A4, 0xA1ED, 0xD7C9, 0xCCB7, 0xFF00, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
-
-#if defined(VERSION_JP)
-const char gTitleScreenStartPromptText[32] = "PUSH START BUTTON";
-#endif
 
 void stopPassAwardWinner(MenuScreenEffectActor *);
 void drawRaceStartPlayerEffectSprite(MenuScreenEffectActor *);
@@ -361,15 +358,11 @@ void createPassAwardOpponent(s32 arg0, s32 arg1) {
 }
 
 void drawTitleScreenStartPrompt(MenuScreenEffectActor *arg0) {
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-0x44, 0x38, (u8 *)gTitleScreenStartPromptText, 0);
-#else
-    if (gConnectedControllerCount != 0) {
-        drawMenuAsciiTextDefaultScale(-0x44, 0x38, "Push Start Button", 0);
+    if (US_OR_JP(gConnectedControllerCount, 1) != 0) {
+        drawMenuAsciiTextDefaultScale(-0x44, 0x38, ASCII_TEXT("Push Start Button"), 0);
         return;
     }
-    drawMenuAsciiTextDefaultScale(-0x5C, 0x38, "No Control Pad detected", 1);
-#endif
+    US_OR_JP(drawMenuAsciiTextDefaultScale(-0x5C, 0x38, "No Control Pad detected", 1), (void)0);
 }
 
 void updateTitleScreenStartPrompt(void *arg0) {

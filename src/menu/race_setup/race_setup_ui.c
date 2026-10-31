@@ -1519,17 +1519,11 @@ void drawRaceSetupSavePanelIcons(TitleMenuIconStripActor *arg0) {
                                ? SAVE_PANEL_MAX_RECORD_ICONS
                                : gGameSaveDataBuffer[playerIndex].progressionLevel + 1;
             for (iconIndex = 0; iconIndex < displayCount; iconIndex++) {
-#if defined(VERSION_JP)
-                alpha = gGameSaveDataBuffer[playerIndex].progressionLevel < iconIndex + 1 ? 0x70 : 0x100;
-                drawMenuSpriteWithAlphaWideArgs(
-                    (s16)(actor->panelX[playerIndex] + actor->iconOffsetX + iconIndex * 0x10),
-#else
                 alpha = gGameSaveDataBuffer[playerIndex].progressionLevel < iconIndex + 1
                             ? SAVE_PANEL_LOCKED_ICON_ALPHA
                             : SAVE_PANEL_UNLOCKED_ICON_ALPHA;
                 drawMenuSpriteWithAlpha(
                     (s16)(actor->panelX[playerIndex] + actor->iconOffsetX + iconIndex * SAVE_PANEL_RECORD_ICON_SPACING),
-#endif
                     (s16)(actor->panelY[playerIndex] + actor->iconOffsetY),
                     getRelocatableHeapBlockBase(TITLE_MENU_FRAME_TEXTURE_HANDLE),
                     SAVE_PANEL_RECORD_ICON_TILE,
@@ -1558,13 +1552,8 @@ void drawRaceSetupSavePanelIcons(TitleMenuIconStripActor *arg0) {
                 } else {
                     paletteIndex = SAVE_PANEL_EMPTY_BADGE_TILE;
                 }
-#if defined(VERSION_JP)
-                drawMenuSpriteWithAlphaWideArgs(
-                    (s16)(actor->panelX[playerIndex] + actor->badgeOffsetX + iconIndex * 14),
-#else
                 drawMenuSpriteWithAlpha(
                     (s16)(actor->panelX[playerIndex] + actor->badgeOffsetX + iconIndex * SAVE_PANEL_BADGE_SPACING),
-#endif
                     (s16)(actor->panelY[playerIndex] + actor->badgeOffsetY),
                     getRelocatableHeapBlockBase(TITLE_MENU_FRAME_TEXTURE_HANDLE),
                     (u16)(iconIndex + SAVE_PANEL_FIRST_BADGE_TILE),

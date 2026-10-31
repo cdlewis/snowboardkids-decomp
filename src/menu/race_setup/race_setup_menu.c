@@ -20,15 +20,12 @@
 #include "game/engine/system_runtime.h"
 #include "game/menu/main_menu/controller_subsystem.h"
 
-#if defined(VERSION_JP)
 #define SAVE_CHOICE_USE_PAK 3
 #define SAVE_CHOICE_SKIP_PAK 4
 #define SAVE_STATUS_TRANSITION_FADE_OUT 2
 #define SAVE_STATUS_TRANSITION_DONE 3
 #define SAVE_PANEL_CREATE_DELAY 5
 #define SAVE_READY_CONFIRM_DELAY 0xF
-
-#endif
 u8 gMainMenuSecretCodeUnlocked = 0;
 u8 gMainMenuSecretCodeStep = 0;
 RaceSetupMenuPackedData gRaceSetupMenuPackedData = {
@@ -271,16 +268,7 @@ void initRaceSetupSaveMenu(void) {
     setCurrentGameTaskCallback(updateRaceSetupSaveMenu, 0);
     updateCallbackTasks();
 }
-#if defined(VERSION_US)
 // clang-format on
-
-#define SAVE_CHOICE_USE_PAK 3
-#define SAVE_CHOICE_SKIP_PAK 4
-#define SAVE_STATUS_TRANSITION_FADE_OUT 2
-#define SAVE_STATUS_TRANSITION_DONE 3
-#define SAVE_PANEL_CREATE_DELAY 5
-#define SAVE_READY_CONFIRM_DELAY 0xF
-#endif
 
 void updateRaceSetupSaveMenu(void) {
     CallbackTaskCallback saveChoicePromptInitializer;
@@ -554,14 +542,6 @@ void updateRaceSetupSaveMenu(void) {
     updateCallbackTasks();
 }
 
-#if defined(VERSION_US)
-#undef SAVE_READY_CONFIRM_DELAY
-#undef SAVE_PANEL_CREATE_DELAY
-#undef SAVE_STATUS_TRANSITION_DONE
-#undef SAVE_STATUS_TRANSITION_FADE_OUT
-#undef SAVE_CHOICE_SKIP_PAK
-#undef SAVE_CHOICE_USE_PAK
-#endif
 void raceSetupMenuNoop(void) {
 }
 

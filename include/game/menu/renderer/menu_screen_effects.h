@@ -47,10 +47,6 @@ extern s16 raceSetupCharacterFocusSoundIds[];
 extern Vtx raceStartPlayerEffectVertices[];
 extern s16 titleMenuSparklePositions[];
 extern u8 titleMenuSparkleTileFrames[];
-/* Only JP has separately addressed rodata symbols for these values. */
-#if defined(VERSION_JP)
-extern const char gTitleScreenStartPromptText[];
-#endif
 
 void drawCongratulationsBannerModel(MenuScreenEffectActor *);
 void drawFallingConfetti(MenuScreenEffectActor *arg0);

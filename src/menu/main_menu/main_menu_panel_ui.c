@@ -44,223 +44,88 @@
 #define MENU_PANEL_TILE_SIZE 0x20
 #endif
 
-MenuGlyphScript mainMenuModeSelectTitleText[] = {
-#if defined(VERSION_JP)
-    _("3Dスティックで選んで\nAボタンをおしてください。"),
-#else
-    _("USE THE STICK\nAND PRESS A"),
-#endif
+MenuGlyphScript mainMenuModeSelectTitleText[26] = {
+    _(US_OR_JP("USE THE STICK\nAND PRESS A", "3Dスティックで選んで\nAボタンをおしてください。")),
 };
 
-MenuGlyphScript gMainMenuSlapstickDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "弾のスピードがはやく、ホーミング\n(ライバルをおいかけるちから)も\nつよい、{COLOR:6}あたりやすいショット弾{COLOR:7}で\nす。{PAGE_BREAK}{COLOR:6}はり手弾{COLOR:7}があたると、ライバルは前\nにころんで、ゴロゴロところがって\nいってしまいます。"
-    ),
-#else
-    _(
-        "A FAST ATTACK\nTHAT SEEKS OUT\nAN OPPONENT.{PAGE_BREAK}WHEN THE ATTACK\nHITS THE PLAYER\nWILL STUMBLE\nTO THE GROUND."
-    ),
-#endif
+MenuGlyphScript gMainMenuSlapstickDescriptionText[US_OR_JP(102, 106)] = {
+    _(US_OR_JP("A FAST ATTACK\nTHAT SEEKS OUT\nAN OPPONENT.{PAGE_BREAK}WHEN THE ATTACK\nHITS THE PLAYER\nWILL STUMBLE\nTO THE GROUND.", "弾のスピードがはやく、ホーミング\n(ライバルをおいかけるちから)も\nつよい、{COLOR:6}あたりやすいショット弾{COLOR:7}で\nす。{PAGE_BREAK}{COLOR:6}はり手弾{COLOR:7}があたると、ライバルは前\nにころんで、ゴロゴロところがって\nいってしまいます。")),
 };
 
-MenuGlyphScript gMainMenuParachuteDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "{COLOR:6}パラシュート弾{COLOR:7}があたると、ライバ\nルは、いきおいよく空へまいあがっ\nていきます。{PAGE_BREAK}しばらくするとライバルはフワフワ\nと{COLOR:6}パラシュート{COLOR:7}でおりてきますが、\n{COLOR:6}そのあいだは{COLOR:7}、{COLOR:6}なにもすることがで\nきません{COLOR:7}。"
-    ),
-#else
-    _(
-        "WHEN THE\n{COLOR:6}PARACHUTE{COLOR:7} HITS\nTHE PLAYER,\nTHEY FLOAT.{PAGE_BREAK}THE PLAYER\nWILL STAY IN\nTHE AIR FOR\nA WHILE."
-    ),
-#endif
+MenuGlyphScript gMainMenuParachuteDescriptionText[US_OR_JP(97, 114)] = {
+    _(US_OR_JP("WHEN THE\n{COLOR:6}PARACHUTE{COLOR:7} HITS\nTHE PLAYER,\nTHEY FLOAT.{PAGE_BREAK}THE PLAYER\nWILL STAY IN\nTHE AIR FOR\nA WHILE.", "{COLOR:6}パラシュート弾{COLOR:7}があたると、ライバ\nルは、いきおいよく空へまいあがっ\nていきます。{PAGE_BREAK}しばらくするとライバルはフワフワ\nと{COLOR:6}パラシュート{COLOR:7}でおりてきますが、\n{COLOR:6}そのあいだは{COLOR:7}、{COLOR:6}なにもすることがで\nきません{COLOR:7}。")),
 };
 
-MenuGlyphScript gMainMenuSnowmanDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "カベにあたるとはねかえって、{COLOR:6}ジグ\nザグにとぶショット弾{COLOR:7}です。{PAGE_BREAK}{COLOR:6}雪だるま弾{COLOR:7}があたると、ライバルは\n{COLOR:6}雪だるま{COLOR:7}になってしまいます。{COLOR:6}雪だ\nるまになっているあいだは{COLOR:7}、{COLOR:6}なにも\nできません{COLOR:7}。{PAGE_BREAK}じぶんが{COLOR:6}雪だるま{COLOR:7}にされてしまった\nときは、{COLOR:6}3DスティックとAボタン\nをガチャガチャおす{COLOR:7}と、はやくもと\nにもどります。"
-    ),
-#else
-    _(
-        "{COLOR:6}SNOWMEN{COLOR:7} BOUNCE\nOFF OF THE\nWALLS.{PAGE_BREAK}WHEN HIT,\nTHE PLAYER\nTURNS INTO A\n{COLOR:6}SNOWMAN{COLOR:7}.{PAGE_BREAK}YOU CAN'T MOVE\nUNTIL YOU ARE\nFREE."
-    ),
-#endif
+MenuGlyphScript gMainMenuSnowmanDescriptionText[US_OR_JP(119, 176)] = {
+    _(US_OR_JP("{COLOR:6}SNOWMEN{COLOR:7} BOUNCE\nOFF OF THE\nWALLS.{PAGE_BREAK}WHEN HIT,\nTHE PLAYER\nTURNS INTO A\n{COLOR:6}SNOWMAN{COLOR:7}.{PAGE_BREAK}YOU CAN'T MOVE\nUNTIL YOU ARE\nFREE.", "カベにあたるとはねかえって、{COLOR:6}ジグ\nザグにとぶショット弾{COLOR:7}です。{PAGE_BREAK}{COLOR:6}雪だるま弾{COLOR:7}があたると、ライバルは\n{COLOR:6}雪だるま{COLOR:7}になってしまいます。{COLOR:6}雪だ\nるまになっているあいだは{COLOR:7}、{COLOR:6}なにも\nできません{COLOR:7}。{PAGE_BREAK}じぶんが{COLOR:6}雪だるま{COLOR:7}にされてしまった\nときは、{COLOR:6}3DスティックとAボタン\nをガチャガチャおす{COLOR:7}と、はやくもと\nにもどります。")),
 };
 
-MenuGlyphScript gMainMenuFreezeShotDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "{COLOR:6}フリーズ弾{COLOR:7}があたると、ライバルは\nそこで{COLOR:6}こおりづけ{COLOR:7}になってしまい、\n{COLOR:6}しばらくのあいだまったくうごけな\nくなってしまいます{COLOR:7}。{PAGE_BREAK}じぶんが{COLOR:6}こおりづけ{COLOR:7}にされてしまっ\nたときは、{COLOR:6}3DスティックとAボタ\nンをガチャガチャおす{COLOR:7}と、はやく\nもとにもどります。"
-    ),
-#else
-    _(
-        "WHEN HIT, YOU\nTURN INTO A\nBLOCK OF ICE,\nAND CAN'T MOVE.{PAGE_BREAK}WHEN ICED,\n{COLOR:6}MOVE AROUND OR\nPRESS THE A\nREPEATEDLY{COLOR:7}."
-    ),
-#endif
+MenuGlyphScript gMainMenuFreezeShotDescriptionText[US_OR_JP(110, 142)] = {
+    _(US_OR_JP("WHEN HIT, YOU\nTURN INTO A\nBLOCK OF ICE,\nAND CAN'T MOVE.{PAGE_BREAK}WHEN ICED,\n{COLOR:6}MOVE AROUND OR\nPRESS THE A\nREPEATEDLY{COLOR:7}.", "{COLOR:6}フリーズ弾{COLOR:7}があたると、ライバルは\nそこで{COLOR:6}こおりづけ{COLOR:7}になってしまい、\n{COLOR:6}しばらくのあいだまったくうごけな\nくなってしまいます{COLOR:7}。{PAGE_BREAK}じぶんが{COLOR:6}こおりづけ{COLOR:7}にされてしまっ\nたときは、{COLOR:6}3DスティックとAボタ\nンをガチャガチャおす{COLOR:7}と、はやく\nもとにもどります。")),
 };
 
-MenuGlyphScript gMainMenuBombDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "{COLOR:6}爆弾{COLOR:7}がライバルやカベにあたると、\n{COLOR:6}ばくはつ{COLOR:7}がおこって、まきこまれた\nライバルはふきとばされてダウンし\nます。{PAGE_BREAK}{COLOR:6}ばくはつ{COLOR:7}にまきこまれると、うった\n{COLOR:6}じぶんもふっとばされてしまう{COLOR:7}ので\nちゅういしましょう。"
-    ),
-#else
-    _(
-        "WHEN THE {COLOR:6}BOMB{COLOR:7}\nHITS THE MARK,\nIT CAUSES AN\n{COLOR:6}EXPLOSION{COLOR:7}.{PAGE_BREAK}SINCE THE\nRADIUS IS BIG,\nBE CAREFUL NOT\nTO GET HURT."
-    ),
-#endif
+MenuGlyphScript gMainMenuBombDescriptionText[US_OR_JP(114, 116)] = {
+    _(US_OR_JP("WHEN THE {COLOR:6}BOMB{COLOR:7}\nHITS THE MARK,\nIT CAUSES AN\n{COLOR:6}EXPLOSION{COLOR:7}.{PAGE_BREAK}SINCE THE\nRADIUS IS BIG,\nBE CAREFUL NOT\nTO GET HURT.", "{COLOR:6}爆弾{COLOR:7}がライバルやカベにあたると、\n{COLOR:6}ばくはつ{COLOR:7}がおこって、まきこまれた\nライバルはふきとばされてダウンし\nます。{PAGE_BREAK}{COLOR:6}ばくはつ{COLOR:7}にまきこまれると、うった\n{COLOR:6}じぶんもふっとばされてしまう{COLOR:7}ので\nちゅういしましょう。")),
 };
 
-MenuGlyphScript gMainMenuSpeedFanDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "{COLOR:6}スピードファン{COLOR:7}をつかうと、ボード\nのうしろにファンがついて、しばら\nくのあいだ{COLOR:6}スピードがあがります{COLOR:7}。{PAGE_BREAK}カベにぶつかったりするとなくなっ\nてしまうので、なれるまでは、でき\nるだけ{COLOR:6}コースがまっすぐなところ{COLOR:7}で\nつかうことをおすすめします。"
-    ),
-    0,
-#else
-    _(
-        "WHEN USING\nTHIS, {COLOR:6}YOUR\nSPEED GOES UP{COLOR:7}\nFOR A WHILE.{PAGE_BREAK}BE CAREFUL\nNOT TO HIT\nWALLS WHILE\nUSING THIS."
-    ),
-#endif
+MenuGlyphScript gMainMenuSpeedFanDescriptionText[US_OR_JP(99, 130)] = {
+    _(US_OR_JP("WHEN USING\nTHIS, {COLOR:6}YOUR\nSPEED GOES UP{COLOR:7}\nFOR A WHILE.{PAGE_BREAK}BE CAREFUL\nNOT TO HIT\nWALLS WHILE\nUSING THIS.", "{COLOR:6}スピードファン{COLOR:7}をつかうと、ボード\nのうしろにファンがついて、しばら\nくのあいだ{COLOR:6}スピードがあがります{COLOR:7}。{PAGE_BREAK}カベにぶつかったりするとなくなっ\nてしまうので、なれるまでは、でき\nるだけ{COLOR:6}コースがまっすぐなところ{COLOR:7}で\nつかうことをおすすめします。")),
 };
 
-MenuGlyphScript gMainMenuPansDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "このアイテムをつかうと、あたまの\n上から{COLOR:6}タライ{COLOR:7}がおちてきて、ライバ\nルたちを{COLOR:6}ペチャンコにつぶしてしま\nいます{COLOR:7}。{PAGE_BREAK}ライバルに{COLOR:6}タライ{COLOR:7}をつかわれたとき\nは、タイミングよく{COLOR:6}透明{COLOR:7}アイテムを\nつかえば、かわすことができます。{PAGE_BREAK}じぶんが{COLOR:6}タライ{COLOR:7}でペチャンコにされ\nてしまったときは、{COLOR:6}3Dスティック\nやAボタンをガチャガチャおす{COLOR:7}と、\nはやくもとにもどります。"
-    ),
-    0,
-#else
-    _(
-        "WHEN USING\nTHIS, YOU DROP\n{COLOR:6}PANS{COLOR:7} ON TOP\nOF EVERYBODY.{PAGE_BREAK}USE THE\n{COLOR:6}INVISIBLE ITEM{COLOR:7}\nTO AVOID AN\nATTACK.{PAGE_BREAK}WHEN SMASHED,\n{COLOR:6}PRESS A AND\nMOVE THE CONTROL\nSTICK RAPIDLY{COLOR:7}."
-    ),
-#endif
+MenuGlyphScript gMainMenuPansDescriptionText[US_OR_JP(165, 196)] = {
+    _(US_OR_JP("WHEN USING\nTHIS, YOU DROP\n{COLOR:6}PANS{COLOR:7} ON TOP\nOF EVERYBODY.{PAGE_BREAK}USE THE\n{COLOR:6}INVISIBLE ITEM{COLOR:7}\nTO AVOID AN\nATTACK.{PAGE_BREAK}WHEN SMASHED,\n{COLOR:6}PRESS A AND\nMOVE THE CONTROL\nSTICK RAPIDLY{COLOR:7}.", "このアイテムをつかうと、あたまの\n上から{COLOR:6}タライ{COLOR:7}がおちてきて、ライバ\nルたちを{COLOR:6}ペチャンコにつぶしてしま\nいます{COLOR:7}。{PAGE_BREAK}ライバルに{COLOR:6}タライ{COLOR:7}をつかわれたとき\nは、タイミングよく{COLOR:6}透明{COLOR:7}アイテムを\nつかえば、かわすことができます。{PAGE_BREAK}じぶんが{COLOR:6}タライ{COLOR:7}でペチャンコにされ\nてしまったときは、{COLOR:6}3Dスティック\nやAボタンをガチャガチャおす{COLOR:7}と、\nはやくもとにもどります。")),
 };
 
-MenuGlyphScript gMainMenuGhostDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "このアイテムをつかうと、ライバル\nのだれかに{COLOR:6}ゴースト{COLOR:7}がとりついて、\nしばらくのあいだ{COLOR:6}スピードをおそく\nします{COLOR:7}。{PAGE_BREAK}たいていは{COLOR:6}前の方をすべるライバル\nにとりつきます{COLOR:7}が、たまにじぶんに\nとりついたり、3、4位のライバル\nにとりつくこともあります。"
-    ),
-    0,
-#else
-    _(
-        "WHEN USING THE\n{COLOR:6}GHOST{COLOR:7}, YOU\nSLOW DOWN YOUR\nOPPONENTS.{PAGE_BREAK}USUALLY, IT\nCURSES THE\nPLAYER IN 1ST,\nBUT IT VARIES."
-    ),
-#endif
+MenuGlyphScript gMainMenuGhostDescriptionText[US_OR_JP(109, 134)] = {
+    _(US_OR_JP("WHEN USING THE\n{COLOR:6}GHOST{COLOR:7}, YOU\nSLOW DOWN YOUR\nOPPONENTS.{PAGE_BREAK}USUALLY, IT\nCURSES THE\nPLAYER IN 1ST,\nBUT IT VARIES.", "このアイテムをつかうと、ライバル\nのだれかに{COLOR:6}ゴースト{COLOR:7}がとりついて、\nしばらくのあいだ{COLOR:6}スピードをおそく\nします{COLOR:7}。{PAGE_BREAK}たいていは{COLOR:6}前の方をすべるライバル\nにとりつきます{COLOR:7}が、たまにじぶんに\nとりついたり、3、4位のライバル\nにとりつくこともあります。")),
 };
 
-MenuGlyphScript gMainMenuRatFaceDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "このアイテムをつかうと{COLOR:6}ねずみ小倍{COLOR:7}\nがあらわれて、ライバルたちから\n{COLOR:6}お金(G){COLOR:7}をとってきてくれます。{PAGE_BREAK}ライバルたちがあまり{COLOR:6}お金{COLOR:7}をもって\nいないと、もらえる{COLOR:6}お金{COLOR:7}もすくなく\nなります。"
-    ),
-#else
-    _(
-        "USE THIS ITEM\nTO STEAL ALL\nTHE MONEY FROM\nOPPONENTS.{PAGE_BREAK}IF THEY DON'T\nHAVE MUCH,\nYOU DON'T GET\nMUCH."
-    ),
-#endif
+MenuGlyphScript gMainMenuRatFaceDescriptionText[US_OR_JP(98, 106)] = {
+    _(US_OR_JP("USE THIS ITEM\nTO STEAL ALL\nTHE MONEY FROM\nOPPONENTS.{PAGE_BREAK}IF THEY DON'T\nHAVE MUCH,\nYOU DON'T GET\nMUCH.", "このアイテムをつかうと{COLOR:6}ねずみ小倍{COLOR:7}\nがあらわれて、ライバルたちから\n{COLOR:6}お金(G){COLOR:7}をとってきてくれます。{PAGE_BREAK}ライバルたちがあまり{COLOR:6}お金{COLOR:7}をもって\nいないと、もらえる{COLOR:6}お金{COLOR:7}もすくなく\nなります。")),
 };
 
-MenuGlyphScript gMainMenuRockDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "このアイテムは、{COLOR:6}小石{COLOR:7}をコースにお\nいて、{COLOR:6}後ろからおいかけてくるライ\nバルをじゃまする{COLOR:7}ためのものです。{PAGE_BREAK}ライバルがとおりそうなところに\nこっそりおいておけば、{COLOR:6}ライバルを\nひっかけてころばせることができま\nす{COLOR:7}。"
-    ),
-#else
-    _(
-        "DROP THESE ON\nTHE COURSE TO\nWATCH THE\nOTHERS TRIP.{PAGE_BREAK}TRY TO LEAVE\nTHESE ON PATHS\nWHERE OTHERS\nMAY PASS."
-    ),
-#endif
+MenuGlyphScript gMainMenuRockDescriptionText[US_OR_JP(102, 116)] = {
+    _(US_OR_JP("DROP THESE ON\nTHE COURSE TO\nWATCH THE\nOTHERS TRIP.{PAGE_BREAK}TRY TO LEAVE\nTHESE ON PATHS\nWHERE OTHERS\nMAY PASS.", "このアイテムは、{COLOR:6}小石{COLOR:7}をコースにお\nいて、{COLOR:6}後ろからおいかけてくるライ\nバルをじゃまする{COLOR:7}ためのものです。{PAGE_BREAK}ライバルがとおりそうなところに\nこっそりおいておけば、{COLOR:6}ライバルを\nひっかけてころばせることができま\nす{COLOR:7}。")),
 };
 
-MenuGlyphScript gMainMenuInvisibleDescriptionText[] = {
-#if defined(VERSION_JP)
-    _(
-        "このアイテムをつかうと、すこしの\nあいだすがたをけして、{COLOR:6}透明{COLOR:7}になる\nことができます。{PAGE_BREAK}{COLOR:6}透明{COLOR:7}になっているあいだは、{COLOR:6}ショッ\nト弾{COLOR:7}や{COLOR:6}タライ{COLOR:7}のこうげきがあたりま\nせん。ただし、カベなどにあたると\nもとにもどってしまいます。"
-    ),
-#else
-    _(
-        "TURN {COLOR:6}INVISIBLE{COLOR:7}\nFOR A SHORT\nPERIOD.{PAGE_BREAK}WHEN {COLOR:6}INVISIBLE{COLOR:7}\nYOU CAN'T BE\nSHOT AND PANS\nHAVE NO EFFECT."
-    ),
-#endif
+MenuGlyphScript gMainMenuInvisibleDescriptionText[US_OR_JP(101, 124)] = {
+    _(US_OR_JP("TURN {COLOR:6}INVISIBLE{COLOR:7}\nFOR A SHORT\nPERIOD.{PAGE_BREAK}WHEN {COLOR:6}INVISIBLE{COLOR:7}\nYOU CAN'T BE\nSHOT AND PANS\nHAVE NO EFFECT.", "このアイテムをつかうと、すこしの\nあいだすがたをけして、{COLOR:6}透明{COLOR:7}になる\nことができます。{PAGE_BREAK}{COLOR:6}透明{COLOR:7}になっているあいだは、{COLOR:6}ショッ\nト弾{COLOR:7}や{COLOR:6}タライ{COLOR:7}のこうげきがあたりま\nせん。ただし、カベなどにあたると\nもとにもどってしまいます。")),
 };
 
-MenuGlyphScript gMainMenuSlapstickTitleText[] = {
-#if defined(VERSION_JP)
-    _("「はり手弾」"),
-    0,
-#else
-    _("{TITLE_LEFT}SLAPSTICK{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuSlapstickTitleText[US_OR_JP(12, 8)] = {
+    _(US_OR_JP("{TITLE_LEFT}SLAPSTICK{TITLE_RIGHT}", "「はり手弾」")),
 };
 
-MenuGlyphScript gMainMenuParachuteTitleText[] = {
-#if defined(VERSION_JP)
-    _("「パラシュート弾」"),
-#else
-    _("{TITLE_LEFT}PARACHUTE{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuParachuteTitleText[US_OR_JP(12, 10)] = {
+    _(US_OR_JP("{TITLE_LEFT}PARACHUTE{TITLE_RIGHT}", "「パラシュート弾」")),
 };
 
-MenuGlyphScript gMainMenuFreezeShotTitleText[] = {
-#if defined(VERSION_JP)
-    _("「フリーズ弾」"),
-#else
-    _("{TITLE_LEFT}FREEZE SHOT{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuFreezeShotTitleText[US_OR_JP(14, 8)] = {
+    _(US_OR_JP("{TITLE_LEFT}FREEZE SHOT{TITLE_RIGHT}", "「フリーズ弾」")),
 };
 
-MenuGlyphScript gMainMenuSnowmanTitleText[] = {
-#if defined(VERSION_JP)
-    _("「雪だるま弾」"),
-#else
-    _("{TITLE_LEFT}SNOWMAN{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuSnowmanTitleText[US_OR_JP(10, 8)] = {
+    _(US_OR_JP("{TITLE_LEFT}SNOWMAN{TITLE_RIGHT}", "「雪だるま弾」")),
 };
 
-MenuGlyphScript gMainMenuBombTitleText[] = {
-#if defined(VERSION_JP)
-    _("「爆弾」"),
-    0,
-#else
-    _("{TITLE_LEFT}BOMB{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuBombTitleText[US_OR_JP(7, 6)] = {
+    _(US_OR_JP("{TITLE_LEFT}BOMB{TITLE_RIGHT}", "「爆弾」")),
 };
 
-MenuGlyphScript gMainMenuSpeedFanTitleText[] = {
-#if defined(VERSION_JP)
-    _("「スピードファン」"),
-#else
-    _("{TITLE_LEFT}SPEED FAN{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuSpeedFanTitleText[US_OR_JP(12, 10)] = {
+    _(US_OR_JP("{TITLE_LEFT}SPEED FAN{TITLE_RIGHT}", "「スピードファン」")),
 };
 
-MenuGlyphScript gMainMenuGhostTitleText[] = {
-#if defined(VERSION_JP)
-    _("「ゴースト」"),
-    0,
-#else
-    _("{TITLE_LEFT}GHOST{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuGhostTitleText[8] = {
+    _(US_OR_JP("{TITLE_LEFT}GHOST{TITLE_RIGHT}", "「ゴースト」")),
 };
 
-MenuGlyphScript gMainMenuPansTitleText[] = {
-#if defined(VERSION_JP)
-    _("「タライ」"),
-#else
-    _("{TITLE_LEFT}PANS{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuPansTitleText[US_OR_JP(7, 6)] = {
+    _(US_OR_JP("{TITLE_LEFT}PANS{TITLE_RIGHT}", "「タライ」")),
 };
 
-MenuGlyphScript gMainMenuRockTitleText[] = {
-#if defined(VERSION_JP)
-    _("「小石」"),
-    0,
-#else
-    _("{TITLE_LEFT}ROCK{TITLE_RIGHT}"),
-#endif
+MenuGlyphScript gMainMenuRockTitleText[US_OR_JP(7, 6)] = {
+    _(US_OR_JP("{TITLE_LEFT}ROCK{TITLE_RIGHT}", "「小石」")),
 };
 
 MenuGlyphScript gMainMenuRatFaceTitleText[] = {
@@ -316,111 +181,52 @@ MenuGlyphScript *mainMenuModeDescriptionTitles[] = {
 #endif
 };
 
-MenuGlyphScript raceGhostUnavailableText[] = {
-#if defined(VERSION_JP)
-    _("このデータはゴーストに\nできません。"),
-    0,
-#else
-    _("UNABLE TO MAKE THIS DATA\nINTO A GHOST."),
-#endif
+MenuGlyphScript raceGhostUnavailableText[US_OR_JP(39, 20)] = {
+    _(US_OR_JP("UNABLE TO MAKE THIS DATA\nINTO A GHOST.", "このデータはゴーストに\nできません。")),
 };
 
-MenuGlyphScript mainMenuSettingsTitleText[] = {
-#if defined(VERSION_JP)
-    _("2人以上参加のバトルレースの\nルールをへんこうします。ステ\nィックでえらんでください。"),
-#else
-    _("CHANGE THE\nSETTINGS IN\nMULTIPLAYER."),
-#endif
+MenuGlyphScript mainMenuSettingsTitleText[US_OR_JP(36, 44)] = {
+    _(US_OR_JP("CHANGE THE\nSETTINGS IN\nMULTIPLAYER.", "2人以上参加のバトルレースの\nルールをへんこうします。ステ\nィックでえらんでください。")),
 };
 
-MenuGlyphScript raceRecordSettingsTitleText[] = {
-#if defined(VERSION_JP)
-    _("間回数を3Dスティックで\nえらんで、Aボタンをおして\nください。"),
-    0,
-#else
-    _("SELECT NUMBER\nOF LAPS AND\nPRESS A."),
-#endif
+MenuGlyphScript raceRecordSettingsTitleText[US_OR_JP(35, 34)] = {
+    _(US_OR_JP("SELECT NUMBER\nOF LAPS AND\nPRESS A.", "間回数を3Dスティックで\nえらんで、Aボタンをおして\nください。")),
 };
 
-MenuGlyphScript gRaceRecordOneLapText[] = {
-#if defined(VERSION_JP)
-    _("1間であそぶ"),
-    0,
-#else
-    _("1LAP."),
-#endif
+MenuGlyphScript gRaceRecordOneLapText[US_OR_JP(6, 8)] = {
+    _(US_OR_JP("1LAP.", "1間であそぶ")),
 };
 
-MenuGlyphScript gRaceRecordTwoLapsText[] = {
-#if defined(VERSION_JP)
-    _("2間であそぶ"),
-    0,
-#else
-    _("2LAPS."),
-#endif
+MenuGlyphScript gRaceRecordTwoLapsText[US_OR_JP(7, 8)] = {
+    _(US_OR_JP("2LAPS.", "2間であそぶ")),
 };
 
-MenuGlyphScript gRaceRecordThreeLapsText[] = {
-#if defined(VERSION_JP)
-    _("3間であそぶ"),
-    0,
-#else
-    _("3LAPS."),
-#endif
+MenuGlyphScript gRaceRecordThreeLapsText[US_OR_JP(7, 8)] = {
+    _(US_OR_JP("3LAPS.", "3間であそぶ")),
 };
 
-MenuGlyphScript gRaceRecordFourLapsText[] = {
-#if defined(VERSION_JP)
-    _("4間であそぶ"),
-    0,
-#else
-    _("4LAPS."),
-#endif
+MenuGlyphScript gRaceRecordFourLapsText[US_OR_JP(7, 8)] = {
+    _(US_OR_JP("4LAPS.", "4間であそぶ")),
 };
 
-MenuGlyphScript gRaceRecordFiveLapsText[] = {
-#if defined(VERSION_JP)
-    _("5間であそぶ"),
-    0,
-#else
-    _("5LAPS."),
-#endif
+MenuGlyphScript gRaceRecordFiveLapsText[US_OR_JP(7, 8)] = {
+    _(US_OR_JP("5LAPS.", "5間であそぶ")),
 };
 
-MenuGlyphScript gRaceRecordSixLapsText[] = {
-#if defined(VERSION_JP)
-    _("6間であそぶ"),
-    0,
-#else
-    _("6LAPS."),
-#endif
+MenuGlyphScript gRaceRecordSixLapsText[US_OR_JP(7, 8)] = {
+    _(US_OR_JP("6LAPS.", "6間であそぶ")),
 };
 
-MenuGlyphScript gRaceRecordSevenLapsText[] = {
-#if defined(VERSION_JP)
-    _("7間であそぶ"),
-    0,
-#else
-    _("7LAPS."),
-#endif
+MenuGlyphScript gRaceRecordSevenLapsText[US_OR_JP(7, 8)] = {
+    _(US_OR_JP("7LAPS.", "7間であそぶ")),
 };
 
-MenuGlyphScript gRaceRecordEightLapsText[] = {
-#if defined(VERSION_JP)
-    _("8間であそぶ"),
-    0,
-#else
-    _("8LAPS."),
-#endif
+MenuGlyphScript gRaceRecordEightLapsText[US_OR_JP(7, 8)] = {
+    _(US_OR_JP("8LAPS.", "8間であそぶ")),
 };
 
-MenuGlyphScript gRaceRecordNineLapsText[] = {
-#if defined(VERSION_JP)
-    _("9間であそぶ"),
-    0,
-#else
-    _("9LAPS."),
-#endif
+MenuGlyphScript gRaceRecordNineLapsText[US_OR_JP(7, 8)] = {
+    _(US_OR_JP("9LAPS.", "9間であそぶ")),
 };
 
 MenuGlyphScript *raceRecordLapCountTexts[] = {

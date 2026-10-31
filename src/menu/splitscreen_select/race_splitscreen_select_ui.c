@@ -587,13 +587,8 @@ void drawRaceSplitscreenSelectOption1Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].centerTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -605,13 +600,8 @@ void drawRaceSplitscreenSelectOption1Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].rightEdgeTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
         drawMenuSpriteTileClipped(
             (s16)(arg0->x + i * 0x40),
@@ -620,13 +610,8 @@ void drawRaceSplitscreenSelectOption1Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].bottomEdgeTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -637,13 +622,8 @@ void drawRaceSplitscreenSelectOption1Frame(RaceSplitscreenSelectOptionFrameActor
         gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].cornerTile,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
 }
 
@@ -728,13 +708,8 @@ void drawRaceSplitscreenSelectOption2Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].centerTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -746,13 +721,8 @@ void drawRaceSplitscreenSelectOption2Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].rightEdgeTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
         drawMenuSpriteTileClipped(
             (s16)(arg0->x + i * 0x40),
@@ -761,13 +731,8 @@ void drawRaceSplitscreenSelectOption2Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].bottomEdgeTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -778,13 +743,8 @@ void drawRaceSplitscreenSelectOption2Frame(RaceSplitscreenSelectOptionFrameActor
         gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].cornerTile,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
 }
 
@@ -869,13 +829,8 @@ void drawRaceSplitscreenSelectOption3Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].centerTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -887,13 +842,8 @@ void drawRaceSplitscreenSelectOption3Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].rightEdgeTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
         drawMenuSpriteTileClipped(
             (s16)(arg0->x + i * 0x40),
@@ -902,13 +852,8 @@ void drawRaceSplitscreenSelectOption3Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].bottomEdgeTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -919,13 +864,8 @@ void drawRaceSplitscreenSelectOption3Frame(RaceSplitscreenSelectOptionFrameActor
         gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].cornerTile,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
 }
 
@@ -1010,13 +950,8 @@ void drawRaceSplitscreenSelectOption4Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].centerTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -1028,13 +963,8 @@ void drawRaceSplitscreenSelectOption4Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].rightEdgeTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
         drawMenuSpriteTileClipped(
             (s16)(arg0->x + i * 0x40),
@@ -1043,13 +973,8 @@ void drawRaceSplitscreenSelectOption4Frame(RaceSplitscreenSelectOptionFrameActor
             gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].bottomEdgeTiles[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -1060,13 +985,8 @@ void drawRaceSplitscreenSelectOption4Frame(RaceSplitscreenSelectOptionFrameActor
         gRaceSplitscreenSelectFrameTiles[(u16)arg0->optionIndex].cornerTile,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
 }
 

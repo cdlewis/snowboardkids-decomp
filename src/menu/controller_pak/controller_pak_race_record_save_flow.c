@@ -19,14 +19,6 @@
 #include "game/race/player/race_player_input.h"
 #include "game/engine/system_runtime.h"
 
-#if defined(VERSION_US)
-typedef struct RaceRecordSaveCompletion {
-    s32 value;
-    s32 pad4;
-    s32 pad8;
-} RaceRecordSaveCompletion;
-
-#endif
 ControllerPakRaceRecordSaveStatusTransition gControllerPakRaceRecordSaveStatusTransition;
 
 void initControllerPakRaceRecordSaveFlow(void) {
@@ -70,25 +62,14 @@ void initControllerPakRaceRecordSaveFlow(void) {
 }
 
 void updateControllerPakRaceRecordSaveFlow(void) {
-#if defined(VERSION_JP)
-    /* Preserve the original IDO stack layout around the completion flag. */
     s32 padAfter[2];
     s32 completion;
     s32 padBefore[1];
-#else
-    RaceRecordSaveCompletion sp24;
-    RaceRecordSaveCompletion *completion;
-#endif
     CallbackTask *temp_t0;
     s16 statusCode;
     s32 fade;
 
-#if defined(VERSION_JP)
     completion = 0;
-#else
-    completion = &sp24;
-    completion->value = 0;
-#endif
     fade = gCurrentGameTask->callbackData0;
     temp_t0 = gMenuScratch1.task;
     if (fade != 0) {
@@ -278,20 +259,12 @@ void updateControllerPakRaceRecordSaveFlow(void) {
                         break;
                 }
             }
-#if defined(VERSION_JP)
             completion = gRacePlayers[0].menuState & 1;
-#else
-            completion->value = gRacePlayers[0].menuState & 1;
-#endif
         } else {
             gMenuSelectionConfirmTimer++;
         }
     }
-#if defined(VERSION_JP)
     if (completion != 0) {
-#else
-    if (completion->value != 0) {
-#endif
         gMenuSelectionConfirmTimer = 1;
     }
     if (gMenuSelectionConfirmTimer == 0x23) {

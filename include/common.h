@@ -14,6 +14,12 @@
 #include <PR/mbi.h>
 #include "game/math/geometry.h"
 
+#if defined(VERSION_JP)
+#define US_OR_JP(us, jp) jp
+#else
+#define US_OR_JP(us, jp) us
+#endif
+
 #define STICK_RIGHT 0x40000
 #define STICK_LEFT 0x80000
 #define STICK_UP 0x10000

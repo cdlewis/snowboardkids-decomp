@@ -3,10 +3,6 @@
 
 #include "common.h"
 
-#if defined(VERSION_JP)
-extern u8 gControllerPakDeletePromptState;
-#endif
-
 void initControllerPakFileDeleteFlow(void);
 void updateControllerPakFileDeleteMainOptions(void);
 void updateControllerPakFileDeleteFileList(void);

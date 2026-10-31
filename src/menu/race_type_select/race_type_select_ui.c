@@ -489,13 +489,8 @@ void drawRaceTypeSelectOption1Frame(RaceTypeSelectOptionFrameActor *arg0) {
             gRaceTypeSelectFrameTileMaps.optionFrames[(u16)arg0->optionIndex].centerTiles[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -508,13 +503,8 @@ void drawRaceTypeSelectOption1Frame(RaceTypeSelectOptionFrameActor *arg0) {
             gRaceTypeSelectFrameTileMaps.optionFrames[(u16)arg0->optionIndex].rightEdgeTiles[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
         drawMenuSpriteTileClipped(
             (s16)(arg0->x + i * 0x40),
@@ -523,13 +513,8 @@ void drawRaceTypeSelectOption1Frame(RaceTypeSelectOptionFrameActor *arg0) {
             gRaceTypeSelectFrameTileMaps.optionFrames[(u16)arg0->optionIndex].bottomEdgeTiles[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -540,13 +525,8 @@ void drawRaceTypeSelectOption1Frame(RaceTypeSelectOptionFrameActor *arg0) {
         gRaceTypeSelectFrameTileMaps.optionFrames[(u16)arg0->optionIndex].cornerTile,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
 }
 
@@ -633,13 +613,8 @@ void drawRaceTypeSelectOption2Frame(RaceTypeSelectOptionFrameActor *arg0) {
             gRaceTypeSelectFrameTileMaps.optionFrames[(u16)arg0->optionIndex].centerTiles[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -652,13 +627,8 @@ void drawRaceTypeSelectOption2Frame(RaceTypeSelectOptionFrameActor *arg0) {
             gRaceTypeSelectFrameTileMaps.optionFrames[(u16)arg0->optionIndex].rightEdgeTiles[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
         drawMenuSpriteTileClipped(
             (s16)(arg0->x + i * 0x40),
@@ -667,13 +637,8 @@ void drawRaceTypeSelectOption2Frame(RaceTypeSelectOptionFrameActor *arg0) {
             gRaceTypeSelectFrameTileMaps.optionFrames[(u16)arg0->optionIndex].bottomEdgeTiles[tileOffset],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -684,13 +649,8 @@ void drawRaceTypeSelectOption2Frame(RaceTypeSelectOptionFrameActor *arg0) {
         gRaceTypeSelectFrameTileMaps.optionFrames[(u16)arg0->optionIndex].cornerTile,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
 }
 
@@ -773,7 +733,6 @@ void drawRaceTypeSelectOption3Frame(RaceTypeSelectExitFrameActor *arg0) {
 
     tileOffset = 0;
     for (i = 0; i < 16; i++, tileOffset++) {
-#if defined(VERSION_JP)
         drawMenuSpriteTileClipped(
             arg0->x + ((i & 3) << 5),
             arg0->y + ((i / 4) << 5),
@@ -781,32 +740,20 @@ void drawRaceTypeSelectOption3Frame(RaceTypeSelectExitFrameActor *arg0) {
             gRaceTypeSelectFrameTileMaps.exitFrame.centerTiles[tileOffset],
             0,
             0x100,
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
-#else
-        drawMenuSpriteTileClipped(arg0->x + ((i & 3) << 5), arg0->y + ((i / 4) << 5), getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-                      gRaceTypeSelectFrameTileMaps.exitFrame.centerTiles[tileOffset], 0, 0x100, 0xA0, 0x49);
-#endif
     }
 
     tileOffset = 0;
     offset = 0; i = 0x80; do {
         drawMenuSpriteTileClipped(arg0->x + 0x80, arg0->y + offset, getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-#if defined(VERSION_JP)
-                      gRaceTypeSelectFrameTileMaps.exitFrame.rightEdgeTiles[tileOffset], 0, 0x100, gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F);
-#else
-                      gRaceTypeSelectFrameTileMaps.exitFrame.rightEdgeTiles[tileOffset], 0, 0x100, 0xA0, 0x49);
-#endif
+                      gRaceTypeSelectFrameTileMaps.exitFrame.rightEdgeTiles[tileOffset], 0, 0x100, MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F);
         drawMenuSpriteTileClipped(arg0->x + offset, arg0->y + 0x80, getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-#if defined(VERSION_JP)
-                      gRaceTypeSelectFrameTileMaps.exitFrame.bottomEdgeTiles[tileOffset], 0, 0x100, gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F);
+                      gRaceTypeSelectFrameTileMaps.exitFrame.bottomEdgeTiles[tileOffset], 0, 0x100, MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F);
         // clang-format on
-#else
-                      gRaceTypeSelectFrameTileMaps.exitFrame.bottomEdgeTiles[tileOffset], 0, 0x100, 0xA0, 0x49);
-#endif
         i = 0x80;
         offset += 0x40;
         tileOffset++;
@@ -814,7 +761,6 @@ void drawRaceTypeSelectOption3Frame(RaceTypeSelectExitFrameActor *arg0) {
     i++;
     i--;
 
-#if defined(VERSION_JP)
     drawMenuSpriteTileClipped(
         arg0->x + 0x80,
         arg0->y + 0x80,
@@ -822,13 +768,9 @@ void drawRaceTypeSelectOption3Frame(RaceTypeSelectExitFrameActor *arg0) {
         gRaceTypeSelectFrameTileMaps.exitFrameCornerTile,
         0,
         0x100,
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
-#else
-    drawMenuSpriteTileClipped(arg0->x + 0x80, arg0->y + 0x80, getRelocatableHeapBlockBase(gAssetHandles[0x21]),
-                  gRaceTypeSelectFrameTileMaps.exitFrameCornerTile, 0, 0x100, 0xA0, 0x49);
-#endif
 }
 // clang-format on
 

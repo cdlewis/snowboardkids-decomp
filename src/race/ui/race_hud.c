@@ -1,3 +1,4 @@
+#include "font_encoding.h"
 #include "game/race/items/race_items.h"
 #include "game/race/race_state.h"
 #include "common.h"
@@ -387,13 +388,8 @@ void drawTrickAttackChallengeHud(void *arg0) {
 // clang-format on
 
 void drawTrickAttackChallengeLabels(void *arg0) {
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(0x60, -0x61, "POINT", 5);
-    drawMenuAsciiTextDefaultScale(0x38, 0x47, "TIME LIMIT", 5);
-#else
-    drawMenuAsciiTextDefaultScale(0x60, -0x61, "Point", 5);
-    drawMenuAsciiTextDefaultScale(0x38, 0x47, "Time Limit", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(0x60, -0x61, ASCII_TEXT("Point"), 5);
+    drawMenuAsciiTextDefaultScale(0x38, 0x47, ASCII_TEXT("Time Limit"), 5);
 }
 
 // IDO code generation for this function is sensitive to source line layout.
@@ -504,11 +500,7 @@ void drawScoreAttackChallengeHud(void *arg0) {
 void drawScoreAttackChallengeLabels(void *arg0) {
     char sp18[0x20];
 
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(0x38, 0x47, "TIME LIMIT", 5);
-#else
-    drawMenuAsciiTextDefaultScale(0x38, 0x47, "Time Limit", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(0x38, 0x47, ASCII_TEXT("Time Limit"), 5);
     sprintf(sp18, "/%d", gRacePlayers[0].state.scoreAttackPointTarget);
     drawMenuAsciiTextDefaultScale(0x70, -0x48, sp18, 6);
 }
@@ -561,13 +553,8 @@ void drawTargetTimeChallengeLabels(void *arg0) {
     char sp28[0x20];
     RaceTimer *targetTime;
 
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(0x48, 0x47, "LAP TIME", 5);
-    drawMenuAsciiTextDefaultScale(0x32, -0x60, "TARGET TIME", 7);
-#else
-    drawMenuAsciiTextDefaultScale(0x48, 0x47, "Lap Time", 5);
-    drawMenuAsciiTextDefaultScale(0x32, -0x60, "Target Time", 7);
-#endif
+    drawMenuAsciiTextDefaultScale(0x48, 0x47, ASCII_TEXT("Lap Time"), 5);
+    drawMenuAsciiTextDefaultScale(0x32, -0x60, ASCII_TEXT("Target Time"), 7);
     targetTime = &gRaceCourseTargetTimes[gRaceCourseIndex.signedValue];
     sprintf(
         sp28,
@@ -632,13 +619,8 @@ void drawTimeTrialHud(void *arg0) {
 void drawTimeTrialLabels(void *unused) {
     char bestLapText[0x20];
 
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(0x48, 0x47, "LAP TIME", 5);
-    drawMenuAsciiTextDefaultScale(0x48, -0x61, "BEST LAP", 7);
-#else
-    drawMenuAsciiTextDefaultScale(0x48, 0x47, "Lap Time", 5);
-    drawMenuAsciiTextDefaultScale(0x48, -0x61, "Best Lap", 7);
-#endif
+    drawMenuAsciiTextDefaultScale(0x48, 0x47, ASCII_TEXT("Lap Time"), 5);
+    drawMenuAsciiTextDefaultScale(0x48, -0x61, ASCII_TEXT("Best Lap"), 7);
     sprintf(
         bestLapText,
         "%2.2d'%2.2d\"%2.2d",

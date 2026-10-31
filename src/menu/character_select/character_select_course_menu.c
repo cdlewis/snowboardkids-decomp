@@ -77,9 +77,6 @@ CharacterSelectOptionList *gCharacterSelectActiveCourseOptions;
 // clang-format off
 void initCharacterSelectCourseMenuFromRaceTypeSelect(void) {
     s32 var_v1;
-#if defined(VERSION_JP)
-    register s32 unused; /* Preserve the spill layout. */
-#endif
     s32 var_v0_3;
     u8 temp_v1;
     GameSaveData *var_v0;

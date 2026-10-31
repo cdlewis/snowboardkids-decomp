@@ -942,33 +942,15 @@ void initCourseSelectCourseIconList(CourseSelectIconListActor *arg0) {
         actor->targetX[playerIndex] = gCourseSelectIconListYLayout[layoutIndex][((playerIndex & 1) * 2) + 2];
         actor->targetY[playerIndex] = gCourseSelectIconListXLayout[layoutIndex][((playerIndex >= 2) * 2) + 1];
         actor->startY[playerIndex] = gCourseSelectIconListXLayout[layoutIndex][(playerIndex >= 2) * 2];
-#if defined(VERSION_JP)
-        actor->clipTop = gMenuViewportHeight / 2;
-        actor->clipRight = gMenuViewportWidth / 2;
-        actor->clipBottom = gMenuViewportHeight / 2;
-#else
-        actor->clipTop = 0x78;
-        actor->clipRight = 0xA0;
-        actor->clipBottom = 0x78;
-#endif
+        actor->clipTop = MENU_CLIP_HALF_HEIGHT;
+        actor->clipRight = MENU_CLIP_HALF_WIDTH;
+        actor->clipBottom = MENU_CLIP_HALF_HEIGHT;
         if (gPlayerCount == 1) {
-#if defined(VERSION_JP)
-            actor->clipLeft = gMenuViewportWidth / 2;
-#else
-            actor->clipLeft = 0xA0;
-#endif
+            actor->clipLeft = MENU_CLIP_HALF_WIDTH;
         } else if (gPlayerCount == 2) {
-#if defined(VERSION_JP)
-            actor->clipLeft = (gMenuViewportWidth / 2) - 0x22;
-#else
-            actor->clipLeft = 0x7E;
-#endif
+            actor->clipLeft = (MENU_CLIP_HALF_WIDTH) - 0x22;
         } else {
-#if defined(VERSION_JP)
-            actor->clipLeft = (gMenuViewportWidth / 2) - 0x18;
-#else
-            actor->clipLeft = 0x88;
-#endif
+            actor->clipLeft = (MENU_CLIP_HALF_WIDTH) - 0x18;
         }
         for (iconIndex = 0; iconIndex < 5; iconIndex++) {
             actor->y[playerIndex][iconIndex] = actor->startY[playerIndex];
@@ -2112,33 +2094,15 @@ void initCourseSelectExtraCourseIconList(CourseSelectExtraCourseIconListActor *a
         } while (playerIndex < (s32)gPlayerCount);
     }
 
-#if defined(VERSION_JP)
-    actor->clipRight = gMenuViewportWidth / 2;
-    actor->clipTop = gMenuViewportHeight / 2;
-    actor->clipBottom = gMenuViewportHeight / 2;
-#else
-    actor->clipRight = 0xA0;
-    actor->clipTop = 0x78;
-    actor->clipBottom = 0x78;
-#endif
+    actor->clipRight = MENU_CLIP_HALF_WIDTH;
+    actor->clipTop = MENU_CLIP_HALF_HEIGHT;
+    actor->clipBottom = MENU_CLIP_HALF_HEIGHT;
     if (gPlayerCount == 1) {
-#if defined(VERSION_JP)
-        actor->clipLeft = gMenuViewportWidth / 2;
-#else
-        actor->clipLeft = 0xA0;
-#endif
+        actor->clipLeft = MENU_CLIP_HALF_WIDTH;
     } else if (gPlayerCount == 2) {
-#if defined(VERSION_JP)
-        actor->clipLeft = (gMenuViewportWidth / 2) - 0x22;
-#else
-        actor->clipLeft = 0x7E;
-#endif
+        actor->clipLeft = (MENU_CLIP_HALF_WIDTH) - 0x22;
     } else {
-#if defined(VERSION_JP)
-        actor->clipLeft = (gMenuViewportWidth / 2) - 0x18;
-#else
-        actor->clipLeft = 0x88;
-#endif
+        actor->clipLeft = (MENU_CLIP_HALF_WIDTH) - 0x18;
     }
     setCallbackTaskCallback(actor, (CallbackTaskCallback)updateCourseSelectExtraCourseIconList);
 }

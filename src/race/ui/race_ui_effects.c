@@ -1,3 +1,4 @@
+#include "font_encoding.h"
 #include "game/engine/model_asset_symbols.h"
 #include "game/race/course/race_course_effects.h"
 #include "game/engine/game_task_scheduler.h"
@@ -745,18 +746,10 @@ void initRaceCourseScrollingTexture(RaceCourseScrollingTextureActor *arg0) {
 void drawRaceUiBoardReversePrompt(RaceUiPromptActor *arg0) {
     if (gCurrentViewportIndex == arg0->task.userId) {
         if (gUiBlinkTimer & 1) {
-#if defined(VERSION_JP)
-            drawMenuAsciiTextDefaultScale(-0x34, arg0->y, "BOARD REVERSE", 0);
-#else
-            drawMenuAsciiTextDefaultScale(-0x34, arg0->y, "Board Reverse", 0);
-#endif
+            drawMenuAsciiTextDefaultScale(-0x34, arg0->y, ASCII_TEXT("Board Reverse"), 0);
             return;
         }
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0x34, arg0->y, "BOARD REVERSE", 1);
-#else
-        drawMenuAsciiTextDefaultScale(-0x34, arg0->y, "Board Reverse", 1);
-#endif
+        drawMenuAsciiTextDefaultScale(-0x34, arg0->y, ASCII_TEXT("Board Reverse"), 1);
     }
 }
 
@@ -1087,15 +1080,9 @@ void drawRaceUiPrizePayoutLabels(RaceUiAlpha18Actor *arg0) {
         gDPSetRenderMode(gRegionAllocPtr++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 0xFF, 0xFF, 0xFF, arg0->alpha);
     }
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(8, -0x48, "-RANK PRIZE-", 5);
-    drawMenuAsciiTextDefaultScale(0, -0x18, "  -GET COIN-", 5);
-    drawMenuAsciiTextDefaultScale(4, 0x18, "-TOTAL MONEY-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(8, -0x48, "-Rank Prize-", 5);
-    drawMenuAsciiTextDefaultScale(0, -0x18, "  -Get Coin-", 5);
-    drawMenuAsciiTextDefaultScale(4, 0x18, "-Total Money-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(8, -0x48, ASCII_TEXT("-Rank Prize-"), 5);
+    drawMenuAsciiTextDefaultScale(0, -0x18, ASCII_TEXT("  -Get Coin-"), 5);
+    drawMenuAsciiTextDefaultScale(4, 0x18, ASCII_TEXT("-Total Money-"), 5);
     if (arg0->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
     }
@@ -1626,11 +1613,7 @@ void drawRaceUiCourseStatsLapTimeLabel(RaceUiAlpha18Actor *arg0) {
         gDPSetRenderMode(gRegionAllocPtr++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 0xFF, 0xFF, 0xFF, arg0->alpha);
     }
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-0x74, -0x3C, "-LAP TIME-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-0x74, -0x3C, "-Lap Time-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-0x74, -0x3C, ASCII_TEXT("-Lap Time-"), 5);
     if (arg0->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
     }
@@ -1898,11 +1881,7 @@ void drawRaceUiScoreAttackTargetStatus(RaceUiAlpha18Actor *arg0) {
     drawMenuAsciiTextDefaultScale(-0x54, -0x14, "*", 6);
     drawMenuAsciiTextDefaultScale(-0x3C, -0x14, buffer, 6);
     if (gRaceChallengeFailed != 0) {
-#if defined(VERSION_JP)
-            drawMenuAsciiTextDefaultScale(-0x68, -4, "TIME OUT", 4);
-#else
-        drawMenuAsciiTextDefaultScale(-0x68, -4, "Time Out", 4);
-#endif
+        drawMenuAsciiTextDefaultScale(-0x68, -4, ASCII_TEXT("Time Out"), 4);
     }
     if (arg0->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
@@ -1925,40 +1904,20 @@ void drawRaceUiHitPrizePayoutLabels(RaceUiCounterActor *arg0) {
     }
 
     if (gRaceChallengeFailed != 0) {
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-8, (s16)y, "-HIT PRIZE(*1G)-", 5);
-#else
-        drawMenuAsciiTextDefaultScale(-8, (s16)y, "-Hit Prize(*1G)-", 5);
-#endif
+        drawMenuAsciiTextDefaultScale(-8, (s16)y, ASCII_TEXT("-Hit Prize(*1G)-"), 5);
     } else {
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "-HIT PRIZE(*50G)-", 5);
-#else
-        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "-Hit Prize(*50G)-", 5);
-#endif
+        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, ASCII_TEXT("-Hit Prize(*50G)-"), 5);
     }
 
     y += 0x28;
     if (arg0->flag != 0) {
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -PERFECT HIT-", 5);
-#else
-        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -Perfect Hit-", 5);
-#endif
+        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, ASCII_TEXT("  -Perfect Hit-"), 5);
         y += 0x28;
     }
 
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "-COMPLETE BONUS-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "-Complete Bonus-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-8, (s16)y, ASCII_TEXT("-Complete Bonus-"), 5);
     y += 0x28;
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(4, (s16)y, "-TOTAL MONEY-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(4, (s16)y, "-Total Money-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(4, (s16)y, ASCII_TEXT("-Total Money-"), 5);
 
     if (arg0->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
@@ -1966,19 +1925,11 @@ void drawRaceUiHitPrizePayoutLabels(RaceUiCounterActor *arg0) {
 }
 
 void drawRaceUiScoreAttackHitLabels(void *arg0) {
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(0x20, -0x48, "HIT", 6);
-    drawMenuAsciiTextDefaultScale(0x20, -0x28, "HIT", 6);
-    drawMenuAsciiTextDefaultScale(0x20, -8, "HIT", 6);
-    drawMenuAsciiTextDefaultScale(0x20, 0x18, "HIT", 4);
-    drawMenuAsciiTextDefaultScale(0x20, 0x38, "HIT", 4);
-#else
-    drawMenuAsciiTextDefaultScale(0x20, -0x48, "Hit", 6);
-    drawMenuAsciiTextDefaultScale(0x20, -0x28, "Hit", 6);
-    drawMenuAsciiTextDefaultScale(0x20, -8, "Hit", 6);
-    drawMenuAsciiTextDefaultScale(0x20, 0x18, "Hit", 4);
-    drawMenuAsciiTextDefaultScale(0x20, 0x38, "Hit", 4);
-#endif
+    drawMenuAsciiTextDefaultScale(0x20, -0x48, ASCII_TEXT("Hit"), 6);
+    drawMenuAsciiTextDefaultScale(0x20, -0x28, ASCII_TEXT("Hit"), 6);
+    drawMenuAsciiTextDefaultScale(0x20, -8, ASCII_TEXT("Hit"), 6);
+    drawMenuAsciiTextDefaultScale(0x20, 0x18, ASCII_TEXT("Hit"), 4);
+    drawMenuAsciiTextDefaultScale(0x20, 0x38, ASCII_TEXT("Hit"), 4);
 }
 
 void updateRaceUiHitPrizeCourseValuesConfirmed(void *arg0) {
@@ -2380,11 +2331,7 @@ void drawRaceUiCourseRecordLapTimeLabel(RaceUiAlphaActor *arg0) {
         gDPSetRenderMode(gRegionAllocPtr++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 0xFF, 0xFF, 0xFF, arg0->alpha);
     }
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-0x70, -0x40, "-LAP TIME-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-0x70, -0x40, "-Lap Time-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-0x70, -0x40, ASCII_TEXT("-Lap Time-"), 5);
     if (arg0->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
     }
@@ -2405,63 +2352,31 @@ void drawRaceUiCourseRecordPayoutLabels(RaceUiDualCounterActor *arg0) {
     }
 
     if (gRaceChallengeFailed == 0) {
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0x68, -0x1F, "-TARGET-", 7);
-#else
-        drawMenuAsciiTextDefaultScale(-0x68, -0x1F, "-Target-", 7);
-#endif
+        drawMenuAsciiTextDefaultScale(-0x68, -0x1F, ASCII_TEXT("-Target-"), 7);
         targetTime = &gRaceCourseTargetTimes[gRaceCourseIndex.signedValue];
         bufp = buf - 0xC;
         sprintf(bufp, "%2.2d'%2.2d\"%2.2d", targetTime->minutes, targetTime->seconds, targetTime->fraction >> 8);
         drawMenuAsciiTextDefaultScale(-0x68, -0x16, bufp, 7);
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0x68, -8, " -FAST-", 7);
-#else
-        drawMenuAsciiTextDefaultScale(-0x68, -8, " -Fast-", 7);
-#endif
+        drawMenuAsciiTextDefaultScale(-0x68, -8, ASCII_TEXT(" -Fast-"), 7);
         sprintf(bufp, "-%2.2d'%2.2d\"%2.2d", arg0->row, arg0->column, arg0->timeFraction >> 8);
         drawMenuAsciiTextDefaultScale(-0x6C, 1, bufp, 7);
     } else {
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0x68, -0x24, "TIME OUT", 4);
-#else
-        drawMenuAsciiTextDefaultScale(-0x68, -0x24, "Time Out", 4);
-#endif
+        drawMenuAsciiTextDefaultScale(-0x68, -0x24, ASCII_TEXT("Time Out"), 4);
     }
 
     y = -0x50;
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "  -TIME PRIZE-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "  -Time Prize-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-8, (s16)y, ASCII_TEXT("  -Time Prize-"), 5);
     y += 0x20;
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, " -SPEED FAN GET-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, " -Speed Fan Get-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, ASCII_TEXT(" -Speed Fan Get-"), 5);
     y += 0x20;
     if (arg0->flag != 0) {
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -PERFECT GET-", 5);
-#else
-        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -Perfect Get-", 5);
-#endif
+        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, ASCII_TEXT("  -Perfect Get-"), 5);
         y += 0x20;
     }
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "-COMPLETE BONUS-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "-Complete Bonus-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-8, (s16)y, ASCII_TEXT("-Complete Bonus-"), 5);
     y += 0x20;
     textY = y;
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-0xC, textY, "  -TOTAL MONEY-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-0xC, textY, "  -Total Money-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-0xC, textY, ASCII_TEXT("  -Total Money-"), 5);
 
     if (arg0->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
@@ -2983,21 +2898,12 @@ void drawRaceUiTrickAttackResultLabels(RaceUiAlpha18Actor *arg0) {
         gDPSetRenderMode(gRegionAllocPtr++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 0xFF, 0xFF, 0xFF, arg0->alpha);
     }
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-0x68, -0x40, new_var2 = "-TRICK-", 6);
-    drawMenuAsciiTextDefaultScale(-0x64, -0x1C, "-MAKE-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-0x68, -0x40, new_var2 = "-Trick-", 6);
-    drawMenuAsciiTextDefaultScale(-0x64, -0x1C, "-Make-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-0x68, -0x40, new_var2 = ASCII_TEXT("-Trick-"), 6);
+    drawMenuAsciiTextDefaultScale(-0x64, -0x1C, ASCII_TEXT("-Make-"), 5);
     w0 = 8;
     if (gRaceChallengeFailed != 0) {
         new_var = w0;
-#if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0x6C, new_var, "TIME OUT", 4);
-#else
-        drawMenuAsciiTextDefaultScale(-0x6C, new_var, "Time Out", 4);
-#endif
+        drawMenuAsciiTextDefaultScale(-0x6C, new_var, ASCII_TEXT("Time Out"), 4);
     }
     if (arg0->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
@@ -3017,29 +2923,13 @@ void drawRaceUiTrickPrizePayoutLabels(RaceUiAlpha18Actor *arg0) {
     }
 
     y = -0x50;
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -TRICK PRIZE-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -Trick Prize-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, ASCII_TEXT("  -Trick Prize-"), 5);
     y += 0x28;
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "  -MAKE BONUS-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "  -Make Bonus-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-8, (s16)y, ASCII_TEXT("  -Make Bonus-"), 5);
     y += 0x28;
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "-COMPLETE BONUS-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-8, (s16)y, "-Complete Bonus-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-8, (s16)y, ASCII_TEXT("-Complete Bonus-"), 5);
     y += 0x28;
-#if defined(VERSION_JP)
-    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -TOTAL MONEY-", 5);
-#else
-    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -Total Money-", 5);
-#endif
+    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, ASCII_TEXT("  -Total Money-"), 5);
 
     if ((*arg0p)->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);

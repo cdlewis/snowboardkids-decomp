@@ -18,6 +18,9 @@
         _g->words.w1 = (cmd1);        \
     }
 
+#define MENU_SPRITE_CLIP_X(bound, offset) US_OR_JP((bound), (gMenuViewportCenterX + (offset)))
+#define MENU_SPRITE_CLIP_Y(bound, offset) US_OR_JP((bound), (gMenuViewportCenterY + (offset)))
+
 #define MENU_GLYPH_SCRIPT_NEWLINE 0xFFFD
 
 #define MENU_GLYPH_SCRIPT_SPACE 0xFFFE
@@ -948,12 +951,7 @@ void drawMenuSpriteTileClipped(
     s32 clipT;
     volatile u8 padding1[8];
     s32 x0;
-#if defined(VERSION_US)
-    s16 minX;
-    s16 minY;
-    s16 maxX;
-    s16 maxY;
-#endif
+    US_OR_JP(s16 minX; s16 minY; s16 maxX; s16 maxY;, /* Bounds are evaluated directly in JP. */)
 
     paletteBase = (u8 *)(table->entryCount + table->entries);
     entry = &table->entries[entryIndex];
@@ -965,90 +963,55 @@ void drawMenuSpriteTileClipped(
     y1 = y0 + entry->height;
     clipS = 0;
     clipT = 0;
-#if defined(VERSION_US)
-    minX = gMenuViewportCenterX - clipX;
-    maxX = gMenuViewportCenterX + clipX;
-    minY = gMenuViewportCenterY - clipY;
-    maxY = gMenuViewportCenterY + clipY;
-#endif
+    US_OR_JP(
+        {
+            minX = gMenuViewportCenterX - clipX;
+            maxX = gMenuViewportCenterX + clipX;
+            minY = gMenuViewportCenterY - clipY;
+            maxY = gMenuViewportCenterY + clipY;
 
-#if defined(VERSION_JP)
-    if (x0 >= (gMenuViewportCenterX + clipX)) {
-#else
-    if (minX < gMenuViewportCenterX - (gMenuViewportWidth / 2)) {
-        minX = gMenuViewportCenterX - (gMenuViewportWidth / 2);
-    }
-    if (gMenuViewportCenterX + (gMenuViewportWidth / 2) < maxX) {
-        maxX = gMenuViewportCenterX + (gMenuViewportWidth / 2);
-    }
-    if (minY < gMenuViewportCenterY - (gMenuViewportHeight / 2)) {
-        minY = gMenuViewportCenterY - (gMenuViewportHeight / 2);
-    }
-    if (gMenuViewportCenterY + (gMenuViewportHeight / 2) < maxY) {
-        maxY = gMenuViewportCenterY + (gMenuViewportHeight / 2);
-    }
+            if (minX < gMenuViewportCenterX - (gMenuViewportWidth / 2)) {
+                minX = gMenuViewportCenterX - (gMenuViewportWidth / 2);
+            }
+            if (gMenuViewportCenterX + (gMenuViewportWidth / 2) < maxX) {
+                maxX = gMenuViewportCenterX + (gMenuViewportWidth / 2);
+            }
+            if (minY < gMenuViewportCenterY - (gMenuViewportHeight / 2)) {
+                minY = gMenuViewportCenterY - (gMenuViewportHeight / 2);
+            }
+            if (gMenuViewportCenterY + (gMenuViewportHeight / 2) < maxY) {
+                maxY = gMenuViewportCenterY + (gMenuViewportHeight / 2);
+            }
+        },
+        {}
+    );
 
-    if (x0 >= maxX) {
-#endif
+    if (x0 >= MENU_SPRITE_CLIP_X(maxX, clipX)) {
         return;
     }
-#if defined(VERSION_JP)
-    if (y0 >= (gMenuViewportCenterY + clipY)) {
-#else
-    if (y0 >= maxY) {
-#endif
+    if (y0 >= MENU_SPRITE_CLIP_Y(maxY, clipY)) {
         return;
     }
-#if defined(VERSION_JP)
-    if (x1 < (gMenuViewportCenterX - clipX)) {
-#else
-    if (x1 < minX) {
-#endif
+    if (x1 < MENU_SPRITE_CLIP_X(minX, -clipX)) {
         return;
     }
-#if defined(VERSION_JP)
-    if (y1 < (gMenuViewportCenterY - clipY)) {
-#else
-    if (y1 < minY) {
-#endif
+    if (y1 < MENU_SPRITE_CLIP_Y(minY, -clipY)) {
         return;
     }
 
-#if defined(VERSION_JP)
-    if (x0 < (gMenuViewportCenterX - clipX)) {
-        clipS = (gMenuViewportCenterX - clipX) - x0;
-        x0 = (gMenuViewportCenterX - clipX);
-#else
-    if (x0 < minX) {
-        clipS = minX - x0;
-        x0 = minX;
-#endif
+    if (x0 < MENU_SPRITE_CLIP_X(minX, -clipX)) {
+        clipS = MENU_SPRITE_CLIP_X(minX, -clipX) - x0;
+        x0 = MENU_SPRITE_CLIP_X(minX, -clipX);
     }
-#if defined(VERSION_JP)
-    if (y0 < (gMenuViewportCenterY - clipY)) {
-        clipT = (gMenuViewportCenterY - clipY) - y0;
-        y0 = (gMenuViewportCenterY - clipY);
-#else
-    if (y0 < minY) {
-        clipT = minY - y0;
-        y0 = minY;
-#endif
+    if (y0 < MENU_SPRITE_CLIP_Y(minY, -clipY)) {
+        clipT = MENU_SPRITE_CLIP_Y(minY, -clipY) - y0;
+        y0 = MENU_SPRITE_CLIP_Y(minY, -clipY);
     }
-#if defined(VERSION_JP)
-    if (x1 >= (gMenuViewportCenterX + clipX)) {
-        x1 = (gMenuViewportCenterX + clipX) - 1;
-#else
-    if (x1 >= maxX) {
-        x1 = maxX - 1;
-#endif
+    if (x1 >= MENU_SPRITE_CLIP_X(maxX, clipX)) {
+        x1 = MENU_SPRITE_CLIP_X(maxX, clipX) - 1;
     }
-#if defined(VERSION_JP)
-    if (y1 >= (gMenuViewportCenterY + clipY)) {
-        y1 = (gMenuViewportCenterY + clipY) - 1;
-#else
-    if (y1 >= maxY) {
-        y1 = maxY - 1;
-#endif
+    if (y1 >= MENU_SPRITE_CLIP_Y(maxY, clipY)) {
+        y1 = MENU_SPRITE_CLIP_Y(maxY, clipY) - 1;
     }
 
     gDPLoadTextureTile(

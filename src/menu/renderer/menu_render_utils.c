@@ -927,6 +927,7 @@ void drawMenuAsciiFontTile(s16 x, s16 y, u16 s, u16 t, u16 paletteIndex) {
     s32 clipS;
     s32 clipT;
     s32 halfHeight;
+    const u16 *paletteArgument = US_OR_JP(NULL, &paletteIndex);
 
     x0 = x + gMenuViewportCenterX;
     y0 = y + gMenuViewportCenterY;
@@ -962,16 +963,11 @@ void drawMenuAsciiFontTile(s16 x, s16 y, u16 s, u16 t, u16 paletteIndex) {
 
                 if (gMenuAsciiFontPaletteIndex != paletteIndex) {
                     gMenuAsciiFontPaletteIndex = paletteIndex;
-#if defined(VERSION_JP)
-                    /* Taking the address makes IDO reload the homed palette argument. */
-                    gDPLoadTLUT_pal16(gRegionAllocPtr++, 0, (*(u16 *)&paletteIndex << 5) + (u8 *)gMenuAsciiFontPaletteBase);
-#else
                     gDPLoadTLUT_pal16(
                         gRegionAllocPtr++,
                         0,
-                        (SPRITE_PALETTE_INDEX(sMenuAsciiFontAsset, paletteIndex) << 5) + (u8 *)gMenuAsciiFontPaletteBase
+                        (SPRITE_PALETTE_INDEX(sMenuAsciiFontAsset, US_OR_JP(paletteIndex, *paletteArgument)) << 5) + (u8 *)gMenuAsciiFontPaletteBase
                     );
-#endif
                 }
 
                 gSPTextureRectangle(
@@ -1115,70 +1111,50 @@ void drawMenuAsciiCharLegacy(s16 x, s16 y, volatile s32 ch, u16 arg3) {
 #endif
 void drawMenuAsciiTextDefaultScale(s16 x, s16 y, const char *text, u16 palette) {
     s32 cursorX;
-#if defined(VERSION_JP)
-    s32 cursorY;
-#endif
     const char *cursor;
-#if defined(VERSION_US)
     char mask;
     s32 cursorY;
     s32 initialX;
     s32 first;
-#endif
     s32 character;
-#if defined(VERSION_JP)
     s32 glyph;
-#endif
     s32 newline;
-#if defined(VERSION_US)
-    s32 more;
-#endif
 
-#if defined(VERSION_US)
     mask = 0xFF;
-    first = *text & mask;
-#endif
+    first = US_OR_JP(*text & mask, 0);
     cursorX = x;
-#if defined(VERSION_US)
     cursor = text;
-#endif
     cursorY = y;
-#if defined(VERSION_JP)
-    newline = '\n';
-    for (cursor = text; *cursor != 0; cursor++) {
-        character = (u8)*cursor;
-#else
     initialX = cursorX;
-    if (first != 0) {
+    newline = 0xA;
+    if (US_OR_JP(first, *cursor) != 0) {
         character = first & 0xFF;
-        newline = 0xA;
-        more = 1;
-        while (more) {
-#endif
+        do {
+            character = US_OR_JP(character, (u8)*cursor);
             if (newline == character) {
-#if defined(VERSION_JP)
-            cursorX = x;
-#else
-                cursorX = initialX;
-#endif
+                cursorX = US_OR_JP(initialX, x);
                 cursorY += 8;
             } else {
-#if defined(VERSION_JP)
-            glyph = character - 0x20;
-            if ((u32)glyph < 0x40) {
-                drawMenuAsciiFontTile(cursorX, cursorY, ((glyph & 7) * 8) & 0xFFFF & 0xFFFF, glyph & 0xFF & 0x38, palette);
-            }
-#else
-                drawMenuAsciiCharLegacy(cursorX, cursorY, character, palette);
-#endif
+                US_OR_JP(
+                    { drawMenuAsciiCharLegacy(cursorX, cursorY, character, palette); },
+                    {
+                        glyph = character - 0x20;
+                        if ((u32)glyph < 0x40) {
+                            drawMenuAsciiFontTile(
+                                cursorX,
+                                cursorY,
+                                ((glyph & 7) * 8) & 0xFFFF & 0xFFFF,
+                                glyph & 0xFF & 0x38,
+                                palette
+                            );
+                        }
+                    }
+                );
                 cursorX += 8;
-#if defined(VERSION_US)
             }
-            character = cursor[1];
+            US_OR_JP(character = cursor[1], (void)0);
             cursor++;
-            more = character != 0;
-#endif
-        }
+        } while (US_OR_JP(character, *cursor) != 0);
     }
 }
 

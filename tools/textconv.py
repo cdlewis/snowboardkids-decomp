@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert readable _("text") expressions to MenuGlyphScript values."""
+"""Convert menu glyph strings and regional ASCII labels before C compilation."""
 
 import argparse
 import re
@@ -9,7 +9,7 @@ from pathlib import Path
 
 SOURCE_TOKEN_PATTERN = re.compile(
     r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\''
-    r'|(?<![A-Za-z0-9_])(?P<macro>_SMALL_FRAGMENT|_SMALL|_FRAGMENT|_)(?![A-Za-z0-9_])',
+    r'|(?<![A-Za-z0-9_])(?P<macro>US_OR_JP|ASCII_TEXT|_SMALL_FRAGMENT|_SMALL|_FRAGMENT|_)(?![A-Za-z0-9_])',
     re.DOTALL,
 )
 RAW_WORD_PATTERN = re.compile(r"0x([0-9A-Fa-f]{4})")
@@ -152,7 +152,136 @@ def _read_string_literal(source, start):
     raise TextConversionError("unterminated _() string literal")
 
 
-def process_source(source, characters, named_values, small_charmap=None):
+def _read_text_literals(source, cursor, version):
+    literals = []
+    cursor = _skip_trivia(source, cursor)
+    while cursor < len(source):
+        if source[cursor] == '"':
+            literal, cursor = _read_string_literal(source, cursor + 1)
+            literals.append(literal)
+        elif re.match(r'US_OR_JP\b', source[cursor:]):
+            cursor = _skip_trivia(source, cursor + len("US_OR_JP"))
+            if cursor >= len(source) or source[cursor] != "(":
+                raise TextConversionError("US_OR_JP requires two text arguments")
+            us, cursor = _read_text_literals(source, cursor + 1, version)
+            if not us or cursor >= len(source) or source[cursor] != ",":
+                raise TextConversionError("US_OR_JP requires two text arguments")
+            jp, cursor = _read_text_literals(source, cursor + 1, version)
+            if not jp or cursor >= len(source) or source[cursor] != ")":
+                raise TextConversionError("US_OR_JP requires two text arguments")
+            literals.extend(us if version == "us" else jp)
+            cursor += 1
+        else:
+            break
+        cursor = _skip_trivia(source, cursor)
+    return literals, cursor
+
+
+def _ascii_text_literal(literals, uppercase):
+    values = []
+    escapes = {"a": 7, "b": 8, "f": 12, "n": 10, "r": 13, "t": 9, "v": 11,
+               "\\": 92, "'": 39, '"': 34, "?": 63}
+    for literal in literals:
+        index = 0
+        while index < len(literal):
+            character = literal[index]
+            index += 1
+            if character != "\\":
+                value = ord(character)
+                if value > 127:
+                    raise TextConversionError("ASCII_TEXT requires ASCII characters")
+            else:
+                if index == len(literal):
+                    raise TextConversionError("trailing backslash in ASCII_TEXT")
+                escape = literal[index]
+                index += 1
+                if escape in escapes:
+                    value = escapes[escape]
+                elif escape in "01234567":
+                    start = index - 1
+                    while index < min(start + 3, len(literal)) and literal[index] in "01234567":
+                        index += 1
+                    value = int(literal[start:index], 8)
+                elif escape == "x":
+                    start = index
+                    while index < len(literal) and literal[index] in "0123456789abcdefABCDEF":
+                        index += 1
+                    if index == start:
+                        raise TextConversionError("empty hexadecimal escape in ASCII_TEXT")
+                    value = int(literal[start:index], 16)
+                else:
+                    raise TextConversionError(f"unsupported ASCII_TEXT escape \\{escape}")
+            if value > 255:
+                raise TextConversionError("ASCII_TEXT escape exceeds one byte")
+            values.append(value - 32 if uppercase and 97 <= value <= 122 else value)
+    escaped = {34: r'\"', 92: r'\\', 10: r'\n', 13: r'\r', 9: r'\t'}
+    return '"' + "".join(escaped.get(value, chr(value) if 32 <= value < 127 else f"\\{value:03o}")
+                         for value in values) + '"'
+
+
+def _select_region_source(source, version):
+    """Select macro arguments without collapsing their statement line layout."""
+    output = []
+    position = 0
+    while True:
+        match = SOURCE_TOKEN_PATTERN.search(source, position)
+        if match is None:
+            output.append(source[position:])
+            break
+        if match.group("macro") != "US_OR_JP":
+            output.append(source[position:match.end()])
+            position = match.end()
+            continue
+        opening = _skip_trivia(source, match.end())
+        if opening >= len(source) or source[opening] != "(":
+            output.append(source[position:match.end()])
+            position = match.end()
+            continue
+        cursor, depth, comma = opening + 1, 1, None
+        start = cursor
+        while cursor < len(source):
+            if source.startswith(("//", "/*"), cursor):
+                cursor = _skip_trivia(source, cursor)
+                continue
+            if source[cursor] in ('"', "'"):
+                quote = source[cursor]
+                cursor += 1
+                while cursor < len(source):
+                    if source[cursor] == "\\":
+                        cursor += 2
+                    elif source[cursor] == quote:
+                        cursor += 1
+                        break
+                    else:
+                        cursor += 1
+                continue
+            char = source[cursor]
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            elif char == "," and depth == 1:
+                if comma is not None:
+                    raise TextConversionError("US_OR_JP requires exactly two arguments")
+                comma = cursor
+            cursor += 1
+        if depth or comma is None:
+            raise TextConversionError("US_OR_JP requires exactly two arguments")
+        selected = source[start:comma] if version == "us" else source[comma + 1:cursor]
+        selected = _select_region_source(selected, version)
+        output.append(source[position:match.start()])
+        output.append(selected)
+        output.append("\n" * (source[match.start():cursor + 1].count("\n") - selected.count("\n")))
+        position = cursor + 1
+    return "".join(output)
+
+
+def process_source(source, characters, named_values, small_charmap=None, version="us"):
+    if version not in ("us", "jp"):
+        raise TextConversionError("version must be us or jp")
+    source = _select_region_source(source, version)
     if "font_encoding.h" not in source:
         return source
 
@@ -173,25 +302,23 @@ def process_source(source, characters, named_values, small_charmap=None):
             output.append(source[position:match.end()])
             position = match.end()
             continue
-        cursor = _skip_trivia(source, opening + 1)
-        literals = []
-        while cursor < len(source) and source[cursor] == '"':
-            literal, cursor = _read_string_literal(source, cursor + 1)
-            literals.append(literal)
-            cursor = _skip_trivia(source, cursor)
+        literals, cursor = _read_text_literals(source, opening + 1, version)
         if not literals or cursor >= len(source) or source[cursor] != ")":
-            raise TextConversionError("_() must contain string literals only")
+            raise TextConversionError(f"{match.group('macro')}() must contain string literals only")
         output.append(source[position:match.start()])
         macro_name = match.group("macro")
         text = "".join(literals)
-        if macro_name.startswith("_SMALL"):
+        if macro_name == "ASCII_TEXT":
+            output.append(_ascii_text_literal(literals, uppercase=(version == "jp")))
+        elif macro_name.startswith("_SMALL"):
             if small_charmap is None:
                 small_charmap = parse_charmap(Path(__file__).with_name("charmap.small.txt"))
             glyphs, directives = small_charmap
         else:
             glyphs, directives = characters, named_values
-        values = encode_text(text, glyphs, directives, append_terminator=not macro_name.endswith("FRAGMENT"))
-        output.append(", ".join(f"0x{value:04X}" for value in values))
+        if macro_name != "ASCII_TEXT":
+            values = encode_text(text, glyphs, directives, append_terminator=not macro_name.endswith("FRAGMENT"))
+            output.append(", ".join(f"0x{value:04X}" for value in values))
         # Preserve following source line numbers, including when clang-format
         # wraps a call or splits its string into adjacent literals.
         output.append("\n" * source[match.start():cursor + 1].count("\n"))
@@ -229,6 +356,7 @@ def main(argv=None):
     parser.add_argument("output")
     parser.add_argument("--decode", action="store_true", help="decode big-endian u16 binary to readable text")
     parser.add_argument("--small-charmap", type=Path, default=Path(__file__).with_name("charmap.small.txt"))
+    parser.add_argument("--version", choices=("us", "jp"), default="us")
     args = parser.parse_args(argv)
 
     try:
@@ -240,7 +368,7 @@ def main(argv=None):
             converted = decode_text([int.from_bytes(data[i:i+2], "big") for i in range(0, len(data), 2)], characters, named_values)
         else:
             source = sys.stdin.read() if args.input == "-" else Path(args.input).read_text()
-            converted = process_source(source, characters, named_values, parse_charmap(args.small_charmap))
+            converted = process_source(source, characters, named_values, parse_charmap(args.small_charmap), args.version)
         if args.output == "-":
             sys.stdout.write(converted)
         else:

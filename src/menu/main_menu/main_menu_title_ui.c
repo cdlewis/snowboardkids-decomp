@@ -15,10 +15,6 @@
 
 #define TITLE_SCREEN_TEXTURE_HANDLE (gAssetHandles[0x21])
 
-#if defined(VERSION_JP)
-const char gMainMenuTitleTrademarkText[16] = "TM";
-#endif
-
 void drawMainMenuTitleLogo(MainMenuTitleLogoActor *arg0) {
     drawMenuTilemapSprite(&arg0->tilemapSprite.render, MENU_TILEMAP_TEXEL_8B, arg0->common.x, arg0->common.y);
 }
@@ -74,7 +70,7 @@ void drawMainMenuTitleOptions(MainMenuTitleOptionsActor *arg0) {
 
 #if defined(VERSION_JP)
     drawMenuSprite(-0x46, 0x54, getRelocatableHeapBlockBase(TITLE_SCREEN_TEXTURE_HANDLE), 0xA, 0x20, 0x20, 0, 0);
-    drawMenuAsciiText(0x68, -0xA, (u8 *)gMainMenuTitleTrademarkText, 0, 0x100);
+    drawMenuAsciiText(0x68, -0xA, "TM", 0, 0x100);
 #else
     drawMenuSprite(-0x48, 0x4F, getRelocatableHeapBlockBase(TITLE_SCREEN_TEXTURE_HANDLE), 0xA, 0x20, 0x20, 0, 0);
     drawMenuAsciiText(0x68, -0x1A, "TM", 0, 0x100);

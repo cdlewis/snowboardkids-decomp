@@ -940,9 +940,6 @@ void drawControllerPakFileDeleteFileList(ControllerPakFileListActor *arg0) {
         textB0[2] = 0xFFFF;
         drawMenuGlyphScript(arg0->positions[0].x + state, arg0->positions[0].y + j * 0x10, textB0, 1, alpha, 8);
 
-#if defined(VERSION_JP)
-        for (;;) {
-#endif
         if (gControllerPakFileStates[fileIndex].company_code != 0) {
             var_a3 = 0;
             for (i = 0; i < 0x10; i++) {
@@ -959,21 +956,13 @@ void drawControllerPakFileDeleteFileList(ControllerPakFileListActor *arg0) {
 
             fileNameText[16] = 0xFFFE;
             fileNameText[17] = 0xFFFE;
-#if defined(VERSION_JP)
-                if (gControllerPakFileStates[fileIndex].ext_name[0] != 0) {
-#else
-            insertIndex = gControllerPakFileStates[fileIndex].ext_name[0];
-            if (insertIndex != 0) {
-#endif
+            US_OR_JP(insertIndex = gControllerPakFileStates[fileIndex].ext_name[0];,)
+            if (US_OR_JP(insertIndex, gControllerPakFileStates[fileIndex].ext_name[0]) != 0) {
                 if (var_a3 == 0) {
                     var_a3 = 0x10;
                 }
                 fileNameText[var_a3] = 0x2C;
-#if defined(VERSION_JP)
-                    fileNameText[var_a3 + 1] = gControllerPakFileStates[fileIndex].ext_name[0] - 0x10;
-#else
-                fileNameText[var_a3 + 1] = insertIndex - 0x10;
-#endif
+                fileNameText[var_a3 + 1] = US_OR_JP(insertIndex, gControllerPakFileStates[fileIndex].ext_name[0]) - 0x10;
             }
             fileNameText[18] = 0xFFFF;
             drawMenuGlyphScript(arg0->positions[1].x, arg0->positions[1].y + j * 0x10, fileNameText, 1, alpha, 8);
@@ -1016,22 +1005,20 @@ void drawControllerPakFileDeleteFileList(ControllerPakFileListActor *arg0) {
             digits = gControllerPakFileStates[fileIndex].file_size >> 8;
             i = 0;
             var_a0 = 0;
-            while (1) {
+            do {
                 textB0[2 - var_a0] = digits % 10;
                 digits = digits / 10;
                 var_a0++;
-                if (digits == 0) {
-                    break;
-                }
-            }
+            } while (digits != 0);
             textB0[3] = 0xFFFF;
-#if defined(VERSION_JP)
-                drawMenuGlyphScript(arg0->positions[2].x, arg0->positions[2].y + j * 0x10, textB0, 1, alpha, 8);
-            }
-            break;
-#else
-            drawMenuGlyphScript(arg0->positions[4].x, arg0->positions[4].y + j * 0x10, textB0, 1, alpha, 8);
-#endif
+            drawMenuGlyphScript(
+                arg0->positions[US_OR_JP(4, 2)].x,
+                arg0->positions[US_OR_JP(4, 2)].y + j * 0x10,
+                textB0,
+                1,
+                alpha,
+                8
+            );
         }
         fileIndex++;
     }
@@ -1233,17 +1220,9 @@ void updateControllerPakFileDeleteErrorPromptUi(ControllerPakDeletePromptActor *
     u8 globalState;
     u8 state;
     u8 *statePtr;
-#if defined(VERSION_US)
     ControllerPakMenuState *menuState = &gControllerPakMenuState;
-#endif
 
-/* JP uses a separate load relocation; merging it with the final struct
-     * store changes IDO address reuse and switch scheduling. */
-#if defined(VERSION_JP)
-    globalState = gControllerPakDeletePromptState;
-#else
     globalState = gControllerPakMenuState.unk6;
-#endif
     state = arg0->timer;
     if (globalState != state) {
         state = globalState;
@@ -1277,11 +1256,7 @@ void updateControllerPakFileDeleteErrorPromptUi(ControllerPakDeletePromptActor *
             break;
     }
 
-#if defined(VERSION_JP)
-    gControllerPakMenuState.unk6 = state;
-#else
     menuState->unk6 = state;
-#endif
     if (*statePtr == 3) {
         removeCallbackTask(arg0);
         return;

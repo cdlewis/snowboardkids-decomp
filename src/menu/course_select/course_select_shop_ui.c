@@ -704,13 +704,8 @@ void drawShopMenuUnselectedModePanel(ShopMenuWidgetActor *arg0) {
             gShopMenuPanelFrameTilemaps[(u16)arg0->sprite.index].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -722,13 +717,8 @@ void drawShopMenuUnselectedModePanel(ShopMenuWidgetActor *arg0) {
             gShopMenuPanelFrameTilemaps[(u16)arg0->sprite.index].right[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + i * 0x40,
@@ -737,13 +727,8 @@ void drawShopMenuUnselectedModePanel(ShopMenuWidgetActor *arg0) {
             gShopMenuPanelFrameTilemaps[(u16)arg0->sprite.index].bottom[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -754,13 +739,8 @@ void drawShopMenuUnselectedModePanel(ShopMenuWidgetActor *arg0) {
         gShopMenuPanelFrameTilemaps[(u16)arg0->sprite.index].corner,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
 }
 
@@ -846,13 +826,8 @@ void drawShopMenuCourseListPanel(ShopMenuWidgetActor *arg0) {
             gShopMenuPanelFrameTilemaps[(u16)arg0->sprite.index - 1].center[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -865,13 +840,8 @@ void drawShopMenuCourseListPanel(ShopMenuWidgetActor *arg0) {
             gShopMenuPanelFrameTilemaps[(u16)arg0->sprite.index - 1].right[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
         drawMenuSpriteTileClipped(
             arg0->x + offset,
@@ -880,13 +850,8 @@ void drawShopMenuCourseListPanel(ShopMenuWidgetActor *arg0) {
             gShopMenuPanelFrameTilemaps[(u16)arg0->sprite.index - 1].bottom[i],
             0,
             0x100,
-#if defined(VERSION_JP)
-            gMenuViewportWidth / 2,
-            (gMenuViewportHeight / 2) - 0x2F
-#else
-            0xA0,
-            0x49
-#endif
+            MENU_CLIP_HALF_WIDTH,
+            (MENU_CLIP_HALF_HEIGHT) - 0x2F
         );
     }
 
@@ -897,13 +862,8 @@ void drawShopMenuCourseListPanel(ShopMenuWidgetActor *arg0) {
         gShopMenuPanelFrameTilemaps[(u16)arg0->sprite.index - 1].corner,
         0,
         0x100,
-#if defined(VERSION_JP)
-        gMenuViewportWidth / 2,
-        (gMenuViewportHeight / 2) - 0x2F
-#else
-        0xA0,
-        0x49
-#endif
+        MENU_CLIP_HALF_WIDTH,
+        (MENU_CLIP_HALF_HEIGHT) - 0x2F
     );
 }
 

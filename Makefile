@@ -359,7 +359,7 @@ $(BUILD_DIR)/%.o: %.s
 
 $(TEXTCONV_DIR)/%.c: %.c $(TOOLS_DIR)/textconv.py $(CHARMAP) $(SMALL_CHARMAP)
 	@mkdir -p $(dir $@)
-	$(V)$(TEXTCONV) $(CHARMAP) $< $@ --small-charmap $(SMALL_CHARMAP)
+	$(V)$(TEXTCONV) $(CHARMAP) $< $@ --small-charmap $(SMALL_CHARMAP) --version $(VERSION)
 
 # IDO's object writer rounds BSS sections to 16 bytes. These data-only files
 # are assembled from IDO's normal output with GNU as so -no-pad-sections can
