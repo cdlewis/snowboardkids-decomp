@@ -504,81 +504,28 @@ void initTitleMenuSparkle(MenuScreenEffectActor *arg0) {
     setCallbackTaskCallback(arg0, (CallbackTaskCallback)renderTitleMenuSparkle);
 }
 
-#if defined(VERSION_JP)
 void drawCourseRecordBanner(MenuScreenEffectActor *arg0) {
-#endif
-// IDO code generation for this function is sensitive to source line layout.
-#if defined(VERSION_JP)
-    {
-        gDPPipeSync(gRegionAllocPtr++);
-        gDPSetCombineMode(gRegionAllocPtr++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
-        gDPSetRenderMode(gRegionAllocPtr++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-        gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 255, 255, 255, arg0->unk18.half.lo);
-        drawAssetTableSprite(-0x54, -0x10, getRelocatableHeapBlockBase(gAssetHandles[28]), 0x5D);
-        drawAssetTableSprite(4, -0x10, getRelocatableHeapBlockBase(gAssetHandles[28]), 0x5E);
-        if (arg0) {}
-        drawAssetTableSprite(
-            -0x4C,
-            -0xC,
-            getRelocatableHeapBlockBase(gAssetHandles[29]),
-            (u16)courseRecordDigitTileOffsets[gRaceCourseIndex.signedValue]
-        );
-        drawAssetTableSprite(
-            4,
-            -0xC,
-            getRelocatableHeapBlockBase(gAssetHandles[29]),
-            courseRecordDigitTileOffsets[gRaceCourseIndex.signedValue] + 1
-        );
-        gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
-#else
-// clang-format off
-void drawCourseRecordBanner(MenuScreenEffectActor *arg0) {
-    Gfx *gfx;
-
-    gfx = gRegionAllocPtr;
-    gRegionAllocPtr = gfx + 1;
-    /* IDO scheduling for this function depends on this block staying on one line. */
-    do { \
-        gfx->words.w0 = 0xE7000000; \
-        gfx->words.w1 = 0; \
-        gfx = gRegionAllocPtr; \
-        gRegionAllocPtr = gfx + 1; \
-        gfx->words.w0 = 0xFC119623; \
-        gfx->words.w1 = 0xFF2FFFFF; \
-        gfx = gRegionAllocPtr; \
-        gRegionAllocPtr = gfx + 1; \
-        gfx->words.w0 = 0xB900031D; \
-        gfx->words.w1 = 0x00504240; \
-        gfx = gRegionAllocPtr; \
-        gRegionAllocPtr = gfx + 1; \
-        gfx->words.w0 = 0xFA000000; \
-        gfx->words.w1 = (arg0->unk18.half.lo & 0xFF) | (~0xFF); \
-        drawAssetTableSprite(-0x54, -0x10, getRelocatableHeapBlockBase(gAssetHandles[28]), 0x5D); \
-        drawAssetTableSprite(4, -0x10, getRelocatableHeapBlockBase(gAssetHandles[28]), 0x5E); \
-        if (arg0) {} \
-        drawAssetTableSprite( \
-            -0x4C, \
-            -0xC, \
-            getRelocatableHeapBlockBase(gAssetHandles[29]), \
-            (u16)courseRecordDigitTileOffsets[gRaceCourseIndex.signedValue] \
-        ); \
-        drawAssetTableSprite( \
-            4, \
-            -0xC, \
-            getRelocatableHeapBlockBase(gAssetHandles[29]), \
-            courseRecordDigitTileOffsets[gRaceCourseIndex.signedValue] + 1 \
-        ); \
-        gfx = gRegionAllocPtr; \
-        gRegionAllocPtr = gfx + 1; \
-        gfx->words.w0 = 0x06000000; \
-        gfx->words.w1 = (u32)gMenuRenderModeResetDl; \
-    } while (0);
-#endif
+    gDPPipeSync(gRegionAllocPtr++);
+    gDPSetCombineMode(gRegionAllocPtr++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+    gDPSetRenderMode(gRegionAllocPtr++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+    gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 255, 255, 255, arg0->unk18.half.lo);
+    drawAssetTableSprite(-0x54, -0x10, getRelocatableHeapBlockBase(gAssetHandles[28]), 0x5D);
+    drawAssetTableSprite(4, -0x10, getRelocatableHeapBlockBase(gAssetHandles[28]), 0x5E);
+    if (arg0) {}
+    drawAssetTableSprite(
+        -0x4C,
+        -0xC,
+        getRelocatableHeapBlockBase(gAssetHandles[29]),
+        (u16)courseRecordDigitTileOffsets[gRaceCourseIndex.signedValue]
+    );
+    drawAssetTableSprite(
+        4,
+        -0xC,
+        getRelocatableHeapBlockBase(gAssetHandles[29]),
+        courseRecordDigitTileOffsets[gRaceCourseIndex.signedValue] + 1
+    );
+    gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
 }
-// clang-format on
-#if defined(VERSION_JP)
-}
-#endif
 
 void updateCourseRecordBannerFadeOut(MenuScreenEffectActor *arg0) {
     s16 v = arg0->unk18.half.hi;

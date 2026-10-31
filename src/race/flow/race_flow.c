@@ -955,16 +955,12 @@ void drawRacePauseMenu(void *arg0) {
 // IDO code generation for this function is sensitive to source line layout.
 // clang-format off
 void updateRaceGameplayFlow(void) {
-#if defined(VERSION_US)
-    RacePlayer *player;
-#endif
     s32 opened;
     s32 i;
     s32 input;
     s32 selection;
     s32 valueTwo;
 
-#if defined(VERSION_JP)
     opened = 0;
     for (i = 0; i < gPlayerCount; i++) {
         if (((gRacePlayers[i].soundDisabled == 0) && (gRaceUpdatePaused == 0)) &&
@@ -991,81 +987,40 @@ void updateRaceGameplayFlow(void) {
                         enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
                         input = gPlayerInputPressed[i];
                     }
-#else
-    opened = 0; \
-    i = 0; \
-    if (gPlayerCount > 0) { \
-        player = gRacePlayers; \
-        do { \
-            if (((player->soundDisabled == 0) && (gRaceUpdatePaused == 0)) && (gPlayerInputPressed[i] & START_BUTTON)) { \
-                gRacePauseMenuSelection = 0; \
-                gRaceUpdatePaused = 1; \
-                opened = 1; \
-                enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL); \
-                requestRumbleMotorInit(0); \
-                requestRumbleMotorInit(1); \
-                requestRumbleMotorInit(2); \
-                requestRumbleMotorInit(3); \
-            } \
-            i++; \
-            player++; \
-        } while (i < gPlayerCount); \
-    } \
-    valueTwo = 2; \
-    if ((gRaceUpdatePaused != 0) && (opened == 0)) { \
-        i = 0; \
-        if (gPlayerCount > 0) { \
-            player = gRacePlayers; \
-            do { \
-                if (player->soundDisabled == 0) { \
-                    input = gPlayerInputPressed[i]; \
-                    if (input & (STICK_UP | U_JPAD)) { \
-                        selection = gRacePauseMenuSelection; \
-                        if (selection != 0) { \
-                            gRacePauseMenuSelection = selection - 1; \
-                            enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL); \
-                            input = gPlayerInputPressed[i]; \
-                        }
-#endif
-                    }
-                    if (input & (STICK_DOWN | D_JPAD)) {
-                        selection = gRacePauseMenuSelection;
-                        if (valueTwo != selection) {
-                            gRacePauseMenuSelection = selection + 1;
-                            enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
-                            input = gPlayerInputPressed[i];
-                        }
-                    }
-                    if (input & START_BUTTON) {
-                        input = gRacePauseMenuSelection;
-                        if (input == 0) {
-                            gRaceUpdatePaused = 0;
-                            enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
-                            input = gRacePauseMenuSelection;
-                        }
-                        if (input == 1) {
-                            gRaceRumbleEnabled = 0;
-                            gRaceUpdatePaused = 0;
-                            gFramebufferSwapHold = 1;
-                            enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
-                            setCurrentGameTaskCallback(finalizeRaceExitFlow, 0);
-                            return;
-                        }
-                        if (valueTwo == input) {
-                            gRaceRumbleEnabled = 0;
-                            gRaceUpdatePaused = 0;
-                            gFramebufferSwapHold = 1;
-                            enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
-                            setCurrentGameTaskCallback(finalizeRaceExitFlow, 0);
-                            return;
-                        }
+                }
+                if (input & (STICK_DOWN | D_JPAD)) {
+                    selection = gRacePauseMenuSelection;
+                    if (valueTwo != selection) {
+                        gRacePauseMenuSelection = selection + 1;
+                        enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
+                        input = gPlayerInputPressed[i];
                     }
                 }
-#if defined(VERSION_US)
-                i++;
-                player++;
-            } while (i < gPlayerCount);
-#endif
+                if (input & START_BUTTON) {
+                    input = gRacePauseMenuSelection;
+                    if (input == 0) {
+                        gRaceUpdatePaused = 0;
+                        enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
+                        input = gRacePauseMenuSelection;
+                    }
+                    if (input == 1) {
+                        gRaceRumbleEnabled = 0;
+                        gRaceUpdatePaused = 0;
+                        gFramebufferSwapHold = 1;
+                        enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
+                        setCurrentGameTaskCallback(finalizeRaceExitFlow, 0);
+                        return;
+                    }
+                    if (valueTwo == input) {
+                        gRaceRumbleEnabled = 0;
+                        gRaceUpdatePaused = 0;
+                        gFramebufferSwapHold = 1;
+                        enqueueSoundEffect(SFX_MENU_ACCEPT, SFX_PRIORITY_NORMAL);
+                        setCurrentGameTaskCallback(finalizeRaceExitFlow, 0);
+                        return;
+                    }
+                }
+            }
         }
         addRenderCallback(&gMenuRenderCallbackList, drawRacePauseMenu, 0);
     }

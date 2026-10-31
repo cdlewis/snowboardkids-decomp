@@ -112,10 +112,6 @@
 
 #define TIME_TRIAL_RECORD_DELTA_POPUP_HOLD_TIMER 0x5A
 
-#if defined(VERSION_JP)
-#define RACE_UI_TRAIL_GFX_ALLOC_PTR (*(RaceUiDisplayCommand **)&gRegionAllocPtr)
-#endif
-
 typedef struct {
     /* 0x00 */ u8 pad0[4];
     /* 0x04 */ Vec3i vec;
@@ -123,21 +119,17 @@ typedef struct {
     /* 0x22 */ u8 pad22[4];
 } RaceUiSparkleScratch;
 
-#if defined(VERSION_JP)
+typedef struct {
+    Transform3D transform;
+    s16 unused[2];
+} RaceUiTransformScratch;
+
 typedef struct {
     /* 0x00 */ u8 pad0[4];
     /* 0x04 */ Vec3i vec;
     /* 0x10 */ Mat3x3 matrix;
     /* 0x22 */ u8 pad22[0xC];
 } RaceUiSparkleTransformScratch;
-
-typedef struct {
-    struct {
-        u32 w0;
-        u32 w1;
-    } words;
-} RaceUiDisplayCommand;
-#endif
 
 RaceCourseScrollingTextureInit gRaceCourseScrollingTextureInit[RACE_COURSE_SCROLLING_TEXTURE_COUNT] = {
     { (s32)QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_DISPLAY_LIST_command_000000, 0x0044, 0x00, 0x00 },
@@ -2905,7 +2897,6 @@ void drawRaceUiTrickAttackCourseValues(RaceUiCourseStatsActor *arg0) {
     s32 space;
 
     y = -0x50;
-#if defined(VERSION_JP)
     // clang-format off
     i = 0; \
     space = ' '; \
@@ -2918,25 +2909,12 @@ void drawRaceUiTrickAttackCourseValues(RaceUiCourseStatsActor *arg0) {
             color = 0xC; \
         } else {
             // clang-format on
-#else
-    i = 0; \
-    space = ' '; \
-    do { \
-        char buffer[8]; \
-        drawAssetTableSprite(-8, (s16)y, getRelocatableHeapBlockBase(gAssetHandles[0x1F]), i + 0x77); \
-        if ((i == arg0->task.userId) && (gUiBlinkTimer & 1)) { \
-            color = 0x10; \
-        } else if (i < 3) { \
-            color = 0xC; \
-        } else {
-#endif
             color = 0xD;
         }
 
         sprintf(buffer, "%4d", gGameSaveDataBuffer[0].trickAttackScores[gRaceCourseIndex.signedValue][i]);
 
         if ((u8)buffer[0] != space) {
-#if defined(VERSION_JP)
             drawAssetTableSpriteWithExplicitPalette(
                 0x10,
                 (s16)y,
@@ -2945,49 +2923,59 @@ void drawRaceUiTrickAttackCourseValues(RaceUiCourseStatsActor *arg0) {
                 color
             );
             {}
-#else
-            drawAssetTableSpriteWithExplicitPalette(0x10, (s16)y, getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
-                          buffer[0] - 5, color);
-            do { } while (0);
-#endif
         }
         if ((u8)buffer[1] != space) {
-            drawAssetTableSpriteWithExplicitPalette(0x18, (s16)y, getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
-                          buffer[1] - 5, (u16)color);
+            drawAssetTableSpriteWithExplicitPalette(
+                0x18,
+                (s16)y,
+                getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
+                buffer[1] - 5,
+                (u16)color
+            );
         }
         if ((u8)buffer[2] != space) {
-            drawAssetTableSpriteWithExplicitPalette(0x20, (s16)y, getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
-                          buffer[2] - 5, (u16)color);
+            drawAssetTableSpriteWithExplicitPalette(
+                0x20,
+                (s16)y,
+                getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
+                buffer[2] - 5,
+                (u16)color
+            );
         }
         if ((u8)buffer[3] != space) {
-            drawAssetTableSpriteWithExplicitPalette(0x28, (s16)y, getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
-                          buffer[3] - 5, (u16)color);
+            drawAssetTableSpriteWithExplicitPalette(
+                0x28,
+                (s16)y,
+                getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
+                buffer[3] - 5,
+                (u16)color
+            );
         }
 
-        drawAssetTableSprite(0x40, (s16)y, getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
-                      (gGameSaveDataBuffer[0].trickAttackCharacterIds[gRaceCourseIndex.signedValue][i] & 7) + 0x51);
-        drawAssetTableSprite(0x54, (s16)y, getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
-                      (gGameSaveDataBuffer[0].trickAttackCharacterIds[gRaceCourseIndex.signedValue][i] >> 3) + 0x7C);
+        drawAssetTableSprite(
+            0x40,
+            (s16)y,
+            getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
+            (gGameSaveDataBuffer[0].trickAttackCharacterIds[gRaceCourseIndex.signedValue][i] & 7) + 0x51
+        );
+        drawAssetTableSprite(
+            0x54,
+            (s16)y,
+            getRelocatableHeapBlockBase(gAssetHandles[0x1F]),
+            (gGameSaveDataBuffer[0].trickAttackCharacterIds[gRaceCourseIndex.signedValue][i] >> 3) + 0x7C
+        );
 
         i++;
         y += 0x20;
-#if defined(VERSION_US)
-    } while (i != 5);
-#endif
+    }
+    // clang-format on
 }
-// clang-format on
-#if defined(VERSION_JP)
-}
-#endif
 
 void drawRaceUiTrickAttackResultLabels(RaceUiAlpha18Actor *arg0) {
     const char *new_var2;
     s32 w0;
     s32 new_var;
 
-#if defined(VERSION_JP)
-    {
-#endif
     if (arg0->alpha != 0xFF) {
         gDPPipeSync(gRegionAllocPtr++);
         gDPSetCombineMode(gRegionAllocPtr++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
@@ -2996,8 +2984,8 @@ void drawRaceUiTrickAttackResultLabels(RaceUiAlpha18Actor *arg0) {
         gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 0xFF, 0xFF, 0xFF, arg0->alpha);
     }
 #if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0x68, -0x40, new_var2 = "-TRICK-", 6);
-        drawMenuAsciiTextDefaultScale(-0x64, -0x1C, "-MAKE-", 5);
+    drawMenuAsciiTextDefaultScale(-0x68, -0x40, new_var2 = "-TRICK-", 6);
+    drawMenuAsciiTextDefaultScale(-0x64, -0x1C, "-MAKE-", 5);
 #else
     drawMenuAsciiTextDefaultScale(-0x68, -0x40, new_var2 = "-Trick-", 6);
     drawMenuAsciiTextDefaultScale(-0x64, -0x1C, "-Make-", 5);
@@ -3006,16 +2994,13 @@ void drawRaceUiTrickAttackResultLabels(RaceUiAlpha18Actor *arg0) {
     if (gRaceChallengeFailed != 0) {
         new_var = w0;
 #if defined(VERSION_JP)
-            drawMenuAsciiTextDefaultScale(-0x6C, new_var, "TIME OUT", 4);
+        drawMenuAsciiTextDefaultScale(-0x6C, new_var, "TIME OUT", 4);
 #else
         drawMenuAsciiTextDefaultScale(-0x6C, new_var, "Time Out", 4);
 #endif
     }
     if (arg0->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
-#if defined(VERSION_JP)
-        }
-#endif
     }
 }
 
@@ -3023,9 +3008,6 @@ void drawRaceUiTrickPrizePayoutLabels(RaceUiAlpha18Actor *arg0) {
     s32 y;
     RaceUiAlpha18Actor **arg0p = &arg0;
 
-#if defined(VERSION_JP)
-    {
-#endif
     if ((*arg0p)->alpha != 0xFF) {
         gDPPipeSync(gRegionAllocPtr++);
 
@@ -3036,34 +3018,31 @@ void drawRaceUiTrickPrizePayoutLabels(RaceUiAlpha18Actor *arg0) {
 
     y = -0x50;
 #if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -TRICK PRIZE-", 5);
+    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -TRICK PRIZE-", 5);
 #else
     drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -Trick Prize-", 5);
 #endif
     y += 0x28;
 #if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-8, (s16)y, "  -MAKE BONUS-", 5);
+    drawMenuAsciiTextDefaultScale(-8, (s16)y, "  -MAKE BONUS-", 5);
 #else
     drawMenuAsciiTextDefaultScale(-8, (s16)y, "  -Make Bonus-", 5);
 #endif
     y += 0x28;
 #if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-8, (s16)y, "-COMPLETE BONUS-", 5);
+    drawMenuAsciiTextDefaultScale(-8, (s16)y, "-COMPLETE BONUS-", 5);
 #else
     drawMenuAsciiTextDefaultScale(-8, (s16)y, "-Complete Bonus-", 5);
 #endif
     y += 0x28;
 #if defined(VERSION_JP)
-        drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -TOTAL MONEY-", 5);
+    drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -TOTAL MONEY-", 5);
 #else
     drawMenuAsciiTextDefaultScale(-0xC, (s16)y, "  -Total Money-", 5);
 #endif
 
     if ((*arg0p)->alpha != 0xFF) {
         gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
-#if defined(VERSION_JP)
-        }
-#endif
     }
 }
 
@@ -3348,12 +3327,7 @@ void renderRacePlayerSparkleEffect(RaceUiSparkleActor *arg0) {
 }
 
 void updateRacePlayerSparkleOrbit(RaceUiSparkleActor *arg0) {
-#if defined(VERSION_JP)
     RaceUiSparkleTransformScratch stack;
-#else
-    u8 pad[8];
-    RaceUiSparkleScratch stack;
-#endif
     RacePlayer *player;
     s16 timer;
     s32 angle;
@@ -4684,16 +4658,7 @@ void spawnRaceUiStunOrbitingIcons(s16 playerIndex) {
 }
 
 void renderDizzyLandTeacupBumper(DizzyLandTeacupBumperActor *arg0) {
-#if defined(VERSION_JP)
-    struct {
-        Transform3D transform;
-#endif
-    s16 unused[2];
-#if defined(VERSION_JP)
-    } scratch;
-#else
-    Transform3D transform;
-#endif
+    RaceUiTransformScratch scratch;
 
     if (gRenderMatricesDirty != 0) {
         arg0->matrixDirty = 1;
@@ -4702,7 +4667,6 @@ void renderDizzyLandTeacupBumper(DizzyLandTeacupBumperActor *arg0) {
     if (isPositionNearCurrentRaceViewportCamera(&arg0->pos) != 0) {
         if (arg0->matrixDirty != 0) {
             arg0->matrixDirty = 0;
-#if defined(VERSION_JP)
             makeFixedRotationY(scratch.transform.rotation, arg0->yaw);
             scratch.transform.rotation[0] = SCALE_MATRIX_COMPONENT(scratch.transform.rotation[0], arg0->xzScale);
             scratch.transform.rotation[3] = SCALE_MATRIX_COMPONENT(scratch.transform.rotation[3], arg0->xzScale);
@@ -4714,19 +4678,6 @@ void renderDizzyLandTeacupBumper(DizzyLandTeacupBumperActor *arg0) {
             scratch.transform.translation.y = arg0->pos.y;
             scratch.transform.translation.z = arg0->pos.z;
             arg0->matrix = allocFixedTransformMatrix(&scratch.transform);
-#else
-            makeFixedRotationY(transform.rotation, arg0->yaw);
-            transform.rotation[0] = SCALE_MATRIX_COMPONENT(transform.rotation[0], arg0->xzScale);
-            transform.rotation[3] = SCALE_MATRIX_COMPONENT(transform.rotation[3], arg0->xzScale);
-            transform.rotation[6] = SCALE_MATRIX_COMPONENT(transform.rotation[6], arg0->xzScale);
-            transform.rotation[2] = SCALE_MATRIX_COMPONENT(transform.rotation[2], arg0->xzScale);
-            transform.rotation[5] = SCALE_MATRIX_COMPONENT(transform.rotation[5], arg0->xzScale);
-            transform.rotation[8] = SCALE_MATRIX_COMPONENT(transform.rotation[8], arg0->xzScale);
-            transform.translation.x = arg0->pos.x;
-            transform.translation.y = arg0->pos.y;
-            transform.translation.z = arg0->pos.z;
-            arg0->matrix = allocFixedTransformMatrix(&transform);
-#endif
         }
 
         if (arg0->matrix != NULL) {
@@ -4793,16 +4744,7 @@ void initDizzyLandTeacupBumper(DizzyLandTeacupBumperActor *bumper) {
 }
 
 void renderDizzyLandFerrisWheel(DizzyLandFerrisWheelActor *arg0) {
-#if defined(VERSION_JP)
-    struct {
-        Transform3D transform;
-#endif
-    s16 unused[2];
-#if defined(VERSION_JP)
-    } scratch;
-#else
-    Transform3D transform;
-#endif
+    RaceUiTransformScratch scratch;
     Vec3i transformedOffset;
 
     if (gRenderMatricesDirty != 0) {
@@ -4812,21 +4754,12 @@ void renderDizzyLandFerrisWheel(DizzyLandFerrisWheelActor *arg0) {
     if (isPositionNearCurrentRaceViewportCamera(&arg0->pos) != 0) {
         if (arg0->matrixDirty != 0) {
             arg0->matrixDirty = 0;
-#if defined(VERSION_JP)
             makeFixedRotationY(scratch.transform.rotation, arg0->yaw);
             scratch.transform.translation.x = arg0->pos.x;
             scratch.transform.translation.y = arg0->pos.y;
             scratch.transform.translation.z = arg0->pos.z;
             arg0->supportMatrix = allocFixedTransformMatrix(&scratch.transform);
-#else
-            makeFixedRotationY(transform.rotation, arg0->yaw);
-            transform.translation.x = arg0->pos.x;
-            transform.translation.y = arg0->pos.y;
-            transform.translation.z = arg0->pos.z;
-            arg0->supportMatrix = allocFixedTransformMatrix(&transform);
-#endif
 
-#if defined(VERSION_JP)
             transformVec3iByFixedMatrix(
                 scratch.transform.rotation,
                 &gDizzyLandFerrisWheelHubOffset,
@@ -4837,14 +4770,6 @@ void renderDizzyLandFerrisWheel(DizzyLandFerrisWheelActor *arg0) {
             scratch.transform.translation.z += transformedOffset.z;
             makeFixedRotationZY(scratch.transform.rotation, arg0->yaw, arg0->wheelAngle);
             arg0->wheelMatrix = allocFixedTransformMatrix(&scratch.transform);
-#else
-            transformVec3iByFixedMatrix(transform.rotation, &gDizzyLandFerrisWheelHubOffset, &transformedOffset);
-            transform.translation.x += transformedOffset.x;
-            transform.translation.y += transformedOffset.y;
-            transform.translation.z += transformedOffset.z;
-            makeFixedRotationZY(transform.rotation, arg0->yaw, arg0->wheelAngle);
-            arg0->wheelMatrix = allocFixedTransformMatrix(&transform);
-#endif
         }
 
         if (arg0->wheelMatrix != NULL) {
@@ -4873,16 +4798,7 @@ void initDizzyLandFerrisWheel(DizzyLandFerrisWheelActor *arg0) {
 }
 
 void renderDizzyLandSpinningCabinRide(DizzyLandSpinningCabinRideActor *arg0) {
-#if defined(VERSION_JP)
-    struct {
-        Transform3D transform;
-#endif
-    s16 unused[2];
-#if defined(VERSION_JP)
-    } scratch;
-#else
-    Transform3D transform;
-#endif
+    RaceUiTransformScratch scratch;
     s32 temp2;
     s32 pad;
     s32 pad2;
@@ -4898,34 +4814,17 @@ void renderDizzyLandSpinningCabinRide(DizzyLandSpinningCabinRideActor *arg0) {
 
     if (arg0->matrixDirty != 0) {
         arg0->matrixDirty = 0;
-#if defined(VERSION_JP)
         makeFixedRotationY(scratch.transform.rotation, arg0->baseYaw);
         scratch.transform.translation.x = arg0->pos.x;
         scratch.transform.translation.y = arg0->pos.y;
         scratch.transform.translation.z = arg0->pos.z;
         arg0->poleMatrix = allocFixedTransformMatrix(&scratch.transform);
-#else
-        makeFixedRotationY(transform.rotation, arg0->baseYaw);
-        transform.translation.x = arg0->pos.x;
-        transform.translation.y = arg0->pos.y;
-        transform.translation.z = arg0->pos.z;
-        arg0->poleMatrix = allocFixedTransformMatrix(&transform);
-#endif
 
-#if defined(VERSION_JP)
         scratch.transform.translation.y += 0x01000000;
-#else
-        transform.translation.y += 0x01000000;
-#endif
         temp.half.lo = fixedSine(arg0->pitchPhase) >> 5;
         temp2 = fixedSine(arg0->rollPhase) >> 5;
-#if defined(VERSION_JP)
         makeFixedRotationYZX(scratch.transform.rotation, temp.half.lo, arg0->spinAngle, temp2);
         arg0->canopyMatrix = allocFixedTransformMatrix(&scratch.transform);
-#else
-        makeFixedRotationYZX(transform.rotation, temp.half.lo, arg0->spinAngle, temp2);
-        arg0->canopyMatrix = allocFixedTransformMatrix(&transform);
-#endif
     }
 
     if (arg0->canopyMatrix != NULL) {
@@ -5678,36 +5577,23 @@ void initRaceCourseCoinMarkerMatrices(RaceUiGfxCommandActor *arg0) {
     register s32 i;
     register s32 offset;
     register s32 one;
-#if defined(VERSION_JP)
     register Mtx *template;
-#endif
 
     script = gCourseCoinMarkerEntryLists[gRaceCourseIndex.signedValue];
     actor1 = arg0;
     actor2 = arg0;
     i = 0;
-#if defined(VERSION_US)
-    if (actor1->count > 0) {
-        register Mtx *template;
-#endif
 
-        template = &gIdentityMatrix;
-        offset = 0;
-        one = 1;
-#if defined(VERSION_JP)
+    template = &gIdentityMatrix;
+    offset = 0;
+    one = 1;
     while (i < actor2->count) {
-#else
-        do {
-#endif
-            script->active = one;
-            actor1->particles[i] = *template;
-            setPackedMatrixTranslation(&actor1->particles[i], &script->position);
-            i++;
-            offset += sizeof(Mtx);
-            script++;
-#if defined(VERSION_US)
-        } while (i < actor2->count);
-#endif
+        script->active = one;
+        actor1->particles[i] = *template;
+        setPackedMatrixTranslation(&actor1->particles[i], &script->position);
+        i++;
+        offset += sizeof(Mtx);
+        script++;
     }
     osWritebackDCache(actor1->particles, actor1->count * sizeof(Mtx));
 }
@@ -5718,17 +5604,9 @@ void initRaceCourseCoinMarkers(RaceUiGfxCommandActor *actor) {
 
     marker = gCourseCoinMarkerEntryLists[gRaceCourseIndex.signedValue];
     markerCount = 0;
-#if defined(VERSION_JP)
     while (marker->sentinel != -1) {
-#else
-    if (marker->sentinel != -1) {
-        do {
-#endif
-            markerCount++;
-            marker++;
-#if defined(VERSION_US)
-        } while (marker->sentinel != -1);
-#endif
+        markerCount++;
+        marker++;
     }
     gRacePlayers[0].state.totalCourseCoinMarkerCount = markerCount;
     actor->count = markerCount;
@@ -5745,6 +5623,7 @@ void initRaceCourseCoinMarkers(RaceUiGfxCommandActor *actor) {
 /* Original CI4 tile bounds are inclusive (48,40): LoadTile w1 0x070600A0,
  * SetTileSize w1 0x000C00A0. Vertices already contain half-texel UV offsets.
  * Keep these commands unchanged for matching. */
+
 void renderRaceStartOverlay(RaceUiOverlayActor *arg0) {
     volatile u8 pad[0xC];
     Transform3D transform;
@@ -5888,36 +5767,28 @@ void renderRaceScoreAttackRings(RaceUiRankTextRenderActor *arg0) {
     var_s4 = gCourseScoreAttackRingEntryLists[gRaceCourseIndex.signedValue];
     var_fp = TRUE;
     var_s6 = 0;
-#if defined(VERSION_JP)
 
     while (var_s4->active != -1) {
-#else
-    if (var_s4->active != -1) {
-        do {
-#endif
-            if ((var_s4->active != 0) && (isPositionNearCurrentRaceViewportCamera(&var_s4->position) != 0)) {
-                if (var_fp != 0) {
-                    gDPPipeSync(gRegionAllocPtr++);
+        if ((var_s4->active != 0) && (isPositionNearCurrentRaceViewportCamera(&var_s4->position) != 0)) {
+            if (var_fp != 0) {
+                gDPPipeSync(gRegionAllocPtr++);
 
-                    temp_s2 = gRegionAllocPtr++;
-                    var_fp = FALSE;
-                    gSPSegment(temp_s2, 0x02, getRelocatableHeapBlockBase(gAssetHandles[0xA]));
+                temp_s2 = gRegionAllocPtr++;
+                var_fp = FALSE;
+                gSPSegment(temp_s2, 0x02, getRelocatableHeapBlockBase(gAssetHandles[0xA]));
 
-                    temp_s3 = gRegionAllocPtr++;
-                    gSPSegment(temp_s3, 0x03, getRelocatableHeapBlockBase(gAssetHandles[0xB]));
-                }
-
-                temp_s0 = gRegionAllocPtr++;
-                gSPMatrix(temp_s0, &arg0->matrices[var_s6], G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-
-                temp_s0 = gRegionAllocPtr++;
-                gSPDisplayList(temp_s0, &_ADDR_20019C0_VRAM);
+                temp_s3 = gRegionAllocPtr++;
+                gSPSegment(temp_s3, 0x03, getRelocatableHeapBlockBase(gAssetHandles[0xB]));
             }
-            var_s4++;
-            var_s6++;
-#if defined(VERSION_US)
-        } while (var_s4->active != -1);
-#endif
+
+            temp_s0 = gRegionAllocPtr++;
+            gSPMatrix(temp_s0, &arg0->matrices[var_s6], G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+
+            temp_s0 = gRegionAllocPtr++;
+            gSPDisplayList(temp_s0, &_ADDR_20019C0_VRAM);
+        }
+        var_s4++;
+        var_s6++;
     }
 }
 
@@ -5983,64 +5854,35 @@ void initRaceScoreAttackRingMatrices(RaceUiRankTextRenderActor *arg0) {
     RaceUiRankTextRenderActor *actor1;
     RaceUiRankTextRenderActor *actor2;
     s32 i;
-#if defined(VERSION_JP)
     register s32 active;
-#else
-    s32 active;
-    s16 count;
-#endif
-
-#if defined(VERSION_JP)
 
     actor2 = arg0;
-#endif
     actor1 = arg0;
-#if defined(VERSION_US)
-    actor2 = arg0;
-#endif
     entry = gCourseScoreAttackRingEntryLists[gRaceCourseIndex.signedValue];
-#if defined(VERSION_US)
-    count = actor1->count;
-#endif
     i = 0;
-#if defined(VERSION_US)
-    if (count > 0) {
-#endif
-        active = 1;
-#if defined(VERSION_JP)
-        while (i < actor2->count) {
-#else
-        do {
-#endif
-            makeFixedRotationY(scratch.rotation, entry->angle);
-            scratch.rotation[0] = scratch.rotation[0] / 12;
-            scratch.rotation[1] = scratch.rotation[1] / 12;
-            scratch.rotation[2] = scratch.rotation[2] / 12;
-            if ((!i) && (!i)) {}
-            scratch.rotation[3] = scratch.rotation[3] / 12;
-            scratch.rotation[4] = scratch.rotation[4] / 12;
-            scratch.rotation[5] = scratch.rotation[5] / 12;
-            scratch.rotation[6] = scratch.rotation[6] / 12;
-            scratch.rotation[7] = scratch.rotation[7] / 12;
-            scratch.rotation[8] = scratch.rotation[8] / 12;
-            scratch.translation.x = entry->position.x;
-            scratch.translation.y = entry->position.y;
-            scratch.translation.z = entry->position.z;
-            packFixedTransformMatrix(&scratch, &actor1->matrices[i]);
-            entry->active = active;
-            i++;
-            entry++;
-#if defined(VERSION_US)
-        } while (i < actor2->count);
-        count = actor1->count;
-#endif
+    active = 1;
+    while (i < actor2->count) {
+        makeFixedRotationY(scratch.rotation, entry->angle);
+        scratch.rotation[0] = scratch.rotation[0] / 12;
+        scratch.rotation[1] = scratch.rotation[1] / 12;
+        scratch.rotation[2] = scratch.rotation[2] / 12;
+        if ((!i) && (!i)) {}
+        scratch.rotation[3] = scratch.rotation[3] / 12;
+        scratch.rotation[4] = scratch.rotation[4] / 12;
+        scratch.rotation[5] = scratch.rotation[5] / 12;
+        scratch.rotation[6] = scratch.rotation[6] / 12;
+        scratch.rotation[7] = scratch.rotation[7] / 12;
+        scratch.rotation[8] = scratch.rotation[8] / 12;
+        scratch.translation.x = entry->position.x;
+        scratch.translation.y = entry->position.y;
+        scratch.translation.z = entry->position.z;
+        packFixedTransformMatrix(&scratch, &actor1->matrices[i]);
+        entry->active = active;
+        i++;
+        entry++;
     }
-#if defined(VERSION_JP)
 
     osWritebackDCache(arg0->matrices, arg0->count << 6);
-#else
-    osWritebackDCache(actor1->matrices, count << 6);
-#endif
 }
 
 void initRaceScoreAttackRings(RaceUiRankTextRenderActor *arg0) {
@@ -6049,17 +5891,9 @@ void initRaceScoreAttackRings(RaceUiRankTextRenderActor *arg0) {
 
     var_v0 = gCourseScoreAttackRingEntryLists[gRaceCourseIndex.signedValue];
     var_v1 = 0;
-#if defined(VERSION_JP)
     while (var_v0->active != -1) {
-#else
-    if (var_v0->active != -1) {
-        do {
-#endif
-            var_v1++;
-            var_v0++;
-#if defined(VERSION_US)
-        } while (var_v0->active != -1);
-#endif
+        var_v1++;
+        var_v0++;
     }
     gRacePlayers[0].state.scoreAttackPointTarget = var_v1;
     arg0->count = var_v1;

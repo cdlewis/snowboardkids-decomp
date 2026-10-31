@@ -187,87 +187,26 @@ void drawEndingCreditsPageText(EndingCreditsPageTextActor *arg0) {
     s32 lineIndex;
     s32 scriptIndex;
     s32 lineLength;
-#if defined(VERSION_JP)
     s16 x, y;
     u16 lineText[0x20];
     u16 pad[10];
-#else
-    s32 positionIndex;
-    s16 drawY;
-    s16 x;
-    s32 y;
-    u16 lineText[0x1C];
-    u16 pad[6];
-    Vec2s *position;
-    EndingCreditsPageTextLineLayout *layout;
-    volatile u16 colorMode;
-    u16 glyph;
-#endif
 
-#if defined(VERSION_JP)
     u16 colorMode;
 
     lineCount = gEndingCreditsPageTextLineLayouts[arg0->pageIndex].count;
-#else
-    lineCount = (&gEndingCreditsPageTextLineLayouts[arg0->pageIndex])->count;
-    lineIndex = 0;
-    if (!position->y) {}
-    if (lineCount > 0) {
-#endif
-        scriptIndex = 0;
-#if defined(VERSION_JP)
+    scriptIndex = 0;
     for (lineIndex = 0; lineIndex < lineCount; lineIndex++) {
         x = gEndingCreditsPageTextLineLayouts[arg0->pageIndex].positions[lineIndex].x;
         y = gEndingCreditsPageTextLineLayouts[arg0->pageIndex].positions[lineIndex].y;
-#else
-        positionIndex = 0;
-        do {
-            layout = &gEndingCreditsPageTextLineLayouts[y = (lineLength = arg0->pageIndex)];
-            position = &layout->positions[positionIndex];
-            x = position->x;
-            glyph = gEndingCreditsPageTextScripts[arg0->pageIndex][scriptIndex];
-            y = drawY = position->y;
-#endif
-            lineLength = 0;
-#if defined(VERSION_JP)
+        lineLength = 0;
         while (gEndingCreditsPageTextScripts[arg0->pageIndex][scriptIndex] != 0xFFFF) {
-#else
-            if (gEndingCreditsPageTextScripts[arg0->pageIndex][scriptIndex] != 0xFFFF) {
-                do {
-#endif
-                    lineText[lineLength] = gEndingCreditsPageTextScripts[arg0->pageIndex][scriptIndex];
-                    scriptIndex++;
-#if defined(VERSION_US)
-                    glyph = gEndingCreditsPageTextScripts[arg0->pageIndex][scriptIndex];
-                    glyph = (((((glyph & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-                    if ((y && y) && y) {}
-#endif
-                    lineLength++;
-#if defined(VERSION_US)
-                } while (gEndingCreditsPageTextScripts[arg0->pageIndex][scriptIndex] != 0xFFFF);
-                if (!x) {}
-                if (!lineCount) {}
-#endif
-            }
-            lineText[lineLength] = 0xFFFF;
+            lineText[lineLength] = gEndingCreditsPageTextScripts[arg0->pageIndex][scriptIndex];
             scriptIndex++;
-#if defined(VERSION_JP)
+            lineLength++;
+        }
+        lineText[lineLength] = 0xFFFF;
+        scriptIndex++;
         drawMenuGlyphScript(x, y, lineText, 0, arg0->alpha, colorMode);
-#else
-            drawMenuGlyphScript(
-                (x = x),
-                drawY,
-                lineText,
-                (((0 & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu,
-                arg0->alpha,
-                colorMode
-            );
-            if (((!arg0) && (!arg0)) && (!arg0)) {}
-            lineIndex++;
-            positionIndex++;
-        } while (lineIndex != lineCount);
-        if (x) {}
-#endif
     }
 }
 CLANG_DIAGNOSTIC_POP

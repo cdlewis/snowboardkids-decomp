@@ -29,30 +29,11 @@ extern RaceTimer gRaceCourseTargetTimes[10];
 /* Stored as s16 for the original ABI; values are RaceHudMode. */
 extern s16 gRaceHudMode;
 extern s16 gRaceHudCoinSpinnerFrame;
-extern const char gRaceHudSinglePlayerScoreFormat[];
-extern const char gRaceHudTrainingScoreFormat[];
-extern const char gRaceHudTwoPlayerScoreFormat[];
-extern const char gRaceHudMultiplayerScoreFormat[];
 
 extern u8 gRaceChallengeFailed;
 
 extern u32 gRaceCoursePlayerPathOffsetData[];
 
-extern const char gRaceHudScoreAttackPointTargetFormat[];
-extern const char gRaceHudScoreAttackTimeLimitLabel[];
-extern const char gRaceHudTargetTimeChallengeFractionFormat[];
-extern const char gRaceHudTargetTimeChallengeLapProgressFormat[];
-extern const char gRaceHudTargetTimeChallengeLapTimeLabel[];
-extern const char gRaceHudTargetTimeChallengeMinutesFormat[];
-extern const char gRaceHudTargetTimeChallengeSecondaryCounterFormat[];
-extern const char gRaceHudTargetTimeChallengeSecondsFormat[];
-extern const char gRaceHudTargetTimeChallengeTargetTimeFormat[];
-extern const char gRaceHudTargetTimeChallengeTargetTimeLabel[];
-extern const char gRaceHudTimeTrialBestLapFormat[];
-extern const char gRaceHudTimeTrialBestLapLabel[];
-extern const char gRaceHudTimeTrialLapTimeLabel[];
-extern const char gRaceHudTrickAttackPointLabel[];
-extern const char gRaceHudTrickAttackTimeLimitLabel[];
 extern u16 gRaceProgressMeterIconPalettes[];
 extern u16 gRaceProgressMeterIconTiles[];
 extern u8 gRaceTimeTrialFinishRecorded;

@@ -218,72 +218,6 @@ u32 gRaceCoursePlayerPathOffsetData[0x532] = {
     0x09090909, 0x09090909, 0x09090909, 0x09090909, 0x09090909, 0x09090909, 0x09090909
 };
 
-const char gRaceHudChallengeTimeLimitMinutesFormat[] = "%2.2d";
-const char gRaceHudChallengeTimeLimitSecondsFormat[] = "%2.2d";
-const char gRaceHudChallengeTimeLimitFractionFormat[] = "%2.2d";
-const char gRaceHudTrickAttackPointTotalFormat[] = "%4d";
-const char gRaceHudTrickAttackSecondaryCounterFormat[] = "%2d";
-const char gRaceHudTrickAttackPointLabel[] =
-#if defined(VERSION_JP)
-    "POINT";
-#else
-    "Point";
-#endif
-const char gRaceHudTrickAttackTimeLimitLabel[] =
-#if defined(VERSION_JP)
-    "TIME LIMIT";
-#else
-    "Time Limit";
-#endif
-const char gRaceHudScoreAttackTimeLimitMinutesFormat[] = "%2.2d";
-const char gRaceHudScoreAttackTimeLimitSecondsFormat[] = "%2.2d";
-const char gRaceHudScoreAttackTimeLimitFractionFormat[] = "%2.2d";
-const char gRaceHudScoreAttackPointTotalFormat[] = "%2d";
-const char gRaceHudScoreAttackTimeLimitLabel[] =
-#if defined(VERSION_JP)
-    "TIME LIMIT";
-#else
-    "Time Limit";
-#endif
-const char gRaceHudScoreAttackPointTargetFormat[] = "/%d";
-const char gRaceHudTargetTimeChallengeMinutesFormat[] = "%2.2d";
-const char gRaceHudTargetTimeChallengeSecondsFormat[] = "%2.2d";
-const char gRaceHudTargetTimeChallengeFractionFormat[] = "%2.2d";
-const char gRaceHudTargetTimeChallengeSecondaryCounterFormat[] = "%d";
-const char gRaceHudTargetTimeChallengeLapTimeLabel[] =
-#if defined(VERSION_JP)
-    "LAP TIME";
-#else
-    "Lap Time";
-#endif
-const char gRaceHudTargetTimeChallengeTargetTimeLabel[] =
-#if defined(VERSION_JP)
-    "TARGET TIME";
-#else
-    "Target Time";
-#endif
-const char gRaceHudTargetTimeChallengeTargetTimeFormat[] = "%2.2d'%2.2d\"%2.2d";
-const char gRaceHudTargetTimeChallengeLapProgressFormat[] = "*%d/%d";
-const char gRaceHudTimeTrialMinutesFormat[] = "%2.2d";
-const char gRaceHudTimeTrialSecondsFormat[] = "%2.2d";
-const char gRaceHudTimeTrialFractionFormat[] = "%2.2d";
-const char gRaceHudTimeTrialLapTimeLabel[] =
-#if defined(VERSION_JP)
-    "LAP TIME";
-#else
-    "Lap Time";
-#endif
-const char gRaceHudTimeTrialBestLapLabel[] =
-#if defined(VERSION_JP)
-    "BEST LAP";
-#else
-    "Best Lap";
-#endif
-const char gRaceHudTimeTrialBestLapFormat[] = "%2.2d'%2.2d\"%2.2d";
-const char gRaceHudSinglePlayerScoreFormat[] = "%5ld";
-const char gRaceHudTrainingScoreFormat[] = "%5ld";
-const char gRaceHudTwoPlayerScoreFormat[] = "%5ld";
-const char gRaceHudMultiplayerScoreFormat[] = "%5ld";
 s16 gRaceHudMode;
 s16 gRaceHudCoinSpinnerFrame;
 RaceTimer gRaceElapsedTimer;
@@ -336,21 +270,12 @@ void initRaceHud(void) {
 // clang-format off
 void drawTrickAttackChallengeHud(void *arg0) {
     s32 x;
-/* The two ROMs home the shared scratch on opposite sides of buffer. */
-#if defined(VERSION_JP)
+    /* The two ROMs home the shared scratch on opposite sides of buffer. */
     RaceHudDigitScratch temp;
-#else
-    char *digit;
-#endif
     char buffer[4];
-#if defined(VERSION_JP)
     s32 padding[2];
-#endif
     s32 palette;
     s32 finalPalette;
-#if defined(VERSION_US)
-    RaceHudDigitScratch temp;
-#endif
 
     palette = 0xC;
     if ((gRaceChallengeTimeLimit.minutes == 0) && (gRaceChallengeTimeLimit.seconds < 10) && (gUiBlinkTimer & 1)) {
@@ -358,10 +283,9 @@ void drawTrickAttackChallengeHud(void *arg0) {
     }
 
     {
-        sprintf(buffer, gRaceHudChallengeTimeLimitMinutesFormat, gRaceChallengeTimeLimit.minutes);
+        sprintf(buffer, "%2.2d", gRaceChallengeTimeLimit.minutes);
         finalPalette = (u16)palette;
         x = 0x40;
-#if defined(VERSION_JP)
         for (temp.i = 0; temp.i < 2; temp.i++, x += 8) {
             drawAssetTableSpriteWithExplicitPalette(
                 (s16)x,
@@ -371,17 +295,9 @@ void drawTrickAttackChallengeHud(void *arg0) {
                 finalPalette
             );
         }
-#else
-        digit = buffer; temp.end = &buffer[2]; do {
-            drawAssetTableSpriteWithExplicitPalette((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
-                          (u8)*digit - 5, finalPalette); digit++;
-            x += 8;
-        } while ((u32)digit < (u32)temp.end);
-#endif
 
         x += 8;
-        sprintf(buffer, gRaceHudChallengeTimeLimitSecondsFormat, gRaceChallengeTimeLimit.seconds);
-#if defined(VERSION_JP)
+        sprintf(buffer, "%2.2d", gRaceChallengeTimeLimit.seconds);
         for (temp.i = 0; temp.i < 2; temp.i++, x += 8) {
             drawAssetTableSpriteWithExplicitPalette(
                 (s16)x,
@@ -391,21 +307,9 @@ void drawTrickAttackChallengeHud(void *arg0) {
                 finalPalette
             );
         }
-#else
-        digit = buffer;
-        temp.end = &buffer[2];
-        temp.end += 0;
-        do {
-            drawAssetTableSpriteWithExplicitPalette((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
-                          (u8)*digit - 5, finalPalette);
-            digit++;
-            x += 8;
-        } while ((u32)digit < (u32)temp.end);
-#endif
 
         x += 8;
-        sprintf(buffer, gRaceHudChallengeTimeLimitFractionFormat, gRaceChallengeTimeLimit.fraction >> 8);
-#if defined(VERSION_JP)
+        sprintf(buffer, "%2.2d", gRaceChallengeTimeLimit.fraction >> 8);
         for (temp.i = 0; temp.i < 2; temp.i++, x += 8) {
             drawAssetTableSpriteWithExplicitPalette(
                 (s16)x,
@@ -415,27 +319,35 @@ void drawTrickAttackChallengeHud(void *arg0) {
                 finalPalette
             );
         }
-#else
-        digit = buffer;
-        temp.end = &buffer[2];
-        do {
-            drawAssetTableSpriteWithExplicitPalette((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
-                          (u8)*digit - 5, finalPalette);
-            digit++;
-            x += 8;
-        } while ((u32)digit < (u32)temp.end);
-#endif
     }
 
-    drawAssetTableSpriteWithExplicitPalette(0x50, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36, finalPalette);
-    drawAssetTableSpriteWithExplicitPalette(0x68, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35, finalPalette);
+    drawAssetTableSpriteWithExplicitPalette(
+        0x50,
+        0x50,
+        getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+        0x36,
+        finalPalette
+    );
+    drawAssetTableSpriteWithExplicitPalette(
+        0x68,
+        0x50,
+        getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+        0x35,
+        finalPalette
+    );
 
     if (gRacePlayers[0].state.trickAttackMakeCount < 10) {
         x = -0x90;
         temp.i = 0;
         if (gRacePlayers[0].state.trickAttackMakeCount > 0) {
             do {
-                drawScaledAssetTableSprite((s16)x, -0x68, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x26, 1);
+                drawScaledAssetTableSprite(
+                    (s16)x,
+                    -0x68,
+                    getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+                    0x26,
+                    1
+                );
                 temp.i++;
                 x += 8;
             } while (temp.i < gRacePlayers[0].state.trickAttackMakeCount);
@@ -445,13 +357,9 @@ void drawTrickAttackChallengeHud(void *arg0) {
     }
 
     {
-#if defined(VERSION_US)
-        char *end;
-#endif
 
         x = 0x64;
-        sprintf(buffer, gRaceHudTrickAttackPointTotalFormat, gRacePlayers[0].state.trickAttackPointTotal);
-#if defined(VERSION_JP)
+        sprintf(buffer, "%4d", gRacePlayers[0].state.trickAttackPointTotal);
         for (temp.i = 0; temp.i != 4; temp.i++, x += 8) {
             if ((u8)buffer[temp.i] != ' ') {
                 drawAssetTableSprite(
@@ -460,22 +368,8 @@ void drawTrickAttackChallengeHud(void *arg0) {
                     getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
                     (u8)buffer[temp.i] - 5
                 );
-#else
-        digit = buffer;
-        end = &buffer[4];
-        do {
-            if ((u8)*digit != ' ') {
-                drawAssetTableSprite((s16)x, -0x58, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
-                              (u8)*digit - 5);
-#endif
             }
-#if defined(VERSION_JP)
         }
-#else
-            digit++;
-            x += 8;
-        } while (digit != end);
-#endif
     }
 
     drawAssetTableSprite(-0x88, 0x40, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x27);
@@ -485,7 +379,7 @@ void drawTrickAttackChallengeHud(void *arg0) {
     }
 
     if (gRacePlayers[0].state.trickAttackMakeCount >= 10) {
-        sprintf(buffer, gRaceHudTrickAttackSecondaryCounterFormat, gRacePlayers[0].state.trickAttackMakeCount);
+        sprintf(buffer, "%2d", gRacePlayers[0].state.trickAttackMakeCount);
         drawAssetTableSprite(-0x64, -0x59, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[0] - 5);
         drawAssetTableSprite(-0x5C, -0x59, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[1] - 5);
     }
@@ -493,44 +387,35 @@ void drawTrickAttackChallengeHud(void *arg0) {
 // clang-format on
 
 void drawTrickAttackChallengeLabels(void *arg0) {
-    drawMenuAsciiTextDefaultScale(0x60, -0x61, gRaceHudTrickAttackPointLabel, 5);
-    drawMenuAsciiTextDefaultScale(0x38, 0x47, gRaceHudTrickAttackTimeLimitLabel, 5);
+#if defined(VERSION_JP)
+    drawMenuAsciiTextDefaultScale(0x60, -0x61, "POINT", 5);
+    drawMenuAsciiTextDefaultScale(0x38, 0x47, "TIME LIMIT", 5);
+#else
+    drawMenuAsciiTextDefaultScale(0x60, -0x61, "Point", 5);
+    drawMenuAsciiTextDefaultScale(0x38, 0x47, "Time Limit", 5);
+#endif
 }
 
 // IDO code generation for this function is sensitive to source line layout.
 // clang-format off
 void drawScoreAttackChallengeHud(void *arg0) {
     s32 x;
-/* The two ROMs home the shared scratch on opposite sides of buffer. */
-#if defined(VERSION_JP)
+    /* The two ROMs home the shared scratch on opposite sides of buffer. */
     RaceHudDigitScratch temp;
-#else
-    char *digit;
-#endif
     char buffer[4];
-#if defined(VERSION_JP)
     s32 padding[2];
-#endif
     s32 palette;
     s32 finalPalette;
-#if defined(VERSION_US)
-    RaceHudDigitScratch temp;
-#endif
 
     palette = 0xC;
     if ((gRaceChallengeTimeLimit.minutes == 0) && (gRaceChallengeTimeLimit.seconds < 10) && (gUiBlinkTimer & 1)) {
         palette = 0x10;
-#if defined(VERSION_US)
-        if (!gRacePlayers[0].state.shieldShotCount) {
-        }
-#endif
     }
 
     {
-        sprintf(buffer, gRaceHudScoreAttackTimeLimitMinutesFormat, gRaceChallengeTimeLimit.minutes);
+        sprintf(buffer, "%2.2d", gRaceChallengeTimeLimit.minutes);
         finalPalette = (u16)palette;
         x = 0x40;
-#if defined(VERSION_JP)
         for (temp.i = 0; temp.i < 2; temp.i++, x += 8) {
             drawAssetTableSpriteWithExplicitPalette(
                 (s16)x,
@@ -540,25 +425,9 @@ void drawScoreAttackChallengeHud(void *arg0) {
                 finalPalette
             );
         }
-#else
-        digit = buffer; \
-        temp.end = &buffer[2]; \
-        do { \
-            drawAssetTableSpriteWithExplicitPalette( \
-                (s16)x, \
-                0x50, \
-                getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), \
-                (u8)*digit - 5, \
-                finalPalette \
-            ); \
-            digit++;
-            x += 8;
-        } while ((u32)digit < (u32)temp.end);
-#endif
 
         x += 8;
-        sprintf(buffer, gRaceHudScoreAttackTimeLimitSecondsFormat, gRaceChallengeTimeLimit.seconds);
-#if defined(VERSION_JP)
+        sprintf(buffer, "%2.2d", gRaceChallengeTimeLimit.seconds);
         for (temp.i = 0; temp.i < 2; temp.i++, x += 8) {
             drawAssetTableSpriteWithExplicitPalette(
                 (s16)x,
@@ -568,21 +437,9 @@ void drawScoreAttackChallengeHud(void *arg0) {
                 finalPalette
             );
         }
-#else
-        digit = buffer;
-        temp.end = &buffer[2];
-        temp.end += 0;
-        do {
-            drawAssetTableSpriteWithExplicitPalette((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
-                          (u8)*digit - 5, finalPalette);
-            digit++;
-            x += 8;
-        } while ((u32)digit < (u32)temp.end);
-#endif
 
         x += 8;
-        sprintf(buffer, gRaceHudScoreAttackTimeLimitFractionFormat, gRaceChallengeTimeLimit.fraction >> 8);
-#if defined(VERSION_JP)
+        sprintf(buffer, "%2.2d", gRaceChallengeTimeLimit.fraction >> 8);
         for (temp.i = 0; temp.i < 2; temp.i++, x += 8) {
             drawAssetTableSpriteWithExplicitPalette(
                 (s16)x,
@@ -592,30 +449,28 @@ void drawScoreAttackChallengeHud(void *arg0) {
                 finalPalette
             );
         }
-#else
-        digit = buffer;
-        temp.end = &buffer[2];
-        do {
-            drawAssetTableSpriteWithExplicitPalette((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
-                          (u8)*digit - 5, finalPalette);
-            digit++;
-            x += 8;
-        } while ((u32)digit < (u32)temp.end);
-#endif
     }
 
-    drawAssetTableSpriteWithExplicitPalette(0x50, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36, finalPalette);
-    drawAssetTableSpriteWithExplicitPalette(0x68, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35, finalPalette);
+    drawAssetTableSpriteWithExplicitPalette(
+        0x50,
+        0x50,
+        getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+        0x36,
+        finalPalette
+    );
+    drawAssetTableSpriteWithExplicitPalette(
+        0x68,
+        0x50,
+        getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+        0x35,
+        finalPalette
+    );
     drawAssetTableSprite(0x68, -0x60, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x20);
 
     {
-#if defined(VERSION_US)
-        char *end;
-#endif
 
-        sprintf(buffer, gRaceHudScoreAttackPointTotalFormat, gRacePlayers[0].state.scoreAttackPointTotal);
+        sprintf(buffer, "%2d", gRacePlayers[0].state.scoreAttackPointTotal);
         x = 0;
-#if defined(VERSION_JP)
         for (temp.i = 0; temp.i < 2; temp.i++, x += 8) {
             if ((u8)buffer[temp.i] != ' ') {
                 drawAssetTableSprite(
@@ -624,22 +479,8 @@ void drawScoreAttackChallengeHud(void *arg0) {
                     getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
                     (u8)buffer[temp.i] - 5
                 );
-#else
-        digit = buffer;
-        end = &buffer[2];
-        do {
-            if ((u8)*digit != ' ') {
-                drawAssetTableSprite((s16)(x + 0x60), -0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
-                              (u8)*digit - 5);
-#endif
             }
-#if defined(VERSION_JP)
         }
-#else
-            digit++;
-            x += 8;
-        } while ((u32)digit < (u32)end);
-#endif
     }
 
     x = 0;
@@ -663,8 +504,12 @@ void drawScoreAttackChallengeHud(void *arg0) {
 void drawScoreAttackChallengeLabels(void *arg0) {
     char sp18[0x20];
 
-    drawMenuAsciiTextDefaultScale(0x38, 0x47, gRaceHudScoreAttackTimeLimitLabel, 5);
-    sprintf(sp18, gRaceHudScoreAttackPointTargetFormat, gRacePlayers[0].state.scoreAttackPointTarget);
+#if defined(VERSION_JP)
+    drawMenuAsciiTextDefaultScale(0x38, 0x47, "TIME LIMIT", 5);
+#else
+    drawMenuAsciiTextDefaultScale(0x38, 0x47, "Time Limit", 5);
+#endif
+    sprintf(sp18, "/%d", gRacePlayers[0].state.scoreAttackPointTarget);
     drawMenuAsciiTextDefaultScale(0x70, -0x48, sp18, 6);
 }
 
@@ -673,7 +518,7 @@ void drawTargetTimeChallengeHud(void *arg0) {
     s32 x;
     s32 i;
 
-    sprintf(buffer, gRaceHudTargetTimeChallengeMinutesFormat, gRaceElapsedTimer.minutes);
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.minutes);
     x = 0x48;
     for (i = 0; i < 2; i++) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
@@ -681,14 +526,14 @@ void drawTargetTimeChallengeHud(void *arg0) {
     }
 
     x += 8;
-    sprintf(buffer, gRaceHudTargetTimeChallengeSecondsFormat, gRaceElapsedTimer.seconds);
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.seconds);
     for (i = 0; i < 2; i++) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
         x += 8;
     }
 
     x += 8;
-    sprintf(buffer, gRaceHudTargetTimeChallengeFractionFormat, gRaceElapsedTimer.fraction >> 8);
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.fraction >> 8);
     for (i = 0; i != 2; i++) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
         x += 8;
@@ -705,7 +550,7 @@ void drawTargetTimeChallengeHud(void *arg0) {
     drawAssetTableSprite(-0x88, 0x40, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x24);
     drawAssetTableSprite(-0x88, 0x40, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x25);
 
-    sprintf(buffer, gRaceHudTargetTimeChallengeSecondaryCounterFormat, gRacePlayers[0].state.collectedCourseCoinMarkerCount);
+    sprintf(buffer, "%d", gRacePlayers[0].state.collectedCourseCoinMarkerCount);
     drawAssetTableSprite(-0x60, -0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[0] - 5);
     if (buffer[1] != 0) {
         drawAssetTableSprite(-0x58, -0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[1] - 5);
@@ -716,12 +561,17 @@ void drawTargetTimeChallengeLabels(void *arg0) {
     char sp28[0x20];
     RaceTimer *targetTime;
 
-    drawMenuAsciiTextDefaultScale(0x48, 0x47, gRaceHudTargetTimeChallengeLapTimeLabel, 5);
-    drawMenuAsciiTextDefaultScale(0x32, -0x60, gRaceHudTargetTimeChallengeTargetTimeLabel, 7);
+#if defined(VERSION_JP)
+    drawMenuAsciiTextDefaultScale(0x48, 0x47, "LAP TIME", 5);
+    drawMenuAsciiTextDefaultScale(0x32, -0x60, "TARGET TIME", 7);
+#else
+    drawMenuAsciiTextDefaultScale(0x48, 0x47, "Lap Time", 5);
+    drawMenuAsciiTextDefaultScale(0x32, -0x60, "Target Time", 7);
+#endif
     targetTime = &gRaceCourseTargetTimes[gRaceCourseIndex.signedValue];
     sprintf(
         sp28,
-        gRaceHudTargetTimeChallengeTargetTimeFormat,
+        "%2.2d'%2.2d\"%2.2d",
         targetTime->minutes,
         targetTime->seconds,
         targetTime->fraction >> 8
@@ -729,7 +579,7 @@ void drawTargetTimeChallengeLabels(void *arg0) {
     drawMenuAsciiTextDefaultScale(0x48, -0x57, sp28, 7);
     sprintf(
         sp28,
-        gRaceHudTargetTimeChallengeLapProgressFormat,
+        "*%d/%d",
         gRacePlayers[0].state.collectedCourseCoinMarkerCount,
         gRacePlayers[0].state.totalCourseCoinMarkerCount
     );
@@ -743,64 +593,25 @@ void drawTargetTimeChallengeLabels(void *arg0) {
 void drawTimeTrialHud(void *arg0) {
     char buffer[0xC];
     s32 x;
-#if defined(VERSION_JP)
     s32 i;
-#else
-    char *digit;
-    char *end;
-    s32 endValue;
-#endif
 
-    sprintf(buffer, gRaceHudTimeTrialMinutesFormat, gRaceElapsedTimer.minutes);
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.minutes);
     x = 0x48;
-#if defined(VERSION_JP)
     for (i = 0; i < 2; i++, x += 8) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
     }
-#else
-    if (x && RACE_HUD_POPUP_FONT_HANDLE) {}
-    digit = buffer;
-    end = &buffer[2];
-    do {
-        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)*digit - 5);
-        digit++;
-        x += 8;
-    } while ((u32)digit < (u32)end);
-#endif
 
     x += 8;
-    sprintf(buffer, gRaceHudTimeTrialSecondsFormat, gRaceElapsedTimer.seconds);
-#if defined(VERSION_JP)
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.seconds);
     for (i = 0; i < 2; i++, x += 8) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
     }
-#else
-    digit = buffer;
-    end = &buffer[2];
-    endValue = (u32)end;
-    do {
-        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)*digit - 5);
-        digit++;
-        x += 8;
-    } while ((u32)digit < endValue);
-#endif
 
     x += 8;
-#if defined(VERSION_JP)
-    sprintf(buffer, gRaceHudTimeTrialFractionFormat, gRaceElapsedTimer.fraction >> 8);
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.fraction >> 8);
     for (i = 0; i != 2; i++, x += 8) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
     }
-#else
-    sprintf(end = buffer, gRaceHudTimeTrialFractionFormat, gRaceElapsedTimer.fraction >> 8);
-    digit = end;
-    end = &buffer[2];
-    do {
-        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)*digit - 5);
-        digit++;
-        x += 8;
-    } while (digit != end);
-#endif
 
     drawAssetTableSprite(0x58, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36);
     drawAssetTableSprite(0x70, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35);
@@ -821,11 +632,16 @@ void drawTimeTrialHud(void *arg0) {
 void drawTimeTrialLabels(void *unused) {
     char bestLapText[0x20];
 
-    drawMenuAsciiTextDefaultScale(0x48, 0x47, gRaceHudTimeTrialLapTimeLabel, 5);
-    drawMenuAsciiTextDefaultScale(0x48, -0x61, gRaceHudTimeTrialBestLapLabel, 7);
+#if defined(VERSION_JP)
+    drawMenuAsciiTextDefaultScale(0x48, 0x47, "LAP TIME", 5);
+    drawMenuAsciiTextDefaultScale(0x48, -0x61, "BEST LAP", 7);
+#else
+    drawMenuAsciiTextDefaultScale(0x48, 0x47, "Lap Time", 5);
+    drawMenuAsciiTextDefaultScale(0x48, -0x61, "Best Lap", 7);
+#endif
     sprintf(
         bestLapText,
-        gRaceHudTimeTrialBestLapFormat,
+        "%2.2d'%2.2d\"%2.2d",
         gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][0].minutes,
         gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][0].seconds,
         gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][0].fraction >> 8
@@ -839,7 +655,7 @@ void drawSinglePlayerRaceHud(void *arg0) {
     s32 var_s1;
     char buffer[0x20];
 
-    sprintf(buffer, gRaceHudSinglePlayerScoreFormat, gRacePlayers[0].state.score);
+    sprintf(buffer, "%5ld", gRacePlayers[0].state.score);
     if (gRacePlayers[0].state.score < 100) {
         palette = 0x10;
     } else {
@@ -932,7 +748,7 @@ void drawTrainingRaceHud(void *arg0) {
     s32 x;
     char buffer[0x20];
 
-    sprintf(buffer, gRaceHudTrainingScoreFormat, gRacePlayers[0].state.score);
+    sprintf(buffer, "%5ld", gRacePlayers[0].state.score);
     if (gRacePlayers[0].state.score < 100) {
         palette = 0x10;
     } else {
@@ -996,21 +812,13 @@ void drawTrainingRaceHud(void *arg0) {
     drawAssetTableSprite(-0x88, 0x40, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x29);
 }
 
-/* Matching-sensitive: separate stack objects provide buffer/end boundaries.
- * Portable code should use explicit storage and a five-character draw bound. */
+/* Keep the original score buffer and stack padding. */
 void drawTwoPlayerRaceHud(void *arg0) {
     volatile u8 padding[0x18];
     s32 y;
     s32 x;
     s32 color;
-#if defined(VERSION_JP)
     s32 i;
-#else
-    char *ptr;
-    volatile char filler1;
-    volatile char filler2;
-    char end;
-#endif
     char buffer[5];
 
     if (gCurrentViewportIndex == 0) {
@@ -1019,43 +827,25 @@ void drawTwoPlayerRaceHud(void *arg0) {
         y = 0x1A;
     }
 
-    sprintf(buffer, gRaceHudTwoPlayerScoreFormat, gRacePlayers[gCurrentViewportIndex].state.score);
+    sprintf(buffer, "%5ld", gRacePlayers[gCurrentViewportIndex].state.score);
     x = 0x50;
-#if defined(VERSION_US)
-    ptr = buffer;
-#endif
     if (gRacePlayers[gCurrentViewportIndex].state.score < 0x64) {
         color = 0x10;
     } else {
         color = 0xE;
     }
 
-#if defined(VERSION_JP)
     for (i = 0; i < 5; i++, x += 8) {
         if (buffer[i] != ' ') {
-#else
-    do {
-        if (*ptr != ' ') {
-#endif
             drawAssetTableSpriteWithExplicitPalette(
                 x,
                 y,
                 getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
-#if defined(VERSION_JP)
                 buffer[i] - 5,
-#else
-                *ptr - 5,
-#endif
                 color
             );
         }
-#if defined(VERSION_JP)
     }
-#else
-        ptr++;
-        x += 8;
-    } while (ptr != &end);
-#endif
 
     drawAssetTableSprite(
         0x78,
@@ -1112,9 +902,6 @@ void drawTwoPlayerRaceHud(void *arg0) {
     } else {
         y = 0x2A;
     }
-#if defined(VERSION_US)
-    if (buffer) {}
-#endif
     drawAssetTableSprite(0x58, y, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
 }
 
@@ -1176,7 +963,7 @@ void drawMultiplayerScoreAndLapCounter(void *arg0) {
     s32 palette;
     char buffer[0x20];
 
-    sprintf(buffer, gRaceHudMultiplayerScoreFormat, gRacePlayers[gCurrentViewportIndex].state.score);
+    sprintf(buffer, "%5ld", gRacePlayers[gCurrentViewportIndex].state.score);
     if (gRacePlayers[gCurrentViewportIndex].state.score < 0x64) {
         palette = 1;
     } else {
