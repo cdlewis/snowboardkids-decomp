@@ -10,9 +10,12 @@ typedef struct RacePlayerCheckpointEvent {
 } RacePlayerCheckpointEvent;
 
 void updateRacePlayerRankDisplay(void);
-s32 updateRacePlayerSmoothedPathOffset(s32 playerIndex, s32 pathIndex, s32 rankSlot);
-/* Original lateral offset for one of the four player lanes at a course station. */
-s32 getRacePlayerPathOffset(s32 playerIndex, s32 pathIndex);
+/* cpuPathIndex selects the authored route; playerSlotIndex selects gRacePlayers
+ * smoothing state. Ordinary offsets scale by 0x40000, with +/-0x60000 change
+ * per call. Animal Land returns fixed offsets without writing smoothing state. */
+s32 updateRacePlayerSmoothedPathOffset(s32 cpuPathIndex, s32 pathIndex, s32 playerSlotIndex);
+/* Authored lateral offset at a surface, without smoothing or racer-state writes. */
+s32 getRacePlayerPathOffset(s32 cpuPathIndex, s32 pathIndex);
 void updateRacePlayerCheckpointEvents(RacePlayer *player);
 
 #endif

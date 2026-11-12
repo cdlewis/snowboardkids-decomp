@@ -116,6 +116,10 @@ static u32 sRaceCourseCollisionAdjustedZPadding;
 volatile s32 gRaceMotionRotationFrameBuffer[0xC];
 RaceMotionDecodedJointFrame gRaceMotionJointFrameBuffer[RACE_MOTION_FRAME_SAMPLE_COUNT];
 
+/* Asset 0x1B stores counted coordinate, face, then surface tables. Each count
+ * is the u16 before its payload (RaceMotionCountedTable.data, offset 2).
+ * Advance by count elements of the corresponding payload type to find the
+ * next header; the final header count is the surface count. */
 void initRaceCourseSurfaceData(void) {
     RaceMotionCountedTable *coordTable;
     RaceMotionCountedTable *faceTable;
@@ -862,7 +866,15 @@ void getRaceCourseSurfaceSpawnTransform(s32 arg0, s32 *x, s32 *y, s32 *z, s16 *a
     *angle = -((RaceCourseSurface *)((s32)gRaceCourseSurfaces + surfaceOffset))->pathAngle;
 }
 
-void getRaceCourseTargetPositionAhead(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg5, s32 arg6) {
+void getRaceCourseTargetPositionAhead(
+    s32 arg0,
+    s32 arg1,
+    s32 arg2,
+    s32 *arg3,
+    s32 *arg4,
+    s32 cpuPathIndex,
+    s32 playerSlotIndex
+) {
     s32 projected;
     s32 deltaX;
     s32 deltaZ;
@@ -902,7 +914,7 @@ void getRaceCourseTargetPositionAhead(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s
         gRaceCourseSurfaceAngleCos = fixedCosine(gRaceCourseSurfaces[pathIndex].pathAngle);
         deltaX = (*arg3) - (gRaceCourseSurfaceCoords[gRaceCourseSurfaces[pathIndex].referenceCoordIndex].x << 0x11);
         deltaZ = (*arg4) - (gRaceCourseSurfaceCoords[gRaceCourseSurfaces[pathIndex].referenceCoordIndex].z << 0x11);
-        distance = updateRacePlayerSmoothedPathOffset(arg5, pathIndex, arg6);
+        distance = updateRacePlayerSmoothedPathOffset(cpuPathIndex, pathIndex, playerSlotIndex);
         temp =
             ((((s64)(-gRaceCourseSurfaceAngleSin)) * deltaX) + (((s64)gRaceCourseSurfaceAngleCos) * deltaZ)) / 0x1000;
         *arg3 =
@@ -916,14 +928,14 @@ void getRaceCourseTargetPositionAhead(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s
     }
 }
 
-void getRaceCourseProgressPosition(s32 arg0, s32 *arg1, s32 *arg2, s32 arg3) {
+void getRaceCourseProgressPosition(s32 arg0, s32 *arg1, s32 *arg2, s32 cpuPathIndex) {
     s32 unused[4];
     s32 temp_v0;
 
     if (arg0 != gRaceCourseStartEntries[gRaceCourseIndex.signedValue].pathIndex) {
         gRaceCourseSurfaceAngleSin = fixedSine(gRaceCourseSurfaces[arg0].pathAngle);
         gRaceCourseSurfaceAngleCos = fixedCosine(gRaceCourseSurfaces[arg0].pathAngle);
-        temp_v0 = getRacePlayerPathOffset(arg3, arg0);
+        temp_v0 = getRacePlayerPathOffset(cpuPathIndex, arg0);
         *arg1 = ((s64)gRaceCourseSurfaceAngleCos * temp_v0) / 0x1000;
         *arg2 = ((s64)gRaceCourseSurfaceAngleSin * temp_v0) / 0x1000;
         *arg1 += gRaceCourseSurfaceCoords[gRaceCourseSurfaces[arg0].referenceCoordIndex].x << 0x11;

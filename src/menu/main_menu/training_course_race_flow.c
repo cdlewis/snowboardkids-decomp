@@ -86,10 +86,10 @@ void initTrainingCourseRace(void) {
     gRacePlayers[1].snowboardTextureIndex = five0;
     gRacePlayers[2].snowboardTextureIndex = six0;
     gRacePlayers[3].snowboardTextureIndex = seven0;
-    gRacePlayers[0].unk17 = 0;
-    gRacePlayers[1].unk17 = 1;
-    gRacePlayers[2].unk17 = two0;
-    gRacePlayers[3].unk17 = three0;
+    gRacePlayers[0].cpuPathIndex = 0;
+    gRacePlayers[1].cpuPathIndex = 1;
+    gRacePlayers[2].cpuPathIndex = two0;
+    gRacePlayers[3].cpuPathIndex = three0;
     gPlayerCount = 1;
 
     switch (gTrainingCourseLesson) {

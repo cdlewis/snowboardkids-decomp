@@ -822,7 +822,7 @@ void updateRacePlayerMode00Grounded(RacePlayer *player) {
             player->state.pos.z,
             &targetX,
             &targetZ,
-            (s8)player->unk17,
+            (s8)player->cpuPathIndex,
             (u16)player->playerIndex
         );
         turn =
@@ -1153,7 +1153,7 @@ void updateRacePlayerMode01JumpStart(RacePlayer *player) {
                 player->state.pos.z,
                 &targetX,
                 &targetZ,
-                (s8)player->unk17,
+                (s8)player->cpuPathIndex,
                 (u16)player->playerIndex
             );
             angleDiff = (calculateFixedAngleBetweenXZPoints(player->state.pos.x, player->state.pos.z, targetX, targetZ) -
@@ -1219,7 +1219,7 @@ void updateRacePlayerMode22Airborne(RacePlayer *player) {
                 player->state.pos.z,
                 &targetX,
                 &targetZ,
-                (s8)player->unk17,
+                (s8)player->cpuPathIndex,
                 (u16)player->playerIndex
             );
             angleDiff = (calculateFixedAngleBetweenXZPoints(player->state.pos.x, player->state.pos.z, targetX, targetZ) -

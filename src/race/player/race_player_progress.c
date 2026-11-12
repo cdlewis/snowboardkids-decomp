@@ -18,6 +18,8 @@
 
 char gRacePlayerProgressUnusedData[4] = "\t\t\t";
 
+/* Indexed by course, authored route, then surface. Routes 0 and 1 share
+ * a table in each course; four selectors need not describe four distinct lines. */
 s8 *gRaceCoursePlayerPathOffsetTables[40] = {
     (s8 *)&gRaceCoursePlayerPathOffsetData[0x002], (s8 *)&gRaceCoursePlayerPathOffsetData[0x002], (s8 *)&gRaceCoursePlayerPathOffsetData[0x030], (s8 *)&gRaceCoursePlayerPathOffsetData[0x05E],
     (s8 *)&gRaceCoursePlayerPathOffsetData[0x08C], (s8 *)&gRaceCoursePlayerPathOffsetData[0x08C], (s8 *)&gRaceCoursePlayerPathOffsetData[0x0B4], (s8 *)&gRaceCoursePlayerPathOffsetData[0x0DC],
@@ -376,32 +378,36 @@ void updateRacePlayerCheckpointEvents(RacePlayer *player) {
     }
 }
 
-s32 updateRacePlayerSmoothedPathOffset(s32 playerIndex, s32 pathIndex, s32 rankSlot) {
+/* Ordinary signed-byte offsets scale by 0x40000 (four world units in 16.16).
+ * Limit each call to +/-0x60000 before updating the selected racer.
+ * Animal Land routes 0-3 return -0xC0000, +0xC0000, -0x240000, +0x240000
+ * directly, bypassing both ordinary table calculation and the smoothing-state write. */
+s32 updateRacePlayerSmoothedPathOffset(s32 cpuPathIndex, s32 pathIndex, s32 playerSlotIndex) {
     s32 courseIndex;
     s32 pathIndexCopy;
     s8 *entry;
 
     courseIndex = gRaceCourseIndex.signedValue;
-    entry = gRaceCoursePlayerPathOffsetTables[(courseIndex * RACE_PLAYER_COUNT) + playerIndex];
+    entry = gRaceCoursePlayerPathOffsetTables[(courseIndex * RACE_PLAYER_COUNT) + cpuPathIndex];
     pathIndexCopy = pathIndex;
     if (courseIndex == RACE_COURSE_ANIMAL_LAND) {
-        if (playerIndex == 0) {
+        if (cpuPathIndex == 0) {
             return 0xFFF40000;
         }
-        if (playerIndex == 1) {
+        if (cpuPathIndex == 1) {
             return 0xC0000;
         }
-        if (playerIndex == 2) {
+        if (cpuPathIndex == 2) {
             return 0xFFDC0000;
         }
-        if (playerIndex == 3) {
+        if (cpuPathIndex == 3) {
             return 0x240000;
         }
     }
 
-    entry = gRaceCoursePlayerPathOffsetTables[(courseIndex * RACE_PLAYER_COUNT) + playerIndex];
+    entry = gRaceCoursePlayerPathOffsetTables[(courseIndex * RACE_PLAYER_COUNT) + cpuPathIndex];
     pathIndex = entry[pathIndexCopy] << 0x12;
-    pathIndex -= gRacePlayers[rankSlot].state.smoothedPathOffset;
+    pathIndex -= gRacePlayers[playerSlotIndex].state.smoothedPathOffset;
 
     if (pathIndex > 0x60000) {
         pathIndex = 0x60000;
@@ -410,28 +416,29 @@ s32 updateRacePlayerSmoothedPathOffset(s32 playerIndex, s32 pathIndex, s32 rankS
         pathIndex = -0x60000;
     }
 
-    gRacePlayers[rankSlot].state.smoothedPathOffset += pathIndex;
-    return gRacePlayers[rankSlot].state.smoothedPathOffset;
+    gRacePlayers[playerSlotIndex].state.smoothedPathOffset += pathIndex;
+    return gRacePlayers[playerSlotIndex].state.smoothedPathOffset;
 }
 
-s32 getRacePlayerPathOffset(s32 playerIndex, s32 pathIndex) {
+/* Same offset scale and Animal Land constants as the smoother, without racer state. */
+s32 getRacePlayerPathOffset(s32 cpuPathIndex, s32 pathIndex) {
     s8 *entry;
 
     if (gRaceCourseIndex.signedValue == RACE_COURSE_ANIMAL_LAND) {
-        if (playerIndex == 0) {
+        if (cpuPathIndex == 0) {
             return 0xFFF40000;
         }
-        if (playerIndex == 1) {
+        if (cpuPathIndex == 1) {
             return 0xC0000;
         }
-        if (playerIndex == 2) {
+        if (cpuPathIndex == 2) {
             return 0xFFDC0000;
         }
-        if (playerIndex == 3) {
+        if (cpuPathIndex == 3) {
             return 0x240000;
         }
     }
 
-    entry = gRaceCoursePlayerPathOffsetTables[(gRaceCourseIndex.signedValue * RACE_PLAYER_COUNT) + playerIndex];
+    entry = gRaceCoursePlayerPathOffsetTables[(gRaceCourseIndex.signedValue * RACE_PLAYER_COUNT) + cpuPathIndex];
     return entry[pathIndex] << 0x12;
 }

@@ -644,10 +644,10 @@ void initRaceSceneFlow(void) {
         gRacePlayers[2].cpuShotUseChance = 0;
         gRacePlayers[3].cpuShotUseChance = 0;
     }
-    gRacePlayers[0].unk17 = 0;
-    gRacePlayers[1].unk17 = 1;
-    gRacePlayers[2].unk17 = 2;
-    gRacePlayers[3].unk17 = 3;
+    gRacePlayers[0].cpuPathIndex = 0;
+    gRacePlayers[1].cpuPathIndex = 1;
+    gRacePlayers[2].cpuPathIndex = 2;
+    gRacePlayers[3].cpuPathIndex = 3;
     for (i = 0; i < gPlayerCount; i++) {
         gRacePlayers[i].isCpu = 0;
     }

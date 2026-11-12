@@ -27,7 +27,7 @@ typedef struct RaceCourseStartEntry {
     /* 0x38 */ s16 positiveLookaheadSurfaceStartIndex;
     /* 0x3A */ s16 positiveLookaheadSurfaceEndIndex;
     /* 0x3C */ s16 finishLinePathIndex;
-    /* 0x3E */ s16 maxSurfaceIndex;
+    /* 0x3E */ s16 maxSurfaceIndex; /* Inclusive maximum surface index, not a count. */
     /* 0x40 */ s32 startSurfaceTargetX;
     /* 0x44 */ s32 startSurfaceTargetZ;
 } RaceCourseStartEntry;

@@ -185,10 +185,10 @@ void initMainMenuModePreviewRace(void) {
     player = gRacePlayers;
     gRacePlayers[2].snowboardTextureIndex = six0;
     gRacePlayers[3].snowboardTextureIndex = seven0;
-    player->unk17 = 0;
-    gRacePlayers[1].unk17 = one1;
-    gRacePlayers[2].unk17 = two2;
-    gRacePlayers[3].unk17 = three0;
+    player->cpuPathIndex = 0;
+    gRacePlayers[1].cpuPathIndex = one1;
+    gRacePlayers[2].cpuPathIndex = two2;
+    gRacePlayers[3].cpuPathIndex = three0;
     gPlayerCount = 4;
     player->isActive = one1;
     gRacePlayers[1].isActive = one1;

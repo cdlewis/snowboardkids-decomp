@@ -22,13 +22,18 @@ typedef struct RaceCourseSurfaceFace {
     u8 skipFirstEdgeCheck;
 } RaceCourseSurfaceFace;
 
+/* Each asset 0x1B table has a u16 element count followed immediately by its
+ * payload at offset 2; sizeof this struct includes padding and is not a stride.
+ * Starting at the asset base, read count, then advance through count Vec3s,
+ * count RaceCourseSurfaceFace, and count RaceCourseSurface entries in order.
+ * Read each header count independently; maxSurfaceIndex is an inclusive maximum. */
 typedef struct RaceMotionCountedTable {
     u16 count;
     u8 data[1];
 } RaceMotionCountedTable;
 
 typedef struct RaceCourseSurface {
-    s16 neighborIndices[4];
+    s16 neighborIndices[4]; /* Negative entries are boundaries. */
     s16 boundaryCoordIndices[4];
     s16 referenceCoordIndex;
     s16 pathAngle;
@@ -64,7 +69,6 @@ typedef struct RaceMotionDecodedJointFrame {
 typedef char RaceCourseSurfaceFaceSizeCheck[(sizeof(RaceCourseSurfaceFace) == 8) ? 1 : -1];
 typedef char RaceCourseSurfaceSizeCheck[(sizeof(RaceCourseSurface) == 0x1C) ? 1 : -1];
 
-/* Exposes payloads after each RaceMotionCountedTable header in asset slot 0x1B. */
 extern Vec3i gRaceMotionJointDecodeFrameBuffer[];
 extern volatile s32 gRaceMotionRotationDecodeFrameBuffer[];
 
@@ -76,6 +80,8 @@ extern s32 gRaceCourseCollisionEdgeDeltaX;
 extern s32 gRaceCourseCollisionEdgeDeltaZ;
 extern s32 gRaceCourseSurfaceAngleCos;
 extern s32 gRaceCourseSurfaceAngleSin;
+/* Payload pointers after the counted headers in asset 0x1B. Stored coordinates
+ * become 16.16 positions via << 17: one coordinate unit is two world units. */
 extern Vec3s *gRaceCourseSurfaceCoords;
 extern RaceCourseSurfaceFace *gRaceCourseSurfaceFaces;
 extern RaceCourseSurface *gRaceCourseSurfaces;
@@ -112,22 +118,33 @@ void resolveRaceCourseSurfaceCollisionWithVelocity(
 );
 void pushRaceCourseSurfaceBoundary(s32 radius);
 void resolveRaceCourseSurfaceCollision(s32 surfaceIndex, s32 x, s32 z, s32 radius, s32 *pushX, s32 *pushZ);
+/* Returns 0xC0000000 when no face supplies a height. Path tools should omit
+ * unsupported ground segments rather than treat this sentinel as a height. */
 s32 getRaceCourseSurfaceHeight(s32 surfaceIndex, s32 x, s32 z);
 s32 getRaceCourseSurfaceType(s32 surfaceIndex, s32 x, s32 z);
 u32 projectRaceCourseSurfaceProgress(s32 surfaceIndex, s32 x, s32 z);
 void getRaceCourseSurfaceSpawnTransform(s32 surfaceIndex, s32 *x, s32 *y, s32 *z, s16 *angle);
-/* Updates player path-offset smoothing and shared sine/cosine scratch as well as target outputs. */
+/* Projects ahead, traverses to the target surface, and applies a smoothed offset.
+ * cpuPathIndex selects the authored route; playerSlotIndex selects racer state.
+ * Updates player path-offset smoothing and shared sine/cosine scratch as well as target outputs
+ * on the ordinary branch (Animal Land offsets bypass the smoothing-state write).
+ * The special start-entry pathIndex returns launchRampTargetX/Z directly. */
 void getRaceCourseTargetPositionAhead(
     s32 surfaceIndex,
     s32 x,
     s32 z,
     s32 *targetX,
     s32 *targetZ,
-    s32 playerIndex,
-    s32 lookahead
+    s32 cpuPathIndex,
+    s32 playerSlotIndex
 );
-/* Position of one of the four original lanes at a station; writes shared angle scratch. */
-void getRaceCourseProgressPosition(s32 surfaceIndex, s32 *x, s32 *z, s32 playerIndex);
+/* Authored route station in X/Z from surface reference position/angle and lateral
+ * offset; a line through these stations does not predict actual CPU steering.
+ * Writes shared angle scratch on the ordinary branch. The special start-entry
+ * pathIndex returns startSurfaceTargetX/Z, distinct from the steering target. */
+void getRaceCourseProgressPosition(s32 surfaceIndex, s32 *x, s32 *z, s32 cpuPathIndex);
+/* Returns neighborIndices[1] exactly. Negative neighbors are boundaries; do not
+ * close a route from its final station to its first without an explicit link. */
 s16 getRaceCourseNextSurface(s32 surfaceIndex);
 void setRaceMotionAnimation(RacePlayer *player, s32 animationIndex);
 void loadRaceMotionAnimationFrame(RacePlayer *player);

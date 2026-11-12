@@ -252,7 +252,7 @@ typedef struct RacePlayer {
     /* 0x014 */ s8 soundDisabled;
     /* 0x015 */ s8 unk15;
     /* 0x016 */ s8 replayInputSource; /* RacePlayerInputSource */
-    /* 0x017 */ s8 unk17;
+    /* 0x017 */ s8 cpuPathIndex; /* Authored route selector (0-3), independent of playerIndex. */
     /* 0x018 */ s16 unk18;
     /* CPU use thresholds, compared inclusively against a random byte; not percentages. */
     /* 0x01A */ u8 cpuItemUseChance;
