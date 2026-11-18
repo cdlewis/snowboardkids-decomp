@@ -140,7 +140,7 @@ void (*gRacePlayerModeUpdateHandlers[])(RacePlayer *) = {
     updateRacePlayerMode26Tumble,
     updateRacePlayerMode27Slide,
     updateRacePlayerMode28TerrainFallWithItemEffect,
-    updateRacePlayerMode29Crash,
+    updateRacePlayerMode29RailRiding,
     dispatchRacePlayerMode30Attack,
     updateRacePlayerMode31AerialTrick,
     updateRacePlayerMode32AerialTrick,
@@ -224,7 +224,7 @@ void (*gRacePlayerModePostUpdateHandlers[])(RacePlayer *) = {
     updateRacePlayerPostUpdateMode22,         updateRacePlayerPostUpdateNoop,
     updateRacePlayerPostUpdateNoop,           updateRacePlayerPostUpdateNoop,
     updateRacePlayerPostUpdateNoop,           updateRacePlayerPostUpdateNoop,
-    updateRacePlayerPostUpdateNoop,           updateRacePlayerPostUpdateMode29,
+    updateRacePlayerPostUpdateNoop,           updateRacePlayerPostUpdateRailRiding,
     updateRacePlayerPostUpdateAttack,         updateRacePlayerPostUpdateAirborneTrick,
     updateRacePlayerPostUpdateAirborneTrick,  updateRacePlayerPostUpdateAirborneTrick,
     updateRacePlayerPostUpdateAirborneTrick,  updateRacePlayerPostUpdateAirborneTrick,
@@ -537,6 +537,8 @@ void updateRacePlayer(RacePlayer *player) {
         player->state.surfaceType = 0xB;
     }
 
+    /* Directional terrain moves position before deriving velocity below.
+     * Bit 0x200 is maintained by airborne/jump and other movement modes. */
     if (player->state.surfaceType >= 0x11 && player->state.surfaceType < 0x19 && !(player->state.stateFlags & 0x200)) {
         offset.x = 0;
         offset.y = 0;
@@ -1077,7 +1079,12 @@ void updateRacePlayerMode00Grounded(RacePlayer *player) {
     }
 }
 
-void updateRacePlayerMode29Crash(RacePlayer *player) {
+/* Mode 29 rides the top of a course trigger: contact flag 0x02000000 and
+ * railYaw/railPitch come from collidePlayerWithCourseTriggerVolume. Grounded mode
+ * enters here, animations 0x1E/0x1F follow its stored yaw/pitch, and the post
+ * update exits to mode 1 when contact is absent. Contact and mode exit occur
+ * in different parts of the update; clearing the flag alone does not exit here. */
+void updateRacePlayerMode29RailRiding(RacePlayer *player) {
     s16 updateState;
 
     updateState = player->state.updateState;
@@ -1094,8 +1101,8 @@ void updateRacePlayerMode29Crash(RacePlayer *player) {
     }
 
     player->state.velocity.y -= player->state.gravity;
-    player->state.facingAngle = player->state.unk332;
-    player->state.pitchAngle = player->state.unk334;
+    player->state.facingAngle = player->state.railYaw;
+    player->state.pitchAngle = player->state.railPitch;
     if (player->state.stateFlags & 0x400) {
         player->state.facingAngle += 0x800;
         player->state.pitchAngle = -(player->state.pitchAngle & 0xFFF);
@@ -6006,7 +6013,7 @@ void updateRacePlayerPostUpdateNudge(RacePlayer *player) {
     }
 }
 
-void updateRacePlayerPostUpdateMode29(RacePlayer *player) {
+void updateRacePlayerPostUpdateRailRiding(RacePlayer *player) {
     u16 playerIndex;
 
     updateRacePlayerSurfaceContact(player);
@@ -6019,7 +6026,7 @@ void updateRacePlayerPostUpdateMode29(RacePlayer *player) {
             if (player->state.trickAttackPointTotal >= 0x2710) {
                 player->state.trickAttackPointTotal = 0x270F;
             }
-            createCallbackTaskPreservingArgs((CallbackTaskCallback)initRaceUiCrashScorePopup, 0, 0x64);
+            createCallbackTaskPreservingArgs((CallbackTaskCallback)initRaceUiRailBonusPopup, 0, 0x64);
             enqueueSoundEffect(SFX_TRICK_BONUS, SFX_PRIORITY_NORMAL);
         }
         if (gRaceSplitscreenMode == 0) {

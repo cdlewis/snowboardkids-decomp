@@ -205,11 +205,15 @@ typedef struct RaceUiDualCounterActor {
     /* 0x2A */ s16 flag;
 } RaceUiDualCounterActor;
 
+/* Snow positions are fixed16 world coordinates wrapped to 24 bits. Rendering
+ * unwraps each axis relative to the current viewport camera. */
 typedef struct {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
+    /* 0x00 */ s32 x;
+    /* 0x04 */ s32 y;
+    /* 0x08 */ s32 z;
 } RaceUiEffectParticle;
+
+typedef char RaceUiEffectParticleSizeCheck[(sizeof(RaceUiEffectParticle) == 0xC) ? 1 : -1];
 
 typedef struct RaceUiExpiredSpeedFanActor {
     /* 0x00 */ CallbackTaskHeader task;
@@ -302,10 +306,12 @@ typedef struct RaceUiSingleTrailActor {
 typedef struct RaceUiEffectParticleActor {
     /* 0x00 */ CallbackTaskHeader task;
     /* 0x18 */ RaceUiEffectParticle *particles;
-    /* 0x1C */ void *unk1C;
-    /* 0x20 */ void *unk20;
+    /* 0x1C */ void *palette;
+    /* 0x20 */ void *image;
     /* 0x24 */ s16 count;
 } RaceUiEffectParticleActor;
+
+typedef char RaceUiEffectParticleActorSizeCheck[(sizeof(RaceUiEffectParticleActor) == 0x28) ? 1 : -1];
 
 typedef struct RaceUiGfxCommandActor {
     /* 0x00 */ CallbackTaskHeader task;
@@ -504,7 +510,7 @@ extern Gfx gRaceUiBurstTextRenderSetupDl[];
 extern Vec3i gRaceUiStunIconHeadOffset;
 extern Vtx gRaceUiStunIconQuadVertices[];
 extern u16 gRatFaceItemAnimation[];
-extern Vtx gSilverMountainSnowParticleVertices[];
+extern Vtx gSilverMountainSnowTriangle[];
 
 void renderRaceCourseScrollingTexture(RaceCourseScrollingTextureActor *arg0);
 void updateRaceCourseScrollingTexture(RaceCourseScrollingTextureActor *arg0);
@@ -518,11 +524,11 @@ void updateRaceUiTrickScorePopupHold(RaceUiPopupActor *arg0);
 void updateRaceUiTrickScorePopupSlideIn(RaceUiPopupActor *arg0);
 void initRaceUiTrickScorePopup(RaceUiPopupActor *arg0);
 void spawnRaceUiTrickScorePopup(void *arg0, s16 arg1);
-void drawRaceUiCrashScorePopup(RaceUiPopupActor *arg0);
-void updateRaceUiCrashScorePopupSlideOut(RaceUiPopupActor *arg0);
-void updateRaceUiCrashScorePopupHold(RaceUiPopupActor *arg0);
-void updateRaceUiCrashScorePopupSlideIn(RaceUiPopupActor *arg0);
-void initRaceUiCrashScorePopup(RaceUiPopupActor *arg0);
+void drawRaceUiRailBonusPopup(RaceUiPopupActor *arg0);
+void updateRaceUiRailBonusPopupSlideOut(RaceUiPopupActor *arg0);
+void updateRaceUiRailBonusPopupHold(RaceUiPopupActor *arg0);
+void updateRaceUiRailBonusPopupSlideIn(RaceUiPopupActor *arg0);
+void initRaceUiRailBonusPopup(RaceUiPopupActor *arg0);
 void drawRaceUiPrizePayoutContinuePrompt(void *arg0);
 void updateRaceUiPrizePayoutContinuePrompt(void *arg0);
 void drawRaceUiPrizePayoutRankPanel(RaceUiAlpha18Actor *arg0);

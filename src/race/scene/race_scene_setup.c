@@ -529,6 +529,8 @@ void initRaceCourseSceneTasks(void) {
             setBootFadeColor(0xF0U, 0xE6U, 0xBEU);
             break;
         case RACE_COURSE_SILVER_MOUNTAIN:
+            /* Snow and moving billboards are shared across player counts;
+             * only the flyover below is gated to one player. */
             createCallbackTask((CallbackTaskCallback)&initRaceCourseModelRenderTask, 0, 0x64);
             createCallbackTask((CallbackTaskCallback)&initSilverMountainSnowParticles, 0, 1);
             createCallbackTask((CallbackTaskCallback)&initRaceCourseSceneryObjects, 0, 0x64);

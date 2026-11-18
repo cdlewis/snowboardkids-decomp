@@ -12,6 +12,12 @@ extern s16 gSineTable[];
  * Fixed-point (4.12) trig, 3x3 rotation matrix, transform, and integer math
  * helpers used by the race / menu effect and camera systems. FIXED_MATRIX_ONE
  * (0x1000) is the unit value; trig lookups return values scaled by it.
+ * Angles wrap at 0x1000 per turn (quarter turn 0x400). The original sine
+ * table is shifted by 3, with exact +/-0x1000 overrides at 0x400/0xC00.
+ * SDK sine functions use a different representation and are not substitutes.
+ * Vector transforms and transform translations divide each signed product by
+ * 0x1000 before summing, truncating toward zero. Preserve this operation order:
+ * (-1 * 1) / 0x1000 is 0, whereas an arithmetic shift by 12 gives -1.
  */
 
 typedef enum { MTX_XX, MTX_XY, MTX_XZ, MTX_YX, MTX_YY, MTX_YZ, MTX_ZX, MTX_ZY, MTX_ZZ } FixedMatrixIndex;

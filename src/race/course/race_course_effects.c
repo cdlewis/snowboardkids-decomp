@@ -1313,6 +1313,9 @@ void initCourseGateObject(RaceCourseGateEffect *arg0) {
     setCallbackTaskCallback(arg0, (CallbackTaskCallback)waitForCourseGateTrigger);
 }
 
+/* Independently scheduled scene pass: setup and geometry roots are paired.
+ * Vertices/segment 2 belong to handle 0x08; texture/palette to handle 0x1C.
+ * The geometry root relies on this caller's matrix, texture and vertex setup. */
 void renderCourseWaterLayer(RaceCourseWaterLayerActor *arg0) {
     Gfx *segmentGfx;
     Gfx *gfx;
@@ -1482,8 +1485,8 @@ void collidePlayerWithCourseTriggerVolume(RacePlayer *player, RaceCourseTriggerE
             player->state.collisionBottomY += transformed.y;
             player->state.pos.z += transformed.z;
             player->state.stateFlags |= 0x02000000;
-            player->state.unk332 = gCourseTriggerEntries[trigger->task.userId].yaw ^ 0;
-            player->state.unk334 = gCourseTriggerEntries[trigger->task.userId].pitch;
+            player->state.railYaw = gCourseTriggerEntries[trigger->task.userId].yaw ^ 0;
+            player->state.railPitch = gCourseTriggerEntries[trigger->task.userId].pitch;
             return;
         }
     }

@@ -147,8 +147,8 @@ typedef struct RacePlayerState {
     /* 0x306 */ char pad322[0xE];
     /* 0x314 */ s8 surfaceType;
     /* 0x315 */ s8 previousSurfaceType;
-    /* 0x316 */ s16 unk332;
-    /* 0x318 */ s16 unk334;
+    /* 0x316 */ s16 railYaw; /* Trigger-top yaw, consumed by mode 29. */
+    /* 0x318 */ s16 railPitch; /* Trigger-top pitch, consumed by mode 29. */
     /* 0x31A */ s16 unk336;
     /* 0x31C */ CharacterModelPart modelParts[RACE_PLAYER_MODEL_PART_CAPACITY];
     /* 0x434 */ s16 modelPartCount;

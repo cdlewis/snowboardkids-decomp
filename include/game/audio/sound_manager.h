@@ -45,6 +45,11 @@ extern s32 gPlayerPositionalSoundHandle3;
 
 extern u8 gSoundBankWaveTuning[];
 extern f32 gSoundBankWavePitchOffsets[];
+/* Original command streams are individually named in sound_manager.c and
+ * total 2148 bytes in US. The 108-entry pointer and priority tables are separate
+ * inputs to PlayerCommandInit; effect IDs also occur inside command streams.
+ * PlayerCommandBank is SK1's signature/count/inline-offset bank format, not
+ * the flags and separate pointer tables used by SK2's modified engine. */
 extern u8 *gSoundEffectCommandPointers[];
 extern s32 gSoundEffectDefaultPriorities[];
 extern SoundHandleNode *gActiveSoundHandleListHead;

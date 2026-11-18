@@ -97,6 +97,8 @@
 
 #define RACE_UI_STUN_ORBIT_ANGLE_2 0xAAA
 
+/* Signed division truncates toward zero, including negative nonmultiples of
+ * 0x1000. An arithmetic right shift changes those results. */
 #define SCALE_MATRIX_COMPONENT(value, scale) ((value * scale) / 0x1000)
 
 #define COURSE_START_FINISH_SCROLL_FRAME_MASK 7
@@ -294,7 +296,7 @@ Vtx gCourseStartFinishSpriteVertices[] = {
     { { { 6124, -12157, -14036 }, 0x0000, { -16, 496 }, { 0xFF, 0xFF, 0xFF, 0xFF } } },
 };
 
-Vtx gSilverMountainSnowParticleVertices[] = {
+Vtx gSilverMountainSnowTriangle[] = {
     { { { 0, 0, 0 }, 0x0000, { -16, -16 }, { 0xFF, 0xFF, 0xFF, 0xFF } } },
     { { { 2, 0, 0 }, 0x0000, { 496, -16 }, { 0xFF, 0xFF, 0xFF, 0xFF } } },
     { { { 0, -2, 0 }, 0x0000, { -16, 496 }, { 0xFF, 0xFF, 0xFF, 0xFF } } },
@@ -886,45 +888,45 @@ void spawnRaceUiTrickScorePopup(void *arg0, s16 arg1) {
     }
 }
 
-void drawRaceUiCrashScorePopup(RaceUiPopupActor *arg0) {
+void drawRaceUiRailBonusPopup(RaceUiPopupActor *arg0) {
     if (gCurrentViewportIndex == 0) {
         drawAssetTableSprite(-0x3C, arg0->y.half.lo, getRelocatableHeapBlockBase(ASSET_HANDLE(0x1F)), 0x8F);
     }
 }
 
-void updateRaceUiCrashScorePopupSlideOut(RaceUiPopupActor *arg0) {
+void updateRaceUiRailBonusPopupSlideOut(RaceUiPopupActor *arg0) {
     arg0->x += arg0->velocity;
     arg0->velocity += 4;
     if (arg0->velocity == 0x38) {
         removeCallbackTask(arg0);
     } else {
-        addRenderCallback(&gRaceOverlayRenderCallbackList, (RenderCallback)drawRaceUiCrashScorePopup, arg0);
+        addRenderCallback(&gRaceOverlayRenderCallbackList, (RenderCallback)drawRaceUiRailBonusPopup, arg0);
     }
 }
 
-void updateRaceUiCrashScorePopupHold(RaceUiPopupActor *arg0) {
+void updateRaceUiRailBonusPopupHold(RaceUiPopupActor *arg0) {
     arg0->timer--;
     if (arg0->timer == 0) {
-        setCallbackTaskCallback(arg0, (CallbackTaskCallback)updateRaceUiCrashScorePopupSlideOut);
+        setCallbackTaskCallback(arg0, (CallbackTaskCallback)updateRaceUiRailBonusPopupSlideOut);
     }
-    addRenderCallback(&gRaceOverlayRenderCallbackList, (RenderCallback)drawRaceUiCrashScorePopup, arg0);
+    addRenderCallback(&gRaceOverlayRenderCallbackList, (RenderCallback)drawRaceUiRailBonusPopup, arg0);
 }
 
-void updateRaceUiCrashScorePopupSlideIn(RaceUiPopupActor *arg0) {
+void updateRaceUiRailBonusPopupSlideIn(RaceUiPopupActor *arg0) {
     arg0->x -= arg0->velocity;
     arg0->velocity -= 4;
     if (arg0->velocity == 0) {
         arg0->timer = 0x2D;
-        setCallbackTaskCallback(arg0, (CallbackTaskCallback)updateRaceUiCrashScorePopupHold);
+        setCallbackTaskCallback(arg0, (CallbackTaskCallback)updateRaceUiRailBonusPopupHold);
     }
-    addRenderCallback(&gRaceOverlayRenderCallbackList, (RenderCallback)drawRaceUiCrashScorePopup, arg0);
+    addRenderCallback(&gRaceOverlayRenderCallbackList, (RenderCallback)drawRaceUiRailBonusPopup, arg0);
 }
 
-void initRaceUiCrashScorePopup(RaceUiPopupActor *arg0) {
+void initRaceUiRailBonusPopup(RaceUiPopupActor *arg0) {
     arg0->y.word = 0xC;
     arg0->velocity = 0x38;
     arg0->x = 0x1A4;
-    setCallbackTaskCallback(arg0, (CallbackTaskCallback)updateRaceUiCrashScorePopupSlideIn);
+    setCallbackTaskCallback(arg0, (CallbackTaskCallback)updateRaceUiRailBonusPopupSlideIn);
 }
 
 void drawRaceUiPrizePayoutContinuePrompt(void *arg0) {
@@ -4863,7 +4865,7 @@ void renderSilverMountainSnowParticles(RaceUiEffectParticleActor *arg0) {
     actor = arg0;
     gDPLoadTextureBlock_4b(
         gRegionAllocPtr++,
-        actor->unk20,
+        actor->image,
         G_IM_FMT_CI,
         32,
         32,
@@ -4875,7 +4877,7 @@ void renderSilverMountainSnowParticles(RaceUiEffectParticleActor *arg0) {
         G_TX_NOLOD,
         G_TX_NOLOD
     );
-    gDPLoadTLUT_pal16(gRegionAllocPtr++, 0, actor->unk1C);
+    gDPLoadTLUT_pal16(gRegionAllocPtr++, 0, actor->palette);
     gSPDisplayList(gRegionAllocPtr++, gAlphaSpriteRenderModeDl);
 
     transform.transform = gIdentityFixedTransform;
@@ -4887,16 +4889,16 @@ void renderSilverMountainSnowParticles(RaceUiEffectParticleActor *arg0) {
     if (actor->count > 0) {
         do {
             transform.transform.translation.x =
-                ((actor->particles[i].unk0 - (cameraX & 0xFFFFFF)) & 0xFFFFFF) + cameraX + 0xFF800000;
+                ((actor->particles[i].x - (cameraX & 0xFFFFFF)) & 0xFFFFFF) + cameraX + 0xFF800000;
             transform.transform.translation.y =
-                ((actor->particles[i].unk4 - (cameraY & 0xFFFFFF)) & 0xFFFFFF) + cameraY + 0xFF800000;
+                ((actor->particles[i].y - (cameraY & 0xFFFFFF)) & 0xFFFFFF) + cameraY + 0xFF800000;
             transform.transform.translation.z =
-                ((actor->particles[i].unk8 - (cameraZ & 0xFFFFFF)) & 0xFFFFFF) + cameraZ + 0xFF800000;
+                ((actor->particles[i].z - (cameraZ & 0xFFFFFF)) & 0xFFFFFF) + cameraZ + 0xFF800000;
             matrix = allocFixedTransformMatrix(&transform.transform);
             if (matrix != NULL) {
                 gSPMatrix(gRegionAllocPtr++, matrix, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
                 gSPMatrix(gRegionAllocPtr++, gViewportMatrix, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-                gSPVertex(gRegionAllocPtr++, gSilverMountainSnowParticleVertices, 3, 0);
+                gSPVertex(gRegionAllocPtr++, gSilverMountainSnowTriangle, 3, 0);
                 gSP1Triangle(gRegionAllocPtr++, 0, 2, 1, 0);
                 actor = arg0;
             }
@@ -4911,14 +4913,14 @@ void updateSilverMountainSnowParticles(RaceUiEffectParticleActor *arg0) {
 
     actor = arg0;
     for (i = 0; i < actor->count; i++) {
-        actor->particles[i].unk0 += 0xA0000;
-        if (actor->particles[i].unk0 >= 0x1000000) {
-            actor->particles[i].unk8 = randomNextMain() << 0x10;
-            actor->particles[i].unk4 = randomNextMain() << 0x10;
-            actor->particles[i].unk0 = 0;
+        actor->particles[i].x += 0xA0000;
+        if (actor->particles[i].x >= 0x1000000) {
+            actor->particles[i].z = randomNextMain() << 0x10;
+            actor->particles[i].y = randomNextMain() << 0x10;
+            actor->particles[i].x = 0;
         }
-        actor->particles[i].unk4 += 0xFFFD0000;
-        actor->particles[i].unk4 &= 0xFFFFFF;
+        actor->particles[i].y += 0xFFFD0000;
+        actor->particles[i].y &= 0xFFFFFF;
     }
     addRenderCallback(&gEffectRenderCallbackList, (RenderCallback)renderSilverMountainSnowParticles, (void *)actor);
 }
@@ -4932,14 +4934,14 @@ void initSilverMountainSnowParticles(RaceUiEffectParticleActor *actor) {
         actor->count = 0x3C;
     }
 
-    getAssetTableImageAndPalette(getRelocatableHeapBlockBase(gAssetHandles[0x1C]), 0x42, &actor->unk20, &actor->unk1C);
+    getAssetTableImageAndPalette(getRelocatableHeapBlockBase(gAssetHandles[0x1C]), 0x42, &actor->image, &actor->palette);
     gAssetHandles[0x25] = allocRelocatableHeapBlock(actor->count * sizeof(RaceUiEffectParticle));
     actor->particles = (RaceUiEffectParticle *)getRelocatableHeapBlockBase(gAssetHandles[0x25]);
 
     for (i = 0; i < actor->count; i++) {
-        actor->particles[i].unk0 = randomNextMain() << 0x10;
-        actor->particles[i].unk4 = randomNextMain() << 0x10;
-        actor->particles[i].unk8 = randomNextMain() << 0x10;
+        actor->particles[i].x = randomNextMain() << 0x10;
+        actor->particles[i].y = randomNextMain() << 0x10;
+        actor->particles[i].z = randomNextMain() << 0x10;
     }
 
     setCallbackTaskCallback(actor, (CallbackTaskCallback)updateSilverMountainSnowParticles);

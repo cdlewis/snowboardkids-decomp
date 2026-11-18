@@ -304,3 +304,79 @@ uses:
 
 - Replace stable scenery-entry numbers with visual object names only where a
   depicted identity can be established from render or gameplay evidence.
+
+## Runtime ownership and render prerequisites
+
+The terrain root is one pass of the scene, not the owner of all course rendering.
+`src/race/scene/race_scene_setup.c` loads course graphics and resources and
+schedules independent actors. Shared scenery uses the existing shared model and
+resource tables; slot 19 of `gRaceCourseObjectDisplayLists` remains the
+code-resident fog panel described above. An entry-point address alone does not
+establish an independently callable model or a new asset boundary.
+
+`initCourseWaterLayer` in `src/race/course/race_course_effects.c` reads vertices
+from handle 0x08 and image/palette data from the shared race-effect sprite bank
+at handle 0x1C. Each `RaceCourseWaterLayerEntry` supplies separate setup and
+geometry roots. `renderCourseWaterLayer` binds segment 2 to handle 0x08, loads
+its identity matrix, calls the setup root, loads the texture/palette and scrolled
+vertices, then calls the geometry root. Its update chooses the race-object queue
+or model queue 7 from the entry flag. Calling only the terrain root omits this
+scheduled pass; calling only the geometry root omits its prerequisites.
+
+Silver Mountain snow also borrows image/palette data from handle 0x1C (entry
+0x42). Handle 0x25 owns its allocated particle array; the image and palette are
+borrowed pointers, not separate allocations. `initRaceGhostReplayFlow` in
+`src/race/flow/race_flow.c` releases handle 0x25 along with other effect storage
+when entering replay.
+Scene exit calls `releaseMenuAssetHandles` through `finalizeRaceExitFlow`.
+Moving billboards read their sprites from the course sprite bank at handle
+0x1D. These pointers must remain valid for deferred render callbacks.
+
+`src/engine/system_runtime.c` establishes projection and model render state,
+then traverses the model callback queues in order. `gModelRenderSetupDisplayList`
+sets one-cycle rendering, perspective/bilinear textures, RGBA16 palette lookup
+and depth/geometry state. The effect queue also receives its viewport modelview
+matrix before callbacks run. Individual roots can inherit or modify that state;
+a root is not a promise to reset every cycle, fog, texture or geometry setting.
+For example, `renderSilverMountainSnowParticles` loads its image/palette and
+`gAlphaSpriteRenderModeDl` within that caller-established pass. Preserve the
+original setup, callback order and cleanup commands together.
+
+Spawn predicates are authored scene behavior. In Silver Mountain setup, snow
+and all three moving billboards are scheduled outside the player-count gate;
+only the flyover is gated by `gPlayerCount == 1`. Snow's own initializer chooses
+15 particles when `gPlayerCount != 0`, otherwise 60. Sunset Rock's thrown
+obstacle is inside `gRaceSplitscreenMode == 0 && gMainMenuModeSelection == 0`.
+Absence under another mode does not imply a missing actor.
+
+## Coordinate and movement contracts
+
+World positions in scene placement entries and lift/scenery actors are already
+fixed16. Packed collision `Vec3s` coordinates instead become world positions by
+shifting left 17 (two world units per stored unit); retained graphics `Vtx`
+coordinates follow their graphics transform. Do not apply a single scale to
+all three representations. `Transform3D` uses a 0x1000 unit rotation basis and
+fixed16 world translation; `allocFixedTransformMatrix` converts the basis to
+packed N64 s15.16 while preserving translation's fixed16 units.
+
+Angles use 0x1000 per turn. Forward sector traversal uses
+`RaceCourseSurface.neighborIndices[1]`. Surface types 17 through 24 move a rider
+by a rotated fixed16 vector `(0, 0, -0x2000)` before velocity is calculated from
+current minus previous position. Their yaw is
+`pathAngle - (surfaceType - 17) * 0x200`:
+
+| Surface type | Yaw relative to pathAngle |
+| --- | --- |
+| 17 | 0 |
+| 18 | -0x200 |
+| 19 | -0x400 |
+| 20 | -0x600 |
+| 21 | -0x800 |
+| 22 | -0xA00 |
+| 23 | -0xC00 |
+| 24 | -0xE00 |
+
+`stateFlags & 0x200` suppresses this displacement. Jump/airborne modes set this
+bit, but other movement modes also maintain it; this observation does not name
+the bit globally as a jump flag. The original update order and signed division
+in the matrix helpers are part of the movement contract.

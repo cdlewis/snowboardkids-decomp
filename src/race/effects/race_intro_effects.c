@@ -262,11 +262,11 @@ void updateRaceIntroBillboard(RaceIntroEffectActor *arg0) {
         setCallbackTaskCallback(arg0, (CallbackTaskCallback)waitRaceIntroBillboardSpawn);
     }
     makeFixedRotationY(transform.rotation, 0x6D0);
-    transformVec3iByFixedMatrix(transform.rotation, (Vec3i *)&temp_s0->velocityY, &sp44);
+    transformVec3iByFixedMatrix(transform.rotation, &temp_s0->billboardVelocity, &sp44);
     temp_s0->position.x += sp44.x;
     temp_s0->position.y += sp44.y;
     temp_s0->position.z += sp44.z;
-    temp_s0->radius -= 0x4000;
+    temp_s0->billboardVelocity.y -= 0x4000;
     addRenderCallback(&gEffectRenderCallbackList, (RenderCallback)drawRaceIntroBillboard, (void *)temp_s0);
 }
 
@@ -278,9 +278,9 @@ void waitRaceIntroBillboardSpawn(RaceIntroEffectActor *arg0) {
         arg0->timer = 0x5A;
         temp_t3 = &gRaceIntroBillboardPositions[arg0->task.userId];
         arg0->position = *(&gRaceIntroBillboardPositions[arg0->task.userId]);
-        arg0->velocityY = 0;
-        arg0->radius = 0;
-        arg0->angle.word = 0xFFF00000;
+        arg0->billboardVelocity.x = 0;
+        arg0->billboardVelocity.y = 0;
+        arg0->billboardVelocity.z = 0xFFF00000;
         setCallbackTaskCallback(arg0, (CallbackTaskCallback)updateRaceIntroBillboard);
     }
 }

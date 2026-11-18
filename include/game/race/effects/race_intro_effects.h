@@ -20,9 +20,16 @@ typedef struct RaceIntroMeshActor {
 typedef struct RaceIntroEffectActor {
     /* 0x00 */ CallbackTaskHeader task;
     /* 0x18 */ Vec3i position;
-    /* 0x24 */ s32 velocityY;
-    /* 0x28 */ s32 radius;
-    /* 0x2C */ RaceIntroPackedAngles angle;
+    union {
+        /* Flyover orbit parameters; these names apply to flyover callbacks. */
+        struct {
+            /* 0x24 */ s32 velocityY;
+            /* 0x28 */ s32 radius;
+            /* 0x2C */ RaceIntroPackedAngles angle;
+        };
+        /* Moving billboards rotate this fixed16 local velocity by 0x6D0. */
+        /* 0x24 */ Vec3i billboardVelocity;
+    };
     union {
         struct {
             /* 0x30 */ s16 scale;
@@ -44,6 +51,8 @@ typedef struct RaceIntroEffectActor {
     };
     /* 0x44 */ s8 displayListValid;
 } RaceIntroEffectActor;
+
+typedef char RaceIntroEffectActorSizeCheck[(sizeof(RaceIntroEffectActor) == 0x48) ? 1 : -1];
 
 typedef struct {
     /* 0x00 */ s8 textureIndex;

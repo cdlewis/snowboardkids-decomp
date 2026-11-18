@@ -22,7 +22,7 @@ void updateRacePlayers(void);
 void updateRacePlayer(RacePlayer *player);
 void updateRacePlayerMotionFeedback(RacePlayer *player);
 void updateRacePlayerMode00Grounded(RacePlayer *player);
-void updateRacePlayerMode29Crash(RacePlayer *player);
+void updateRacePlayerMode29RailRiding(RacePlayer *player);
 void updateRacePlayerMode01JumpStart(RacePlayer *player);
 void updateRacePlayerMode22Airborne(RacePlayer *player);
 void dispatchRacePlayerAirborneMode(RacePlayer *player);
@@ -124,7 +124,7 @@ void updateRacePlayerPostUpdateMode22(RacePlayer *player);
 void updateRacePlayerPostUpdateAirborneTrick(RacePlayer *player);
 void updateRacePlayerPostUpdateAirborneLaunch(RacePlayer *player);
 void updateRacePlayerPostUpdateNudge(RacePlayer *player);
-void updateRacePlayerPostUpdateMode29(RacePlayer *player);
+void updateRacePlayerPostUpdateRailRiding(RacePlayer *player);
 void updateRacePlayerPostUpdateAttack(RacePlayer *player);
 
 #endif

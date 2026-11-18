@@ -22,7 +22,9 @@ typedef struct Vec3i {
 
 typedef s16 Mat3x3[9];
 
-/* Rotation transform: a 3x3 fixed-point rotation followed by a translation. */
+/* Rotation basis uses 0x1000 for one; world translations use signed fixed16.
+ * Packed course collision coordinates and graphics vertices have their own
+ * units; they must be converted before use as world translations. */
 typedef struct Transform3D {
     /* 0x00 */ Mat3x3 rotation;
     /* 0x14 */ Vec3i translation;

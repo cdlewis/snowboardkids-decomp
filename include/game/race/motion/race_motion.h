@@ -18,6 +18,10 @@ typedef struct RaceCourseSurfaceFace {
     u16 coord0;
     u16 coord1;
     u16 coord2;
+    /* 17..24 displace riders along eight sector-relative directions. See
+     * updateRacePlayer: yaw = pathAngle - (surfaceType - 17) * 0x200,
+     * applied to local (0, 0, -0x2000) in fixed16 world units before velocity
+     * is derived. stateFlags bit 0x200 suppresses this displacement. */
     s8 surfaceType;
     u8 skipFirstEdgeCheck;
 } RaceCourseSurfaceFace;
@@ -33,10 +37,10 @@ typedef struct RaceMotionCountedTable {
 } RaceMotionCountedTable;
 
 typedef struct RaceCourseSurface {
-    s16 neighborIndices[4]; /* Negative entries are boundaries. */
+    s16 neighborIndices[4]; /* Forward traversal uses slot 1; negative entries are boundaries. */
     s16 boundaryCoordIndices[4];
     s16 referenceCoordIndex;
-    s16 pathAngle;
+    s16 pathAngle; /* 0x1000 per turn; yaw for spawn and directional surfaces. */
     u16 faceStartIndex;
     u16 faceEndIndex;
     u16 unused18;
@@ -80,8 +84,9 @@ extern s32 gRaceCourseCollisionEdgeDeltaX;
 extern s32 gRaceCourseCollisionEdgeDeltaZ;
 extern s32 gRaceCourseSurfaceAngleCos;
 extern s32 gRaceCourseSurfaceAngleSin;
-/* Payload pointers after the counted headers in asset 0x1B. Stored coordinates
- * become 16.16 positions via << 17: one coordinate unit is two world units. */
+/* Payload pointers after the counted headers in asset 0x1B. Stored collision
+ * coordinates become fixed16 positions via << 17: two world units per stored
+ * unit. These are not graphics vertices. */
 extern Vec3s *gRaceCourseSurfaceCoords;
 extern RaceCourseSurfaceFace *gRaceCourseSurfaceFaces;
 extern RaceCourseSurface *gRaceCourseSurfaces;
