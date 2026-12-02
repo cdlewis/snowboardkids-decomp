@@ -19,6 +19,16 @@
 #include "game/menu/race_setup/race_setup_menu.h"
 #include "game/engine/system_render.h"
 
+// _5A1ED0: native border pieces; left/top are 16px, right/bottom are 8px.
+#define COURSE_PREVIEW_FRAME_TOP_LEFT 0x33
+#define COURSE_PREVIEW_FRAME_TOP 0x34
+#define COURSE_PREVIEW_FRAME_TOP_RIGHT 0x35
+#define COURSE_PREVIEW_FRAME_LEFT 0x36
+#define COURSE_PREVIEW_FRAME_RIGHT 0x37
+#define COURSE_PREVIEW_FRAME_BOTTOM_LEFT 0x38
+#define COURSE_PREVIEW_FRAME_BOTTOM 0x39
+#define COURSE_PREVIEW_FRAME_BOTTOM_RIGHT 0x3A
+
 #define CHARACTER_SELECT_FRAME_TEXTURE_HANDLE (gAssetHandles[0x21])
 
 #define CHARACTER_SELECT_ICON_TEXTURE_HANDLE (gAssetHandles[0x24])
@@ -848,7 +858,7 @@ void drawCharacterSelectCoursePreviewFrame(CharacterSelectCourseWidgetActor *arg
         (s16)(arg0->x - 4),
         (s16)(arg0->y - 4),
         getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-        0x33,
+        COURSE_PREVIEW_FRAME_TOP_LEFT,
         0x20,
         0x20,
         0,
@@ -858,19 +868,28 @@ void drawCharacterSelectCoursePreviewFrame(CharacterSelectCourseWidgetActor *arg
         (s16)(arg0->x - 4),
         (s16)(arg0->y + 0x8C),
         getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-        0x38,
+        COURSE_PREVIEW_FRAME_BOTTOM_LEFT,
         0x20,
         0x20,
         0,
         0
     );
     i.textureBase = getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE);
-    drawMenuSprite((s16)(arg0->x + 0x8C), (s16)(arg0->y - 4), i.textureBase, 0x35, 0x20, 0x20, 0, 0);
+    drawMenuSprite(
+        (s16)(arg0->x + 0x8C),
+        (s16)(arg0->y - 4),
+        i.textureBase,
+        COURSE_PREVIEW_FRAME_TOP_RIGHT,
+        0x20,
+        0x20,
+        0,
+        0
+    );
     drawMenuSprite(
         (s16)(arg0->x + 0x8C),
         (s16)(arg0->y + 0x8C),
         getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-        0x3A,
+        COURSE_PREVIEW_FRAME_BOTTOM_RIGHT,
         0x20,
         0x20,
         0,
@@ -882,7 +901,7 @@ void drawCharacterSelectCoursePreviewFrame(CharacterSelectCourseWidgetActor *arg
             (s16)((arg0->x + borderOffset) + 0xC),
             (s16)(arg0->y - 4),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            0x34,
+            COURSE_PREVIEW_FRAME_TOP,
             0x20,
             0x20,
             0,
@@ -892,7 +911,7 @@ void drawCharacterSelectCoursePreviewFrame(CharacterSelectCourseWidgetActor *arg
             (s16)((arg0->x + borderOffset) + 0xC),
             (s16)(arg0->y + 0x8C),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            0x39,
+            COURSE_PREVIEW_FRAME_BOTTOM,
             0x20,
             0x20,
             0,
@@ -902,7 +921,7 @@ void drawCharacterSelectCoursePreviewFrame(CharacterSelectCourseWidgetActor *arg
             (s16)(arg0->x - 4),
             (s16)((arg0->y + borderOffset) + 0xC),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            0x36,
+            COURSE_PREVIEW_FRAME_LEFT,
             0x20,
             0x20,
             0,
@@ -912,7 +931,7 @@ void drawCharacterSelectCoursePreviewFrame(CharacterSelectCourseWidgetActor *arg
             (s16)(arg0->x + 0x8C),
             (s16)((arg0->y + borderOffset) + 0xC),
             getRelocatableHeapBlockBase(CHARACTER_SELECT_FRAME_TEXTURE_HANDLE),
-            0x37,
+            COURSE_PREVIEW_FRAME_RIGHT,
             0x20,
             0x20,
             0,

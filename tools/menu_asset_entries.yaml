@@ -1,0 +1,41 @@
+schema_version: 1
+# Proposed semantic names for observed artwork, not recovered original names.
+# Indices address sprite tables, never standalone linker symbols.
+banks:
+  _2427D0:
+    evidence: src/menu/renderer/menu_render_utils.c (separate ASCII rendering path)
+    entries:
+      0: {name: MENU_ASCII_FONT_ATLAS, width: 64, height: 64, cell_width: 8, cell_height: 8}
+  _5A1ED0:
+    evidence: src/menu/character_select/character_select_course_ui.c drawCharacterSelectCoursePreviewFrame
+    entries:
+      51: {name: COURSE_PREVIEW_FRAME_TOP_LEFT, width: 16, height: 16}
+      52: {name: COURSE_PREVIEW_FRAME_TOP, width: 16, height: 16}
+      53: {name: COURSE_PREVIEW_FRAME_TOP_RIGHT, width: 8, height: 16}
+      54: {name: COURSE_PREVIEW_FRAME_LEFT, width: 16, height: 16}
+      55: {name: COURSE_PREVIEW_FRAME_RIGHT, width: 8, height: 16}
+      56: {name: COURSE_PREVIEW_FRAME_BOTTOM_LEFT, width: 16, height: 8}
+      57: {name: COURSE_PREVIEW_FRAME_BOTTOM, width: 16, height: 8}
+      58: {name: COURSE_PREVIEW_FRAME_BOTTOM_RIGHT, width: 8, height: 8}
+  _59AAA0:
+    evidence: ROM-backed settings handoff 2026-12-02, inspected revision 7034de13623519f6c13a3f080a99cde7a0bb229d; artwork inspection
+    entries:
+      3:
+        description: Player-count artwork; narrower identity unresolved
+        palette_face_rgba8:
+          0: [0, 131, 255, 255]
+          1: [255, 65, 148, 255]
+          2: [0, 213, 131, 255]
+          3: [131, 0, 255, 255]
+      5: {description: Press-button prompt frame 0; original consumer and timing unresolved}
+      6: {description: Press-button prompt frame 1; original consumer and timing unresolved}
+      18: {name: MENU_SELECTION_OUTLINE, description: Native yellow overlay outline}
+      37: {name: MENU_GOLD_STAR, description: Native star artwork; host slider use is an adaptation}
+  _60F1A0:
+    evidence: ROM-backed settings handoff 2026-12-02; training/main-menu artwork inspection
+    entries:
+      10: {name: MAIN_MENU_BLANK_BUTTON_OUTLINE, description: Native white outline; excludes host crop and backing}
+font_palettes:
+  evidence: ROM-backed settings handoff 2026-12-02; palette previews
+  banks: [MENU_FONT_WIDE, MENU_FONT_NARROW]
+  roles: {0: white/silver, 3: yellow, 7: white/light-blue}

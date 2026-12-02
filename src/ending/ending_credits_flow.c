@@ -72,7 +72,7 @@ void initEndingCreditsFlow(void) {
             gEndingCreditsCharacterAuraDoneFlags[temp_v0 + 3] = 0;
             gEndingCreditsCharacterAuraDoneFlags[temp_v0] = 0;
             LOAD_ASSET(_608560, 0x21);
-            LOAD_ASSET(_593D10, 0x22);
+            LOAD_ASSET(MENU_FONT_WIDE, 0x22);
             LOAD_ASSET(_609AA0, 0x26);
             LOAD_ASSET(_60ECB0, 0x27);
             temp_v0 = ASSET_SIZE(SNOWBOARD_MODELS);

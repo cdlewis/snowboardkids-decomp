@@ -313,6 +313,8 @@ extract: check
 ifeq ($(VERSION),us)
 	$(V)$(PYTHON) $(TOOLS_DIR)/asset_inventory.py --source-views-only
 	$(V)$(PYTHON) $(TOOLS_DIR)/asset_bundles.py init
+else
+	$(V)$(PYTHON) $(TOOLS_DIR)/regional_menu_assets.py prepare
 endif
 
 .PHONY: asset-report verify-assets asset-previews migrate-assets
@@ -445,6 +447,15 @@ $(BUILD_DIR)/src/ultra/libc/ll.o: src/ultra/libc/ll.c
 
 
 # *.bin -> *.o
+ifeq ($(VERSION),jp)
+$(BUILD_DIR)/assets.jp/readable/%.o: assets.jp/readable/%.yaml $(wildcard tools/*asset*.py tools/*relocations.py tools/course_*common.py)
+	@mkdir -p $(dir $@)
+	$(V)$(PYTHON) tools/regional_menu_assets.py pack $< $(@:.o=.bin)
+	$(V)$(LD) -r -b binary -o $@ $(@:.o=.bin)
+
+-include $(wildcard $(BUILD_DIR)/assets.jp/readable/*.d)
+endif
+
 $(BUILD_DIR)/%.o: %.bin
 	@mkdir -p $(dir $@)
 	$(PRINTF) "[$(PINK) linker $(NO_COL)]  $<\n"

@@ -1,5 +1,20 @@
 schema_version: 1
 renames:
+  - old: _593D10
+    name: MENU_FONT_WIDE
+    rom_start: 0x593D10
+    evidence: "src/menu/renderer/menu_renderer.c: zero fontVariant selects 16px glyphs; character_select_course_menu.c loads wide/narrow consecutively; JP start 0x588340"
+
+  - old: _598A70
+    name: MENU_FONT_NARROW
+    rom_start: 0x598A70
+    evidence: "src/menu/renderer/menu_renderer.c: nonzero fontVariant selects fontBank + 1 and 8px glyphs; JP start 0x58D060"
+
+  - old: _59DFE0
+    name: MENU_LOGO_BACKGROUND
+    rom_start: 0x59DFE0
+    evidence: "src/menu/character_select/character_select_course_menu.c: menu background tilemap load; docs/menu-assets.md records regional art differences; JP start 0x592890"
+
   - old: _1502A0
     name: SLASH_GRAPHICS
     rom_start: 0x1502A0

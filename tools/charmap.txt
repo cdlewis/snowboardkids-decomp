@@ -66,7 +66,7 @@ CONTROL_STICK_ICON_RIGHT = 0x012D
 CREDITS_MANAGER_LEFT = 0x00F8
 CREDITS_MANAGER_RIGHT = 0x00F9
 
-// Verified against sprite indices in the US and JP _593D10 menu fonts.
+// Verified against sprite indices in the US and JP MENU_FONT_WIDE menu fonts.
 'ァ' = 0x0035
 'ィ' = 0x0036
 'ゥ' = 0x0037

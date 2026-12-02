@@ -62,7 +62,7 @@ void startMainMenuModePreviewRaceFlow(void) {
 
 void initMainMenuModePreviewRaceSelectionMenu(void) {
     LOAD_ASSET(_1F1A90, 0x28);
-    LOAD_ASSET(_593D10, 0x29);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x29);
     LOAD_ASSET(_60F1A0, 0x2A);
     LOAD_ASSET(SHARED_UI_SPRITES, 0x1F);
     LOAD_RAW_ASSET(_1467B0, 8);
@@ -223,7 +223,7 @@ void initMainMenuModePreviewRace(void) {
     gMenuFadeAlpha = 0xFF;
     gRaceRumbleEnabled = 0;
     gMenuFlowState = one1;
-    LOAD_ASSET(_593D10, 0x29);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x29);
     LOAD_ASSET(_60F1A0, 0x2A);
     gMainMenuSelectionResult = 0;
     createCallbackTask((CallbackTaskCallback)initMainMenuModeDescriptionPanel, 0, 0x64);

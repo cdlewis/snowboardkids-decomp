@@ -67,11 +67,11 @@ void initCourseSelectMenu(void) {
     gFramebufferRenderInterval.value = 0;
     gCurrentGameTask->callbackData0 = 0xFF;
     LOAD_ASSET(_5CBA80, 0x21);
-    LOAD_ASSET(_593D10, 0x22);
-    LOAD_ASSET(_598A70, 0x23);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x22);
+    LOAD_ASSET(MENU_FONT_NARROW, 0x23);
     LOAD_ASSET(_59AAA0, 0x24);
     LOAD_ASSET(_5A1ED0, 0x25);
-    LOAD_ASSET(_59DFE0, 0x26);
+    LOAD_ASSET(MENU_LOGO_BACKGROUND, 0x26);
     LOAD_ASSET(_5D4280, 0x27);
 
     size = ASSET_SIZE(SNOWBOARD_MODELS);

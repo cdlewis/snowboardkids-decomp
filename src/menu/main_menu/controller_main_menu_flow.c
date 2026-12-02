@@ -798,7 +798,7 @@ void initMainMenu(void) {
     gFramebufferRenderInterval.value = 0;
     LOAD_ASSET(_5DB9D0, 0x21);
     LOAD_ASSET(_5DCBE0, 0x25);
-    LOAD_ASSET(_593D10, 0x22);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x22);
     LOAD_RAW_ASSET(_1467B0, 8);
     LOAD_ASSET(_1DE360, 9);
     gCurrentGameTask->callbackData0 = 0xFF;
@@ -1076,7 +1076,7 @@ void initMainMenuSettings(void) {
     configureMenuViewport(0, 0xA0, 0x78, 0x120, 0xD0, 0x140, 0xF0, 1.3333334f);
     gViewportStates[0].overlayAlpha = 0x80;
     gFramebufferRenderInterval.value = 0;
-    LOAD_ASSET(_593D10, 0x29);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x29);
     LOAD_ASSET(_1F1A90, 0x28);
     LOAD_ASSET(_60F1A0, 0x2A);
     LOAD_RAW_ASSET(_1467B0, 8);

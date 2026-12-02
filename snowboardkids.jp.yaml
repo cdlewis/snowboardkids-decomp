@@ -9,6 +9,7 @@ options:
   compiler: IDO
   asm_path: asm.jp
   asset_path: assets.jp
+  extensions_path: tools/splat_ext
   src_path: src
   build_path: build/jp
   hasm_in_src_path: True
@@ -2001,7 +2002,7 @@ segments:
 
   # sprite_table
   - name: _2427D0
-    type: bin
+    type: sprite_table
     start: 0x242530
     vram: 0
     align: 1
@@ -2312,16 +2313,16 @@ segments:
     subalign: 1
 
   # sprite_table
-  - name: _593D10
-    type: bin
+  - name: MENU_FONT_WIDE
+    type: sprite_table
     start: 0x588340
     vram: 0
     align: 1
     subalign: 1
 
   # sprite_table
-  - name: _598A70
-    type: bin
+  - name: MENU_FONT_NARROW
+    type: sprite_table
     start: 0x58D060
     vram: 0
     align: 1
@@ -2329,19 +2330,21 @@ segments:
 
   # sprite_table
   - name: _59AAA0
-    type: bin
+    type: sprite_table
     start: 0x58F090
     vram: 0
     align: 1
     subalign: 1
+    ci8_entry_ranges: [[55, 67]]
 
   # tilemap
-  - name: _59DFE0
-    type: bin
+  - name: MENU_LOGO_BACKGROUND
+    type: tilemap
     start: 0x592890
     vram: 0
     align: 1
     subalign: 1
+    image_format: ci4
 
   # sprite_table
   - name: 59E7F0
@@ -2353,11 +2356,12 @@ segments:
 
   # sprite_table
   - name: _5A1ED0
-    type: bin
+    type: sprite_table
     start: 0x596920
     vram: 0
     align: 1
     subalign: 1
+    ci8_entry_ranges: [[59, 395]]
 
   # sprite_table
   - name: _5C5320
@@ -2481,7 +2485,7 @@ segments:
 
   # sprite_table
   - name: _60F1A0
-    type: bin
+    type: sprite_table
     start: 0x603DD0
     vram: 0
     align: 1

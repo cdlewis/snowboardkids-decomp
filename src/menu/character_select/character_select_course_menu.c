@@ -195,10 +195,10 @@ void initCharacterSelectCourseMenuFromRace(void)
   configureViewport(0, 0xA0, 0x78, 0x120, 0xD0, 0x140, 0xF0, 1.333333373f);
   gFramebufferRenderInterval.value = 0;
   LOAD_ASSET(_5A1ED0, 0x21);
-  LOAD_ASSET(_593D10, 0x22);
-  LOAD_ASSET(_598A70, 0x23);
+  LOAD_ASSET(MENU_FONT_WIDE, 0x22);
+  LOAD_ASSET(MENU_FONT_NARROW, 0x23);
   LOAD_ASSET(_59AAA0, 0x24);
-  LOAD_ASSET(_59DFE0, 0x26);
+  LOAD_ASSET(MENU_LOGO_BACKGROUND, 0x26);
   LOAD_ASSET(SHARED_UI_SPRITES, 0x1F);
   initCallbackTaskScheduler(0);
   createCallbackTask((CallbackTaskCallback) initScrollingMenuBackdropActor, 0, 0x5E);
@@ -320,10 +320,10 @@ void initCharacterSelectCourseMenuFromPlayerSelect(void) {
         if (gCharacterSelectCourseMenuData.shortCourseOptions) {
         }
         LOAD_ASSET(_5A1ED0, 0x21);
-        LOAD_ASSET(_593D10, 0x22);
-        LOAD_ASSET(_598A70, 0x23);
+        LOAD_ASSET(MENU_FONT_WIDE, 0x22);
+        LOAD_ASSET(MENU_FONT_NARROW, 0x23);
         LOAD_ASSET(_59AAA0, 0x24);
-        LOAD_ASSET(_59DFE0, 0x26);
+        LOAD_ASSET(MENU_LOGO_BACKGROUND, 0x26);
         LOAD_ASSET(SHARED_UI_SPRITES, 0x1F);
         initCallbackTaskScheduler(0);
         createCallbackTask((CallbackTaskCallback)initScrollingMenuBackdropActor, 0, 0x5E);

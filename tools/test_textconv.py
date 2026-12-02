@@ -35,6 +35,12 @@ class TextConverterTests(unittest.TestCase):
              0x25, 0xFFFF],
         )
 
+    def test_verified_settings_punctuation_round_trip(self):
+        values = textconv.encode_text('+=@', self.characters, self.named_values)
+        self.assertEqual(values, [0x29, 0x2F, 0x31, 0xFFFF])
+        decoded = textconv.decode_text(values, self.characters, self.named_values)
+        self.assertEqual(textconv.encode_text(decoded, self.characters, self.named_values, append_terminator=False), values)
+
     def test_all_opted_in_source_text_is_encodable(self):
         source_root = Path(__file__).resolve().parents[1] / "src"
         for path in source_root.rglob("*.c"):

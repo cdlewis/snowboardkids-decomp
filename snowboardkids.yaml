@@ -2257,15 +2257,15 @@ segments:
 
   - type: sprite_table
     start: 0x593D10
-    name: _593D10
+    name: MENU_FONT_WIDE
     vram: 0
-    exclusive_ram_id: asset__593D10
+    exclusive_ram_id: asset_MENU_FONT_WIDE
 
   - type: sprite_table
     start: 0x598A70
-    name: _598A70
+    name: MENU_FONT_NARROW
     vram: 0
-    exclusive_ram_id: asset__598A70
+    exclusive_ram_id: asset_MENU_FONT_NARROW
 
   - type: sprite_table
     start: 0x59AAA0
@@ -2276,9 +2276,9 @@ segments:
 
   - type: tilemap
     start: 0x59DFE0
-    name: _59DFE0
+    name: MENU_LOGO_BACKGROUND
     vram: 0
-    exclusive_ram_id: asset__59DFE0
+    exclusive_ram_id: asset_MENU_LOGO_BACKGROUND
     image_format: ci4
 
   - start: 0x59E7F0

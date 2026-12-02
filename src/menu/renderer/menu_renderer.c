@@ -47,7 +47,7 @@
 
 #define MENU_HALF_SCALE_STEP 0x800
 
-#define MENU_GLYPH_PALETTE_INDEX(palette) (((u8 *)&(palette))[3])
+#define MENU_GLYPH_FONT_VARIANT(fontVariant) (((u8 *)&(fontVariant))[3])
 
 #if defined(VERSION_US)
 #define MENU_GLYPH_TALL_HEIGHT 0x10
@@ -1394,7 +1394,7 @@ void drawMenuTilemapSprite(
     }
 }
 
-void drawMenuGlyphScriptWithFontBank(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16 scale, u16 fontBank) {
+void drawMenuGlyphScriptWithFontBank(s16 x, s16 y, MenuGlyphScript *script, s32 fontVariant, u16 scale, u16 fontBank) {
     u16 firstGlyph;
     s32 glyphCode;
     MenuGlyphScript *scriptCursor;
@@ -1407,7 +1407,7 @@ void drawMenuGlyphScriptWithFontBank(s16 x, s16 y, MenuGlyphScript *script, s32 
 
     drawX = x;
     drawY = y;
-    if (MENU_GLYPH_PALETTE_INDEX(palette) == 0) {
+    if (MENU_GLYPH_FONT_VARIANT(fontVariant) == 0) {
         glyphAdvance = MENU_GLYPH_WIDE_ADVANCE;
     } else {
         glyphAdvance = MENU_GLYPH_NARROW_ADVANCE;
@@ -1430,7 +1430,7 @@ void drawMenuGlyphScriptWithFontBank(s16 x, s16 y, MenuGlyphScript *script, s32 
                         drawX,
                         drawY,
                         glyphCode & 0xFFFF,
-                        MENU_GLYPH_PALETTE_INDEX(palette),
+                        MENU_GLYPH_FONT_VARIANT(fontVariant),
                         scaleValue,
                         fontBankValue
                     );
@@ -1443,7 +1443,7 @@ void drawMenuGlyphScriptWithFontBank(s16 x, s16 y, MenuGlyphScript *script, s32 
     }
 }
 
-void drawMenuGlyphScriptDefaultFont(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16 scale) {
+void drawMenuGlyphScriptDefaultFont(s16 x, s16 y, MenuGlyphScript *script, s32 fontVariant, u16 scale) {
     u16 initialGlyph;
     s32 currentGlyph;
     MenuGlyphScript *cursor;
@@ -1454,7 +1454,7 @@ void drawMenuGlyphScriptDefaultFont(s16 x, s16 y, MenuGlyphScript *script, s32 p
 
     drawX = x;
     drawY = y;
-    if (MENU_GLYPH_PALETTE_INDEX(palette) == 0) {
+    if (MENU_GLYPH_FONT_VARIANT(fontVariant) == 0) {
         glyphAdvance = MENU_GLYPH_WIDE_ADVANCE;
     } else {
         glyphAdvance = MENU_GLYPH_NARROW_ADVANCE;
@@ -1476,7 +1476,7 @@ void drawMenuGlyphScriptDefaultFont(s16 x, s16 y, MenuGlyphScript *script, s32 p
                         drawX,
                         drawY,
                         currentGlyph & 0xFFFF,
-                        MENU_GLYPH_PALETTE_INDEX(palette),
+                        MENU_GLYPH_FONT_VARIANT(fontVariant),
                         paletteScale,
                         MENU_GLYPH_DEFAULT_FONT_BANK
                     );
@@ -1489,7 +1489,7 @@ void drawMenuGlyphScriptDefaultFont(s16 x, s16 y, MenuGlyphScript *script, s32 p
     }
 }
 
-void drawMenuGlyph(s16 x, s16 y, u16 glyphIndex, u8 paletteIndex, u16 intensity, u16 fontBank) {
+void drawMenuGlyph(s16 x, s16 y, u16 glyphIndex, u8 fontVariant, u16 intensity, u16 fontBank) {
     s32 x0;
     s32 y0;
     s32 x1;
@@ -1509,7 +1509,7 @@ void drawMenuGlyph(s16 x, s16 y, u16 glyphIndex, u8 paletteIndex, u16 intensity,
     u16 green;
     u16 blue;
 
-    if (paletteIndex == 0) {
+    if (fontVariant == 0) {
         font = getRelocatableHeapBlockBase(gAssetHandles[fontBank]);
         color = 0x10;
     } else {
@@ -1610,9 +1610,9 @@ void drawMenuColoredGlyphScript(
     s16 x,
     s16 y,
     MenuGlyphScript *script,
-    s32 palette,
+    s32 fontVariant,
     u16 scale,
-    u16 colorMode,
+    u16 paletteIndex,
     u16 fontBank
 ) {
     u16 firstGlyph;
@@ -1624,12 +1624,12 @@ void drawMenuColoredGlyphScript(
     s32 spaceGlyph;
     s32 advance;
     u16 scaleValue;
-    u16 colorModeValue;
+    u16 paletteIndexValue;
     u16 fontBankValue;
 
     drawX = x;
     drawY = y;
-    if (MENU_GLYPH_PALETTE_INDEX(palette) == 0) {
+    if (MENU_GLYPH_FONT_VARIANT(fontVariant) == 0) {
         glyphAdvance = MENU_GLYPH_WIDE_ADVANCE;
     } else {
         glyphAdvance = MENU_GLYPH_NARROW_ADVANCE;
@@ -1640,7 +1640,7 @@ void drawMenuColoredGlyphScript(
         scriptCursor = script;
         scaleValue = scale;
         glyphCode = firstGlyph;
-        colorModeValue = colorMode;
+        paletteIndexValue = paletteIndex;
         fontBankValue = fontBank;
         do {
             spaceGlyph = MENU_GLYPH_SCRIPT_SPACE;
@@ -1654,9 +1654,9 @@ void drawMenuColoredGlyphScript(
                         drawX,
                         drawY,
                         glyphCode & 0xFFFF,
-                        MENU_GLYPH_PALETTE_INDEX(palette),
+                        MENU_GLYPH_FONT_VARIANT(fontVariant),
                         scaleValue,
-                        colorModeValue,
+                        paletteIndexValue,
                         fontBankValue
                     );
                 }
@@ -1668,7 +1668,7 @@ void drawMenuColoredGlyphScript(
     }
 }
 
-void drawMenuGlyphScript(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16 scale, volatile u16 colorMode) {
+void drawMenuGlyphScript(s16 x, s16 y, MenuGlyphScript *script, s32 fontVariant, u16 scale, volatile u16 paletteIndex) {
     u16 firstGlyph;
     s32 glyphCode;
     MenuGlyphScript *scriptCursor;
@@ -1678,11 +1678,11 @@ void drawMenuGlyphScript(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16
     register s32 advance;
     u16 glyphAdvance;
     u16 scaleValue;
-    u16 colorModeValue;
+    u16 paletteIndexValue;
 
     drawX = x;
     drawY = y;
-    if (MENU_GLYPH_PALETTE_INDEX(palette) == 0) {
+    if (MENU_GLYPH_FONT_VARIANT(fontVariant) == 0) {
         glyphAdvance = MENU_GLYPH_WIDE_ADVANCE;
     } else {
         glyphAdvance = MENU_GLYPH_NARROW_ADVANCE;
@@ -1693,7 +1693,7 @@ void drawMenuGlyphScript(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16
         scriptCursor = script;
         scaleValue = scale;
         glyphCode = firstGlyph;
-        colorModeValue = colorMode;
+        paletteIndexValue = paletteIndex;
         if (scale) {}
         do {
             spaceGlyph = MENU_GLYPH_SCRIPT_SPACE;
@@ -1704,16 +1704,16 @@ void drawMenuGlyphScript(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16
                 drawX += glyphAdvance;
                 if (0) {}
             } else if ((glyphCode & 0xFFFF) == MENU_GLYPH_SCRIPT_COLOR) {
-                colorModeValue = scriptCursor[1];
+                paletteIndexValue = scriptCursor[1];
                 scriptCursor++;
             } else {
                 drawMenuColoredGlyph(
                     drawX,
                     drawY,
                     glyphCode & 0xFFFF,
-                    MENU_GLYPH_PALETTE_INDEX(palette),
+                    MENU_GLYPH_FONT_VARIANT(fontVariant),
                     scaleValue,
-                    colorModeValue,
+                    paletteIndexValue,
                     MENU_GLYPH_DEFAULT_FONT_BANK
                 );
                 drawX += (advance = glyphAdvance);
@@ -1721,11 +1721,11 @@ void drawMenuGlyphScript(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16
             glyphCode = scriptCursor[1];
             scriptCursor++;
         } while (MENU_GLYPH_SCRIPT_END != (glyphCode & 0xFFFF));
-        colorMode = colorModeValue;
+        paletteIndex = paletteIndexValue;
     }
 }
 
-void drawMenuColoredGlyph(s16 x, s16 y, u16 glyph, u8 palette, u16 paletteScale, u16 paletteIndex, s32 fontBank) {
+void drawMenuColoredGlyph(s16 x, s16 y, u16 glyph, u8 fontVariant, u16 paletteScale, u16 paletteIndex, s32 fontBank) {
     s32 x0;
     s32 y0;
     s32 x1;
@@ -1755,7 +1755,7 @@ void drawMenuColoredGlyph(s16 x, s16 y, u16 glyph, u8 palette, u16 paletteScale,
     s32 maxY;
     u16 paletteIndexValue;
 
-    if (palette == 0) {
+    if (fontVariant == 0) {
         font = getRelocatableHeapBlockBase(gAssetHandles[(u16)fontBank]);
         glyphWidth = 0x10;
     } else {

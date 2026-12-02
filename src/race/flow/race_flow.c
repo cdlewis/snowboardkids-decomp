@@ -2284,7 +2284,7 @@ void initRaceGhostReplayFlow(void) {
     } else {
         configureRaceViewport(0, 0xA0, 0x78, 0x100, 0xB0, 0x120, 0xD0, 1.3333334f);
     }
-    LOAD_ASSET(_598A70, 0x29);
+    LOAD_ASSET(MENU_FONT_NARROW, 0x29);
     gRacePlayerHudStatuses[0].active = 1;
     gFramebufferRenderInterval.value = 0;
     resetSecondaryRng();
@@ -2444,9 +2444,9 @@ void initRaceRecordSettingsFlow(void) {
     }
     resetAllViewports();
     gFramebufferRenderInterval.value = 0;
-    LOAD_ASSET(_593D10, 0x29);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x29);
     LOAD_ASSET(_60F1A0, 0x2A);
-    LOAD_ASSET(_59DFE0, 0x26);
+    LOAD_ASSET(MENU_LOGO_BACKGROUND, 0x26);
     LOAD_ASSET(_1F1A90, 0x28);
     switch (gRaceCourseIndex.unsignedValue) {
         case RACE_COURSE_BIG_SNOWMAN:

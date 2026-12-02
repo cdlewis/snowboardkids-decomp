@@ -141,7 +141,7 @@ void initTrainingCourseRace(void) {
     gMenuFadeAlpha = 0xFF;
     gRaceRumbleEnabled = 0;
     gMenuFlowState = 1;
-    LOAD_ASSET(_593D10, 0x29);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x29);
     LOAD_ASSET(_60F1A0, 0x2A);
     gMainMenuSelectionResult = 0;
     createCallbackTask((CallbackTaskCallback)initTrainingCourseOpeningDialog, 0, 0x64);
@@ -343,7 +343,7 @@ void finishTrainingCourse(void) {
         setCurrentGameTaskCallback(returnToMainMenuFromTrainingCourse, 0);
         return;
     }
-    LOAD_ASSET(_593D10, 0x29);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x29);
     LOAD_ASSET(_60F1A0, 0x2A);
     gMainMenuSelectionResult = 0;
     gFramebufferRenderInterval.value = 0;

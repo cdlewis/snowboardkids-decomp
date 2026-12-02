@@ -17,11 +17,19 @@ the explicit migration command below before building.
 Known asset identities are recorded with ROM starts and source evidence in
 `tools/asset_names.yaml`. The six characters' graphics, model-resource and race
 animation banks, shared race banks, snowboard banks, item/effect/UI sprites, pan
-display list and sound pointer bank use semantic segment and symbol names.
+display list, sound pointer bank, wide/narrow menu fonts and menu logo background
+use semantic segment and symbol names.
 Explicit migration updates old names, filenames, model references and linker
 object paths. It compares every packed section against the existing edited
 tree before switching, retaining a backup under `asset-backups/asset-names-*/`.
 Conflicting destinations are rejected; repeated migration is a no-op.
+
+The naming migration helper still owns only the US editable tree. Selected JP
+menu banks use isolated `assets.jp/readable/` sources and `build/jp/asset-staging/`
+extraction, with complete packed-byte checks before first installation. Existing
+JP sources survive extraction. See [native menu assets](menu-assets.md) for
+regional ownership, per-entry names and unresolved identities, and
+[host metadata](host-asset-metadata.md) for the ROM-free layout exporter.
 
 Unidentified music tracks, scene-animation purposes and mixed model/UI segments
 remain future naming candidates. In particular, `_1499B8` contains more than fan

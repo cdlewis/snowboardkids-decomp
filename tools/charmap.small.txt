@@ -1,4 +1,4 @@
-// 8-pixel menu font (_598A70), verified against the JP font sprites.
+// 8-pixel menu font (MENU_FONT_NARROW), verified against the JP font sprites.
 // Values through 0xE5 match the 16-pixel font. Higher glyphs differ.
 ' ' = 0xFFFE
 '\n' = 0xFFFD

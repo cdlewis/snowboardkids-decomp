@@ -41,8 +41,8 @@ void initControllerPakRaceRecordSaveFlow(void) {
 #if defined(VERSION_US)
     LOAD_ASSET(_59AAA0, 0x24);
 #endif
-    LOAD_ASSET(_593D10, 0x22);
-    LOAD_ASSET(_598A70, 0x23);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x22);
+    LOAD_ASSET(MENU_FONT_NARROW, 0x23);
 #if defined(VERSION_US)
     LOAD_ASSET(_60F1A0, 0x29);
 #endif

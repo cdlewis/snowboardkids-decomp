@@ -201,20 +201,22 @@ void drawMenuTilemapSprite(
     s16 tilemapHeight
 );
 void noopMenuSpriteCallback(void);
-void drawMenuGlyphScriptWithFontBank(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16 scale, u16 fontBank);
-void drawMenuGlyphScriptDefaultFont(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16 scale);
-void drawMenuGlyph(s16 x, s16 y, u16 glyphIndex, u8 paletteIndex, u16 intensity, u16 fontBank);
+// fontVariant: zero selects fontBank (16px); every nonzero value selects fontBank + 1 (8px).
+// Script wrappers use its low byte. paletteIndex selects colour; scale/intensity scales RGB.
+void drawMenuGlyphScriptWithFontBank(s16 x, s16 y, MenuGlyphScript *script, s32 fontVariant, u16 scale, u16 fontBank);
+void drawMenuGlyphScriptDefaultFont(s16 x, s16 y, MenuGlyphScript *script, s32 fontVariant, u16 scale);
+void drawMenuGlyph(s16 x, s16 y, u16 glyphIndex, u8 fontVariant, u16 intensity, u16 fontBank);
 void drawMenuColoredGlyphScript(
     s16 x,
     s16 y,
     MenuGlyphScript *script,
-    s32 palette,
+    s32 fontVariant,
     u16 scale,
-    u16 colorMode,
+    u16 paletteIndex,
     u16 fontBank
 );
-void drawMenuGlyphScript(s16 x, s16 y, MenuGlyphScript *script, s32 palette, u16 scale, volatile u16 colorMode);
-void drawMenuColoredGlyph(s16 x, s16 y, u16 glyph, u8 palette, u16 scale, u16 colorMode, s32 fontBank);
+void drawMenuGlyphScript(s16 x, s16 y, MenuGlyphScript *script, s32 fontVariant, u16 scale, volatile u16 paletteIndex);
+void drawMenuColoredGlyph(s16 x, s16 y, u16 glyph, u8 fontVariant, u16 scale, u16 paletteIndex, s32 fontBank);
 void drawMenuAsciiGlyph(s16 x, s16 y, u16 tileX, s32 tileY, u16 palette, u16 scale);
 void drawMenuAsciiText(s16 x, s16 y, const u8 *text, u16 palette, u16 scale);
 void drawMenuSolidRect(s16 x0, s16 y0, s16 x1, s16 y1, s16 r, s16 g, s16 b);

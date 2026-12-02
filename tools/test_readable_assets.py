@@ -2,8 +2,9 @@ import tempfile
 from pathlib import Path
 import struct
 import unittest
+import png
 
-from tools.asset_images import read_indexed, write_indexed, externalize_sprites
+from tools.asset_images import read_indexed, write_indexed, externalize_sprites, write_tilemap_preview, rgba16
 from tools.animation_assets import parse_animation, pack_animation
 from tools.audio_assets import decode_vadpcm, parse_pointer_bank
 from tools.course_sprite_table_common import parse_course_sprite_table, pack_course_sprite_table
@@ -83,6 +84,33 @@ class ReadableAssetTests(unittest.TestCase):
         m["tiles"][1]["image_index"] = 2
         with self.assertRaises(ValueError):
             pack_tilemap(m, Path("."))
+
+    def test_tilemap_preview_flips_empty_cell_and_palette_override(self):
+        # One asymmetric image reused with every flip and a second palette.
+        # The last cell must remain transparent even though palette zero is opaque.
+        palettes = [[0xFFFF, 0xF801, 0x07C1, 0x003F] + [0] * 12,
+                    [0xFFFF, 0xFFC1, 0xF83F, 0x07FF] + [0] * 12]
+        manifest = dict(name='test', header=dict(grid_width=6, grid_height=1, tile_width=2, tile_height=2),
+                        tiles=[dict(image_index=0, palette_index=0, flip=0)] +
+                              [dict(image_index=1, palette_index=0, flip=f) for f in range(4)] +
+                              [dict(image_index=1, palette_index=1, flip=0)],
+                        tilemap=[1, 2, 3, 4, 5, 0], palettes=palettes,
+                        images=[dict(format='ci4', width=2, height=2, data='0123')])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'test.yaml'
+            (path.parent / 'test').mkdir()
+            write_tilemap_preview(manifest, path)
+            with (path.parent / manifest['preview']).open('rb') as stream:
+                _, _, rows, _ = png.Reader(file=stream).asRGBA8()
+                rows = [list(row) for row in rows]
+            expected = [(0, 1, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1), (3, 2, 1, 0), (0, 1, 2, 3)]
+            for cell, indices in enumerate(expected):
+                palette = palettes[cell == 4]
+                for y in range(2):
+                    for x in range(2):
+                        offset = (cell * 2 + x) * 4
+                        self.assertEqual(tuple(rows[y][offset:offset+4]), rgba16(palette[indices[y*2+x]]))
+            self.assertEqual(rows[0][-8:] + rows[1][-8:], [0] * 16)
 
     def test_adpcm_predictor_sign_and_history(self):
         book = dict(order=2, predictors=1, coefficients=[0] * 16)

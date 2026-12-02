@@ -40,8 +40,8 @@ void initControllerPakFileDeleteFlow(void) {
     gRaceRumbleEnabled = 0;
     gMenuFadeAlpha = gCurrentGameTask->callbackData0;
     LOAD_ASSET(_5DFDD0, 0x21);
-    LOAD_ASSET(_593D10, 0x22);
-    LOAD_ASSET(_598A70, 0x23);
+    LOAD_ASSET(MENU_FONT_WIDE, 0x22);
+    LOAD_ASSET(MENU_FONT_NARROW, 0x23);
     LOAD_ASSET(_59AAA0, 0x24);
     LOAD_ASSET(_5E0350, 0x26);
 #if defined(VERSION_US)
