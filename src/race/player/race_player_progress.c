@@ -300,22 +300,16 @@ void updateRacePlayerRankDisplay(void) {
                     break;
 
                 case 2:
-#if !defined(VERSION_JP)
-#if defined(VERSION_PAL)
-#else
+#if defined(VERSION_US)
                     if (gPlayerCount == 1) {
                         if (gRacePlayers[0].state.rankIndex < gRacePlayers[i].state.rankIndex) {
                             gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_RANK_BONUS;
                         } else {
-#endif
                             gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_YIELD;
-#if defined(VERSION_PAL)
-#else
                         }
                     } else {
                         gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_YIELD;
                     }
-#endif
 #else
                     gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_YIELD;
 #endif

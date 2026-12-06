@@ -29,10 +29,13 @@
 
 #if defined(VERSION_JP)
 #define CONTROLLER_PAK_GAME_CODE 'NSKJ'
+#define CONTROLLER_PAK_COMPANY_CODE 'EB'
 #elif defined(VERSION_PAL)
 #define CONTROLLER_PAK_GAME_CODE 'NSKP'
+#define CONTROLLER_PAK_COMPANY_CODE '01'
 #else
 #define CONTROLLER_PAK_GAME_CODE 'NSKE'
+#define CONTROLLER_PAK_COMPANY_CODE 'EB'
 #endif
 
 #define CONTROLLER_PAK_SAVE_FIELD_OFFSET(field) ((u32) & (((GameSaveData *)0)->field))
@@ -257,11 +260,7 @@ void checkControllerPakSaveStatus(u16 controllerIndex) {
 
     gControllerPakSaveFileIdentity.size = CONTROLLER_PAK_SAVE_NOTE_SIZE;
     gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
-#if defined(VERSION_PAL)
-    gControllerPakSaveFileIdentity.companyCode = '01';
-#else
-    gControllerPakSaveFileIdentity.companyCode = 'EB';
-#endif
+    gControllerPakSaveFileIdentity.companyCode = CONTROLLER_PAK_COMPANY_CODE;
 
     i = 0;
     do {
@@ -336,11 +335,7 @@ void readControllerPakSave(u16 controllerIndex) {
     osPfsInitPak(&gControllerEventQueue, &gControllerPakHandles[controllerIndex], controllerIndex);
 
     gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
-#if defined(VERSION_PAL)
-    gControllerPakSaveFileIdentity.companyCode = '01';
-#else
-    gControllerPakSaveFileIdentity.companyCode = 'EB';
-#endif
+    gControllerPakSaveFileIdentity.companyCode = CONTROLLER_PAK_COMPANY_CODE;
 
     offset = 0;
     do {
@@ -435,11 +430,7 @@ void writeControllerPakSave(u16 controllerIndex) {
     handle = &gControllerPakHandles[controllerIndex];
     gControllerPakSaveFileIdentity.size = CONTROLLER_PAK_SAVE_NOTE_SIZE;
     gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
-#if defined(VERSION_PAL)
-    gControllerPakSaveFileIdentity.companyCode = '01';
-#else
-    gControllerPakSaveFileIdentity.companyCode = 'EB';
-#endif
+    gControllerPakSaveFileIdentity.companyCode = CONTROLLER_PAK_COMPANY_CODE;
 
     i = 0;
     do {

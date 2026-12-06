@@ -231,16 +231,14 @@ void initGameSystems(void) {
     osCreateMesgQueue(&gFramebufferRenderDoneQueue, gFramebufferRenderDoneMessages, 8);
 #if defined(VERSION_JP)
     initScheduler(&gSchedulerState, SCHEDULER_VI_MODE_INDEX_NTSC, SCHEDULER_RETRACE_INTERVAL);
-#else
-#if defined(VERSION_PAL)
-    initScheduler(&gSchedulerState, 44, SCHEDULER_RETRACE_INTERVAL);
+#elif defined(VERSION_PAL)
+    initScheduler(&gSchedulerState, OS_VI_FPAL_LAN1, SCHEDULER_RETRACE_INTERVAL);
 #else
     if (osTvType == OS_TV_NTSC) {
         initScheduler(&gSchedulerState, SCHEDULER_VI_MODE_INDEX_NTSC, SCHEDULER_RETRACE_INTERVAL);
     } else {
         initScheduler(&gSchedulerState, SCHEDULER_VI_MODE_INDEX_PAL, SCHEDULER_RETRACE_INTERVAL);
     }
-#endif
 #endif
     addSchedulerClient(&gSchedulerState, &gMainSchedulerClient, &gSchedulerClientQueue);
     initRelocatableHeap();
@@ -399,13 +397,8 @@ void appendViewportDisplayLists(u8 frameIndex) {
     gUiBlinkTimer++;
     gMenuViewportWidth = 288;
     gMenuViewportHeight = 208;
-#if defined(VERSION_PAL)
-    gMenuViewportCenterX = 153;
-    gMenuViewportCenterY = 115;
-#else
-    gMenuViewportCenterX = 160;
-    gMenuViewportCenterY = 120;
-#endif
+    gMenuViewportCenterX = MENU_DEFAULT_VIEWPORT_CENTER_X;
+    gMenuViewportCenterY = MENU_DEFAULT_VIEWPORT_CENTER_Y;
 
     gDPPipeSync(gRegionAllocPtr++);
 #if defined(VERSION_JP)
@@ -663,13 +656,8 @@ void appendViewportDisplayLists(u8 frameIndex) {
 
     gMenuViewportWidth = MENU_DEFAULT_VIEWPORT_WIDTH;
     gMenuViewportHeight = MENU_DEFAULT_VIEWPORT_HEIGHT;
-#if defined(VERSION_PAL)
-    gMenuViewportCenterX = 153;
-    gMenuViewportCenterY = 115;
-#else
-    gMenuViewportCenterX = 160;
-    gMenuViewportCenterY = 120;
-#endif
+    gMenuViewportCenterX = MENU_DEFAULT_VIEWPORT_CENTER_X;
+    gMenuViewportCenterY = MENU_DEFAULT_VIEWPORT_CENTER_Y;
 
     if ((gMenuForegroundRenderCallbackList != NULL) || (gMenuRenderCallbackList != NULL)) {
         gDPSetScissor(gRegionAllocPtr++, G_SC_NON_INTERLACE, 0, 0, 320, 240);

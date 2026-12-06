@@ -100,7 +100,7 @@ def extract_source_assets(root, rom):
     path = root / "src/audio/sound_manager.c"
     source = read_source(path)
     if re.search(r"u8 gSoundEffect\w+Commands\[", source):
-        data, command_offsets = sound_effect_bank(root, source)
+        data, command_offsets = sound_effect_bank(root, process_source(source, chars, names))
         main = next(s for s in load_yaml(root / "snowboardkids.yaml")["segments"] if isinstance(s,dict) and s.get("name") == "main")
         rom_offset = main["start"] + (0x800DB098 - main["vram"])
         if rom[rom_offset:rom_offset+len(data)] != data:

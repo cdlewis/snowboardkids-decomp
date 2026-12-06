@@ -354,11 +354,7 @@ u8 gSoundEffectSlashTrickCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 32),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 32)),
     MUS_STOP(),
 };
 
@@ -367,11 +363,7 @@ u8 gSoundEffectSlashComplexTrickCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 90),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 90)),
     MUS_STOP(),
 };
 
@@ -380,11 +372,7 @@ u8 gSoundEffectSlashHitCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 24),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 24)),
     MUS_STOP(),
 };
 
@@ -393,11 +381,7 @@ u8 gSoundEffectSlashAttackSuccessCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 64),
-#else
-    MUS_NOTE(48, 127),
-#endif
+    MUS_NOTE(48, US_OR_JP(127, 64)),
     MUS_STOP(),
 };
 
@@ -415,11 +399,7 @@ u8 gSoundEffectSlashObstacleHitCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 96),
-#else
-    MUS_NOTE(48, 127),
-#endif
+    MUS_NOTE(48, US_OR_JP(127, 96)),
     MUS_STOP(),
 };
 
@@ -428,11 +408,7 @@ u8 gSoundEffectNancyTrickCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 24),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 24)),
     MUS_STOP(),
 };
 
@@ -441,11 +417,7 @@ u8 gSoundEffectNancyComplexTrickCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 48),
-#else
-    MUS_NOTE(48, 127),
-#endif
+    MUS_NOTE(48, US_OR_JP(127, 48)),
     MUS_STOP(),
 };
 
@@ -463,11 +435,7 @@ u8 gSoundEffectNancyCheerCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 64),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 64)),
     MUS_STOP(),
 };
 
@@ -485,11 +453,7 @@ u8 gSoundEffectNancyObstacleHitCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 96),
-#else
-    MUS_NOTE(48, 127),
-#endif
+    MUS_NOTE(48, US_OR_JP(127, 96)),
     MUS_STOP(),
 };
 
@@ -498,11 +462,7 @@ u8 gSoundEffectLindaTrickCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 24),
-#else
-    MUS_NOTE(48, 64),
-#endif
+    MUS_NOTE(48, US_OR_JP(64, 24)),
     MUS_STOP(),
 };
 
@@ -511,11 +471,7 @@ u8 gSoundEffectLindaComplexTrickCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 48),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 48)),
     MUS_STOP(),
 };
 
@@ -533,11 +489,7 @@ u8 gSoundEffectLindaCheerCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 72),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 72)),
     MUS_STOP(),
 };
 
@@ -555,11 +507,7 @@ u8 gSoundEffectLindaObstacleHitCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 72),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 72)),
     MUS_STOP(),
 };
 
@@ -568,11 +516,7 @@ u8 gSoundEffectLindaUnusedVoiceCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 24),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 24)),
     MUS_STOP(),
 };
 
@@ -581,11 +525,7 @@ u8 gSoundEffectJamTrickCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 48),
-#else
-    MUS_NOTE(48, 64),
-#endif
+    MUS_NOTE(48, US_OR_JP(64, 48)),
     MUS_STOP(),
 };
 
@@ -594,11 +534,7 @@ u8 gSoundEffectJamComplexTrickCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 32),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 32)),
     MUS_STOP(),
 };
 
@@ -607,11 +543,7 @@ u8 gSoundEffectJamHitCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 48),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 48)),
     MUS_STOP(),
 };
 
@@ -620,11 +552,7 @@ u8 gSoundEffectJamAttackSuccessCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 64),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 64)),
     MUS_STOP(),
 };
 
@@ -633,11 +561,7 @@ u8 gSoundEffectJamCheerCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 64),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 64)),
     MUS_STOP(),
 };
 
@@ -646,11 +570,7 @@ u8 gSoundEffectJamObstacleHitCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 96),
-#else
-    MUS_NOTE(48, 127),
-#endif
+    MUS_NOTE(48, US_OR_JP(127, 96)),
     MUS_STOP(),
 };
 
@@ -658,11 +578,7 @@ u8 gSoundEffectTommyTrickCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_TOMMY_TRICK),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-#else
-    MUS_VOLUME(120),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
     MUS_NOTE(48, 48),
     MUS_STOP(),
 };
@@ -671,11 +587,7 @@ u8 gSoundEffectTommyComplexTrickCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_TOMMY_COMPLEX_TRICK),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-#else
-    MUS_VOLUME(120),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
     MUS_NOTE(48, 96),
     MUS_STOP(),
 };
@@ -684,11 +596,7 @@ u8 gSoundEffectTommyHitCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_TOMMY_HIT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-#else
-    MUS_VOLUME(120),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
     MUS_NOTE(48, 96),
     MUS_STOP(),
 };
@@ -697,11 +605,7 @@ u8 gSoundEffectTommyCheerCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_TOMMY_CHEER),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-#else
-    MUS_VOLUME(120),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
     MUS_NOTE(48, 64),
     MUS_STOP(),
 };
@@ -710,13 +614,8 @@ u8 gSoundEffectTommyObstacleHitCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_TOMMY_OBSTACLE_HIT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-    MUS_NOTE(48, 96),
-#else
-    MUS_VOLUME(120),
-    MUS_NOTE(48, 107),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
+    MUS_NOTE(48, US_OR_JP(107, 96)),
     MUS_STOP(),
 };
 
@@ -724,11 +623,7 @@ u8 gSoundEffectShinobinTrickCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_SHINOBIN_TRICK),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-#else
-    MUS_VOLUME(120),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
     MUS_NOTE(48, 24),
     MUS_STOP(),
 };
@@ -737,11 +632,7 @@ u8 gSoundEffectShinobinHitCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_SHINOBIN_HIT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-#else
-    MUS_VOLUME(120),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
     MUS_NOTE(48, 24),
     MUS_STOP(),
 };
@@ -750,11 +641,7 @@ u8 gSoundEffectShinobinCheerCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_SHINOBIN_CHEER),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-#else
-    MUS_VOLUME(120),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
     MUS_NOTE(48, 127),
     MUS_STOP(),
 };
@@ -763,11 +650,7 @@ u8 gSoundEffectShinobinObstacleHitCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_SHINOBIN_OBSTACLE_HIT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(127),
-#else
-    MUS_VOLUME(120),
-#endif
+    MUS_VOLUME(US_OR_JP(120, 127)),
     MUS_NOTE(48, 72),
     MUS_STOP(),
 };
@@ -777,11 +660,7 @@ u8 gSoundEffectShopGreetingCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 72),
-#else
-    MUS_NOTE(48, 64),
-#endif
+    MUS_NOTE(48, US_OR_JP(64, 72)),
     MUS_STOP(),
 };
 
@@ -790,11 +669,7 @@ u8 gSoundEffectCoursePurchasePromptCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 96),
-#else
-    MUS_NOTE(48, 64),
-#endif
+    MUS_NOTE(48, US_OR_JP(64, 96)),
     MUS_STOP(),
 };
 
@@ -803,11 +678,7 @@ u8 gSoundEffectMenuBackCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 96),
-#else
-    MUS_NOTE(48, 127),
-#endif
+    MUS_NOTE(48, US_OR_JP(127, 96)),
     MUS_STOP(),
 };
 
@@ -829,11 +700,7 @@ u8 gSoundEffectUnusedSample159Commands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE_LONG(48, 180),
-#else
-    MUS_NOTE_LONG(48, 188),
-#endif
+    MUS_NOTE_LONG(48, US_OR_JP(188, 180)),
     MUS_STOP(),
 };
 
@@ -842,11 +709,7 @@ u8 gSoundEffectCoursePurchaseAvailableCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 80),
-#else
-    MUS_NOTE(48, 64),
-#endif
+    MUS_NOTE(48, US_OR_JP(64, 80)),
     MUS_STOP(),
 };
 
@@ -855,11 +718,7 @@ u8 gSoundEffectMainMenuEnterCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_MAIN_MENU_ENTER),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(0),
-#if defined(VERSION_JP)
-    MUS_VOLUME(120),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 120)),
     MUS_NOTE_LONG(48, 255),
     MUS_STOP(),
 };
@@ -868,11 +727,7 @@ u8 gSoundEffectMainMenuEnterAltCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_MAIN_MENU_ENTER_ALT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(255),
-#if defined(VERSION_JP)
-    MUS_VOLUME(120),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 120)),
     MUS_NOTE_LONG(47, 255),
     MUS_STOP(),
 };
@@ -891,11 +746,7 @@ u8 gSoundEffectRaceGoCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 64),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 64)),
     MUS_STOP(),
 };
 
@@ -907,13 +758,8 @@ u8 gSoundEffectTrickScoreLowCommands[] = {
 #endif
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(95),
-    MUS_NOTE(48, 64),
-#else
-    MUS_VOLUME(127),
-    MUS_NOTE(48, 72),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 95)),
+    MUS_NOTE(48, US_OR_JP(72, 64)),
     MUS_STOP(),
 };
 
@@ -951,13 +797,8 @@ u8 gSoundEffectTrickScoreTopCommands[] = {
 #endif
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(115),
-    MUS_NOTE(48, 72),
-#else
-    MUS_VOLUME(127),
-    MUS_NOTE(48, 96),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 115)),
+    MUS_NOTE(48, US_OR_JP(96, 72)),
     MUS_STOP(),
 };
 
@@ -966,11 +807,7 @@ u8 gSoundEffectTrickBonusCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 64),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 64)),
     MUS_STOP(),
 };
 
@@ -992,13 +829,8 @@ u8 gSoundEffectSparkleRetargetCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_SPARKLE_RETARGET),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(120),
-    MUS_NOTE(48, 96),
-#else
-    MUS_VOLUME(127),
-    MUS_NOTE(48, 127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 120)),
+    MUS_NOTE(48, US_OR_JP(127, 96)),
     MUS_STOP(),
 };
 
@@ -1016,11 +848,7 @@ u8 gSoundEffectCourseColumnMiddleSelectCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 96),
-#else
-    MUS_NOTE(48, 127),
-#endif
+    MUS_NOTE(48, US_OR_JP(127, 96)),
     MUS_STOP(),
 };
 
@@ -1028,11 +856,7 @@ u8 gSoundEffectCourseColumnLeftSelectCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_COURSE_COLUMN_LEFT_SELECT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(110),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 110)),
     MUS_NOTE(48, 96),
     MUS_STOP(),
 };
@@ -1059,11 +883,7 @@ u8 gSoundEffectLindaSelectCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_LINDA_SELECT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(85),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 85)),
     MUS_NOTE(48, 96),
     MUS_STOP(),
 };
@@ -1072,11 +892,7 @@ u8 gSoundEffectJamSelectCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_JAM_SELECT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(110),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 110)),
     MUS_NOTE(48, 96),
     MUS_STOP(),
 };
@@ -1085,11 +901,7 @@ u8 gSoundEffectTommySelectCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_TOMMY_SELECT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(110),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 110)),
     MUS_NOTE(48, 96),
     MUS_STOP(),
 };
@@ -1102,11 +914,7 @@ u8 gSoundEffectTommySelectAltCommands[] = {
 #endif
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(115),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 115)),
     MUS_NOTE(48, 96),
     MUS_STOP(),
 };
@@ -1115,11 +923,7 @@ u8 gSoundEffectShinobinSelectCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_SHINOBIN_SELECT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(115),
-#else
-    MUS_VOLUME(124),
-#endif
+    MUS_VOLUME(US_OR_JP(124, 115)),
     MUS_NOTE(48, 96),
     MUS_STOP(),
 };
@@ -1128,11 +932,7 @@ u8 gSoundEffectSlashTrickAltCommands[] = {
     MUS_WAVE(SOUND_WAVE_SLASH_TRICK_ALT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(115),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 115)),
     MUS_NOTE(48, 64),
     MUS_STOP(),
 };
@@ -1141,11 +941,7 @@ u8 gSoundEffectSlashHitAltCommands[] = {
     MUS_WAVE(SOUND_WAVE_SLASH_HIT_ALT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(115),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 115)),
     MUS_NOTE(48, 64),
     MUS_STOP(),
 };
@@ -1155,11 +951,7 @@ u8 gSoundEffectNancyComplexTrickAltCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 24),
-#else
-    MUS_NOTE(48, 48),
-#endif
+    MUS_NOTE(48, US_OR_JP(48, 24)),
     MUS_STOP(),
 };
 
@@ -1167,13 +959,8 @@ u8 gSoundEffectNancyUnusedVoiceCommands[] = {
     MUS_WAVE(SOUND_WAVE_NANCY_UNUSED_VOICE),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(110),
-    MUS_NOTE(48, 24),
-#else
-    MUS_VOLUME(127),
-    MUS_NOTE(48, 72),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 110)),
+    MUS_NOTE(48, US_OR_JP(72, 24)),
     MUS_STOP(),
 };
 
@@ -1181,13 +968,8 @@ u8 gSoundEffectNancyHitAltCommands[] = {
     MUS_WAVE(SOUND_WAVE_NANCY_HIT_ALT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(115),
-    MUS_NOTE(48, 32),
-#else
-    MUS_VOLUME(123),
-    MUS_NOTE(48, 64),
-#endif
+    MUS_VOLUME(US_OR_JP(123, 115)),
+    MUS_NOTE(48, US_OR_JP(64, 32)),
     MUS_STOP(),
 };
 
@@ -1195,11 +977,7 @@ u8 gSoundEffectLindaComplexTrickAltCommands[] = {
     MUS_WAVE_LONG(SOUND_WAVE_LINDA_COMPLEX_TRICK_ALT),
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
-#if defined(VERSION_JP)
-    MUS_VOLUME(110),
-#else
-    MUS_VOLUME(127),
-#endif
+    MUS_VOLUME(US_OR_JP(127, 110)),
     MUS_NOTE(48, 127),
     MUS_STOP(),
 };
@@ -1209,11 +987,7 @@ u8 gSoundEffectLindaHitAltCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 48),
-#else
-    MUS_NOTE(48, 96),
-#endif
+    MUS_NOTE(48, US_OR_JP(96, 48)),
     MUS_STOP(),
 };
 
@@ -1222,11 +996,7 @@ u8 gSoundEffectJamHitAltCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE(48, 24),
-#else
-    MUS_NOTE(48, 64),
-#endif
+    MUS_NOTE(48, US_OR_JP(64, 24)),
     MUS_STOP(),
 };
 
@@ -1253,11 +1023,7 @@ u8 gSoundEffectRatFaceLandCommands[] = {
     MUS_ENVELOPE_DEFAULT(1, 1, 1, 127, 255, 127, 1),
     MUS_PAN(127),
     MUS_VOLUME(127),
-#if defined(VERSION_JP)
-    MUS_NOTE_LONG(48, 224),
-#else
-    MUS_NOTE_LONG(48, 255),
-#endif
+    MUS_NOTE_LONG(48, US_OR_JP(255, 224)),
     MUS_STOP(),
 };
 

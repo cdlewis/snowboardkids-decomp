@@ -1,6 +1,10 @@
 #include "game/engine/viewport_manager.h"
 #include "PR/gu.h"
 
+/* PAL shifts the viewport seven pixels left and five pixels up. */
+#define PAL_VIEWPORT_X_OFFSET 7
+#define PAL_VIEWPORT_Y_OFFSET 5
+
 ViewportState gViewportStates[4];
 
 const f32 gDefaultViewportOverlayFarClip[1] = { 15000.0f };
@@ -57,9 +61,8 @@ void configureViewport(
 ) {
     gViewportStates[viewportIndex].active = 1;
 #if defined(VERSION_PAL)
-    /* PAL shifts the viewport seven pixels left and five pixels up. */
-    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - 28;
-    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - 20;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - PAL_VIEWPORT_X_OFFSET * 4;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - PAL_VIEWPORT_Y_OFFSET * 4;
 #else
     gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4;
     gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4;
@@ -72,10 +75,10 @@ void configureViewport(
     gViewportStates[viewportIndex].right = (width / 2) + centerX;
     gViewportStates[viewportIndex].bottom = (height / 2) + centerY;
 #if defined(VERSION_PAL)
-    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - 7;
-    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - 5;
-    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - 7;
-    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - 5;
+    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - PAL_VIEWPORT_X_OFFSET;
+    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - PAL_VIEWPORT_Y_OFFSET;
+    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - PAL_VIEWPORT_X_OFFSET;
+    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - PAL_VIEWPORT_Y_OFFSET;
 #elif defined(VERSION_US)
     gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left;
     gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top;
@@ -143,9 +146,8 @@ void configureViewportWithFovAndFarClip(
 ) {
     gViewportStates[viewportIndex].active = 1;
 #if defined(VERSION_PAL)
-    /* PAL shifts the viewport seven pixels left and five pixels up. */
-    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - 28;
-    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - 20;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - PAL_VIEWPORT_X_OFFSET * 4;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - PAL_VIEWPORT_Y_OFFSET * 4;
 #else
     gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4;
     gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4;
@@ -158,10 +160,10 @@ void configureViewportWithFovAndFarClip(
     gViewportStates[viewportIndex].right = (width / 2) + centerX;
     gViewportStates[viewportIndex].bottom = (height / 2) + centerY;
 #if defined(VERSION_PAL)
-    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - 7;
-    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - 5;
-    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - 7;
-    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - 5;
+    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - PAL_VIEWPORT_X_OFFSET;
+    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - PAL_VIEWPORT_Y_OFFSET;
+    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - PAL_VIEWPORT_X_OFFSET;
+    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - PAL_VIEWPORT_Y_OFFSET;
 #elif defined(VERSION_US)
     gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left;
     gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top;
@@ -227,9 +229,8 @@ void configureRaceViewport(
 ) {
     gViewportStates[viewportIndex].active = 1;
 #if defined(VERSION_PAL)
-    /* PAL shifts the viewport seven pixels left and five pixels up. */
-    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - 28;
-    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - 20;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - PAL_VIEWPORT_X_OFFSET * 4;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - PAL_VIEWPORT_Y_OFFSET * 4;
 #else
     gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4;
     gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4;
@@ -242,10 +243,10 @@ void configureRaceViewport(
     gViewportStates[viewportIndex].right = (width / 2) + centerX;
     gViewportStates[viewportIndex].bottom = (height / 2) + centerY;
 #if defined(VERSION_PAL)
-    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - 7;
-    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - 5;
-    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - 7;
-    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - 5;
+    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - PAL_VIEWPORT_X_OFFSET;
+    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - PAL_VIEWPORT_Y_OFFSET;
+    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - PAL_VIEWPORT_X_OFFSET;
+    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - PAL_VIEWPORT_Y_OFFSET;
 #elif defined(VERSION_US)
     gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left;
     gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top;
@@ -311,9 +312,8 @@ void configureMenuViewport(
 ) {
     gViewportStates[viewportIndex].active = 1;
 #if defined(VERSION_PAL)
-    /* PAL shifts the viewport seven pixels left and five pixels up. */
-    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - 28;
-    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - 20;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - PAL_VIEWPORT_X_OFFSET * 4;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - PAL_VIEWPORT_Y_OFFSET * 4;
 #else
     gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4;
     gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4;
@@ -326,10 +326,10 @@ void configureMenuViewport(
     gViewportStates[viewportIndex].right = (width / 2) + centerX;
     gViewportStates[viewportIndex].bottom = (height / 2) + centerY;
 #if defined(VERSION_PAL)
-    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - 7;
-    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - 5;
-    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - 7;
-    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - 5;
+    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - PAL_VIEWPORT_X_OFFSET;
+    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - PAL_VIEWPORT_Y_OFFSET;
+    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - PAL_VIEWPORT_X_OFFSET;
+    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - PAL_VIEWPORT_Y_OFFSET;
 #elif defined(VERSION_US)
     gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left;
     gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top;

@@ -95,22 +95,18 @@ void schedulerThreadMain(SchedulerState *arg0) {
 #endif
     gSchedulerStartupRetraceCount = 0;
 #if defined(VERSION_PAL)
-loop: \
-    osRecvMesg(&arg0->retraceQueue, &msg, 1); \
-    switch ((s32)msg) { \
-        case 0x29A: \
-            gRetraceCounter = gRetraceCounter + 1; \
-            gRetraceCounter = gRetraceCounter & 0xFFF; \
-            if ((started == 0) || (gSchedulerStartupRetraceCount < (0, 0x16))) { \
-                tryStartPendingRdpTask(arg0); \
-                pendingAudio = pendingAudio * 0; \
-                if (gSchedulerRdpTaskActive != 0) { \
-                    pendingAudio = 1;
+#define SCHEDULER_SET_QUEUE() ((void)0)
+#define SCHEDULER_QUEUE (&arg0->retraceQueue)
+#define SCHEDULER_MESSAGE msg
 #else
-    locals.queue = &arg0->retraceQueue; \
+#define SCHEDULER_SET_QUEUE() locals.queue = &arg0->retraceQueue
+#define SCHEDULER_QUEUE locals.queue
+#define SCHEDULER_MESSAGE locals.msg
+#endif
+    SCHEDULER_SET_QUEUE(); \
 loop: \
-    osRecvMesg(locals.queue, &locals.msg, 1); \
-    switch ((s32)locals.msg) { \
+    osRecvMesg(SCHEDULER_QUEUE, &SCHEDULER_MESSAGE, 1); \
+    switch ((s32)SCHEDULER_MESSAGE) { \
         case 0x29A: \
             gRetraceCounter = gRetraceCounter + 1; \
             gRetraceCounter = gRetraceCounter & 0xFFF; \
@@ -119,14 +115,13 @@ loop: \
                 pendingAudio = pendingAudio * 0; \
                 if (gSchedulerRdpTaskActive != 0) { \
                     pendingAudio = 1;
-#endif
                 } else {
                     notifySchedulerClients(arg0, (s32)arg0);
                 }
 #if defined(VERSION_PAL)
             } else if (changeVideoMode != 0) {
                 changeVideoMode = 0;
-                osViSetMode(&osViModeTable[16]);
+                osViSetMode(&osViModeTable[OS_VI_PAL_LAN1]);
 #else
             } else {
 #endif
@@ -180,6 +175,9 @@ loop: \
     }
     goto loop;
 }
+#undef SCHEDULER_SET_QUEUE
+#undef SCHEDULER_QUEUE
+#undef SCHEDULER_MESSAGE
 // clang-format on
 
 void tryStartPendingRdpTask(SchedulerState *arg0) {
