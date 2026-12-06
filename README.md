@@ -2,6 +2,7 @@ Snowboard Kids
 [![Build](https://github.com/cdlewis/snowboardkids-decomp/actions/workflows/build.yaml/badge.svg)](https://github.com/cdlewis/snowboardkids-decomp/actions/workflows/build.yaml)
 [![US](https://decomp.dev/cdlewis/snowboardkids-decomp/us.svg?mode=shield&measure=code&label=US)](https://decomp.dev/cdlewis/snowboardkids-decomp)
 [![JP](https://decomp.dev/cdlewis/snowboardkids-decomp/jp.svg?mode=shield&measure=code&label=JP)](https://decomp.dev/cdlewis/snowboardkids-decomp/jp)
+[![PAL](https://decomp.dev/cdlewis/snowboardkids-decomp/pal.svg?mode=shield&measure=code&label=PAL)](https://decomp.dev/cdlewis/snowboardkids-decomp/pal)
 [![Chat](https://img.shields.io/discord/729856662357278750?color=%237289DA&logo=discord&logoColor=%23FFFFFF)](https://discord.gg/PJzG4F8SpF)
 =============
 
@@ -102,8 +103,8 @@ make VERSION=jp -j8
 US and JP build from shared C and assembly in `src/`, with `VERSION_US` and
 `VERSION_JP` selecting regional differences. The `make` asset targets,
 `decompilation-summary`, and `--mode shiftable` support US only.
-PAL starts from extracted assembly,
-with shared boot code and separate symbols, assets, and build outputs.
+PAL reuses matching US/JP C, with separate copies in `src/pal/` for partially
+matched files and separate symbols, assets, and build outputs.
 Progress reporting and assembly diffing support all three regions.
 
 The CI matrix also builds PAL; its private baserom repository needs
