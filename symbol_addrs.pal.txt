@@ -2493,3 +2493,5 @@ noopRaceCameraReplayUpdate = 0x8006F6EC; // rom:0x702EC size:0x8 type:func
 unusedRaceCameraNoop3 = 0x8006F6F4; // rom:0x702F4 size:0x8 type:func
 drawMenuTilemapSpriteCallback = 0x80011D44; // rom:0x12944 size:0x28 type:func
 noOpMenuTilemapCallback = 0x80011D6C; // rom:0x1296C size:0x8 type:func
+configureViewportWithFovAndFarClip = 0x800706B8; // rom:0x712B8 size:0x228 type:func
+configureMenuViewport = 0x80070AEC; // rom:0x716EC size:0x20C type:func

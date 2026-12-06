@@ -56,8 +56,14 @@ void configureViewport(
     f32 aspect
 ) {
     gViewportStates[viewportIndex].active = 1;
+#if defined(VERSION_PAL)
+    /* PAL shifts the viewport seven pixels left and five pixels up. */
+    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - 28;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - 20;
+#else
     gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4;
     gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4;
+#endif
     gViewportStates[viewportIndex].viewport.vp.vscale[0] = scaleX * 2;
     gViewportStates[viewportIndex].viewport.vp.vscale[1] = scaleY * 2;
 
@@ -65,7 +71,12 @@ void configureViewport(
     gViewportStates[viewportIndex].top = centerY - (height / 2);
     gViewportStates[viewportIndex].right = (width / 2) + centerX;
     gViewportStates[viewportIndex].bottom = (height / 2) + centerY;
-#if defined(VERSION_US)
+#if defined(VERSION_PAL)
+    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - 7;
+    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - 5;
+    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - 7;
+    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - 5;
+#elif defined(VERSION_US)
     gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left;
     gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top;
     gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right;
@@ -131,8 +142,14 @@ void configureViewportWithFovAndFarClip(
     s32 farClip
 ) {
     gViewportStates[viewportIndex].active = 1;
+#if defined(VERSION_PAL)
+    /* PAL shifts the viewport seven pixels left and five pixels up. */
+    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - 28;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - 20;
+#else
     gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4;
     gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4;
+#endif
     gViewportStates[viewportIndex].viewport.vp.vscale[0] = scaleX * 2;
     gViewportStates[viewportIndex].viewport.vp.vscale[1] = scaleY * 2;
 
@@ -140,7 +157,12 @@ void configureViewportWithFovAndFarClip(
     gViewportStates[viewportIndex].top = centerY - (height / 2);
     gViewportStates[viewportIndex].right = (width / 2) + centerX;
     gViewportStates[viewportIndex].bottom = (height / 2) + centerY;
-#if defined(VERSION_US)
+#if defined(VERSION_PAL)
+    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - 7;
+    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - 5;
+    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - 7;
+    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - 5;
+#elif defined(VERSION_US)
     gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left;
     gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top;
     gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right;
@@ -204,8 +226,14 @@ void configureRaceViewport(
     f32 aspect
 ) {
     gViewportStates[viewportIndex].active = 1;
+#if defined(VERSION_PAL)
+    /* PAL shifts the viewport seven pixels left and five pixels up. */
+    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - 28;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - 20;
+#else
     gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4;
     gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4;
+#endif
     gViewportStates[viewportIndex].viewport.vp.vscale[0] = scaleX * 2;
     gViewportStates[viewportIndex].viewport.vp.vscale[1] = scaleY * 2;
 
@@ -213,7 +241,12 @@ void configureRaceViewport(
     gViewportStates[viewportIndex].top = centerY - (height / 2);
     gViewportStates[viewportIndex].right = (width / 2) + centerX;
     gViewportStates[viewportIndex].bottom = (height / 2) + centerY;
-#if defined(VERSION_US)
+#if defined(VERSION_PAL)
+    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - 7;
+    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - 5;
+    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - 7;
+    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - 5;
+#elif defined(VERSION_US)
     gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left;
     gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top;
     gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right;
@@ -277,8 +310,14 @@ void configureMenuViewport(
     f32 aspect
 ) {
     gViewportStates[viewportIndex].active = 1;
+#if defined(VERSION_PAL)
+    /* PAL shifts the viewport seven pixels left and five pixels up. */
+    gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4 - 28;
+    gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4 - 20;
+#else
     gViewportStates[viewportIndex].viewport.vp.vtrans[0] = centerX * 4;
     gViewportStates[viewportIndex].viewport.vp.vtrans[1] = centerY * 4;
+#endif
     gViewportStates[viewportIndex].viewport.vp.vscale[0] = scaleX * 2;
     gViewportStates[viewportIndex].viewport.vp.vscale[1] = scaleY * 2;
 
@@ -286,7 +325,12 @@ void configureMenuViewport(
     gViewportStates[viewportIndex].top = centerY - (height / 2);
     gViewportStates[viewportIndex].right = (width / 2) + centerX;
     gViewportStates[viewportIndex].bottom = (height / 2) + centerY;
-#if defined(VERSION_US)
+#if defined(VERSION_PAL)
+    gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left - 7;
+    gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top - 5;
+    gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right - 7;
+    gViewportStates[viewportIndex].bottom = gViewportStates[viewportIndex].bottom - 5;
+#elif defined(VERSION_US)
     gViewportStates[viewportIndex].left = gViewportStates[viewportIndex].left;
     gViewportStates[viewportIndex].top = gViewportStates[viewportIndex].top;
     gViewportStates[viewportIndex].right = gViewportStates[viewportIndex].right;

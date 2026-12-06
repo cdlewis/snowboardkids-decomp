@@ -100,7 +100,7 @@ segments:
       - [0x671A0, c, pal/race/course/race_course_props_and_pickups]
       - [0x6A2D0, c, pal/race/course/race_course_effects]
       - [0x6DF60, c, pal/race/camera/race_camera]
-      - [0x70F30, c, pal/engine/viewport_manager]
+      - [0x70F30, c, engine/viewport_manager]
       - [0x71960, c, pal/engine/callback_task_scheduler]
       - [0x722D0, c, pal/audio/sound_manager]
       - [0x736D0, c, pal/race/flow/race_flow]
@@ -371,7 +371,7 @@ segments:
       - [0xE2220, .rodata, pal/menu/renderer/menu_screen_effects]
       - [0xE2250, .rodata, pal/race/ui/race_ui_effects]
       - [0xE2510, .rodata, pal/race/course/race_course_effects]
-      - [0xE2560, .rodata, pal/engine/viewport_manager]
+      - [0xE2560, .rodata, engine/viewport_manager]
       - [0xE2580, .rodata, pal/engine/callback_task_scheduler]
       - [0xE25E0, .rodata, pal/audio/sound_manager]
       - [0xE2610, .rodata, pal/race/flow/race_flow]
@@ -426,7 +426,7 @@ segments:
       - { type: .bss, name: pal/menu/renderer/menu_render_utils, vram: 0x80112570 }
       - { type: .bss, name: pal/race/effects/race_visual_effects, vram: 0x80112610 }
       - { type: .bss, name: pal/race/camera/race_camera, vram: 0x80112620 }
-      - { type: .bss, name: pal/engine/viewport_manager, vram: 0x801128F0 }
+      - { type: .bss, name: engine/viewport_manager, vram: 0x801128F0 }
       - { type: .bss, name: pal/engine/callback_task_scheduler, vram: 0x80112BB0 }
       - { type: .bss, name: pal/audio/sound_manager, vram: 0x80121C90 }
       - { type: .bss, name: pal/race/flow/race_flow, vram: 0x80121F80 }
