@@ -27,6 +27,18 @@ versions:
       expected_dir: "expected/jp/"
       asm: "asm.jp"
       nonmatchings: "asm.jp/nonmatchings"
+  - name: pal
+    fullname: pal
+    sha1: b26802748f4cc15f44492bcc6941a487e75bbca6
+    paths:
+      target: snowboardkids.pal.z64
+      build_dir: build/pal
+      map: build/pal/snowboardkids.map
+      compiled_target: build/pal/snowboardkids.z64
+      elf: build/pal/snowboardkids.elf
+      expected_dir: expected/pal/
+      asm: asm.pal
+      nonmatchings: asm.pal/nonmatchings
 tools:
   mapfile_parser:
     progress_report:

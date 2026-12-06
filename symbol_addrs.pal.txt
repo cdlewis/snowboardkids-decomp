@@ -1,0 +1,4 @@
+// PAL addresses verified from the boot entrypoint.
+entrypoint = 0x80000400; // type:func rom:0x1000 size:0x50
+main = 0x800994E0; // type:func rom:0x9A0E0
+gBootThreadStack = 0x803228C0;

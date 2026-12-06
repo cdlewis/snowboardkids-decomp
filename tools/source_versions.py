@@ -5,13 +5,13 @@ import re
 
 
 def region_source(source, version="us"):
-    """Resolve VERSION_US/JP guards, retaining other preprocessor directives.
+    """Resolve VERSION_US/JP/PAL guards, retaining other preprocessor directives.
 
     Mask excluded characters instead of removing them so source offsets stay valid.
     This is for source inspection; compilation still uses the C preprocessor.
     """
-    if version not in ("us", "jp"):
-        raise ValueError("version must be us or jp")
+    if version not in ("us", "jp", "pal"):
+        raise ValueError("version must be us, jp or pal")
     stack = []
     active = True
     output = []
@@ -21,7 +21,7 @@ def region_source(source, version="us"):
         if directive:
             op, expression = directive.groups()
             expression = re.sub(r"/\*.*?\*/|//.*", "", expression).strip()
-            match = re.fullmatch(r"(!\s*)?(?:defined\s*\(\s*(VERSION_US|VERSION_JP)\s*\)|defined\s+(VERSION_US|VERSION_JP)|(VERSION_US|VERSION_JP))", expression)
+            match = re.fullmatch(r"(!\s*)?(?:defined\s*\(\s*(VERSION_US|VERSION_JP|VERSION_PAL)\s*\)|defined\s+(VERSION_US|VERSION_JP|VERSION_PAL)|(VERSION_US|VERSION_JP|VERSION_PAL))", expression)
             known = match is not None
             condition = True
             if known:

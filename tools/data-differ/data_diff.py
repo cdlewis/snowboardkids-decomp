@@ -504,7 +504,7 @@ Examples:
     )
 
     parser.add_argument(
-        "--version", choices=("us", "jp"), default=os.environ.get("VERSION", "us"),
+        "--version", choices=("us", "jp", "pal"), default=os.environ.get("VERSION", "us"),
         help="ROM version (default: VERSION environment variable or us)"
     )
 
@@ -546,10 +546,10 @@ Examples:
     )
 
     args = parser.parse_args()
-    if args.version not in ("us", "jp"):
-        parser.error("VERSION must be us or jp")
-    suffix = ".jp" if args.version == "jp" else ""
-    build_dir = "build/jp" if args.version == "jp" else "build"
+    if args.version not in ("us", "jp", "pal"):
+        parser.error("VERSION must be us, jp or pal")
+    suffix = f".{args.version}" if args.version != "us" else ""
+    build_dir = f"build/{args.version}" if args.version != "us" else "build"
     args.target_rom = args.target_rom or f"snowboardkids{suffix}.z64"
     args.compiled_rom = args.compiled_rom or f"{build_dir}/snowboardkids.z64"
     args.elf = args.elf or f"{build_dir}/snowboardkids.elf"

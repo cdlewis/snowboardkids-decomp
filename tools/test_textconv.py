@@ -10,6 +10,13 @@ class TextConverterTests(unittest.TestCase):
     def setUp(self):
         self.characters, self.named_values = textconv.parse_charmap(Path(__file__).with_name("charmap.txt"))
 
+    def test_pal_uses_non_japanese_text(self):
+        source = '#include "font_encoding.h"\nint x = US_OR_JP(1, 2); const u16 text[] = _(US_OR_JP("HELLO", "WORLD"));'
+        self.assertEqual(
+            textconv.process_source(source, self.characters, self.named_values, version="pal"),
+            textconv.process_source(source, self.characters, self.named_values, version="us"),
+        )
+
     def test_encodes_glyphs_controls_and_terminator(self):
         values = textconv.encode_text(
             "{COLOR:2}A 9{END}{CREDITS_MANAGER_LEFT}Z{CREDITS_MANAGER_RIGHT}",

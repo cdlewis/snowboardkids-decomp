@@ -1,0 +1,1 @@
+// PAL relocation overrides. Add verified PAL ROM offsets here.

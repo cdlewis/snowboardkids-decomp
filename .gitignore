@@ -53,3 +53,14 @@ tools/scratches.json
 
 # Temporary worktrees
 .claude/worktrees
+
+# PAL inputs and generated extraction outputs
+snowboardkids.pal.z64
+snowboardkids.pal.z64.gpg
+asm.pal/
+assets.pal/
+snowboardkids.pal.d
+snowboardkids.pal.ld
+undefined_funcs_auto.pal.txt
+undefined_syms_auto.pal.txt
+.splat_cache.pal

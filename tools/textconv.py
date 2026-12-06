@@ -169,7 +169,7 @@ def _read_text_literals(source, cursor, version):
             jp, cursor = _read_text_literals(source, cursor + 1, version)
             if not jp or cursor >= len(source) or source[cursor] != ")":
                 raise TextConversionError("US_OR_JP requires two text arguments")
-            literals.extend(us if version == "us" else jp)
+            literals.extend(jp if version == "jp" else us)
             cursor += 1
         else:
             break
@@ -269,7 +269,7 @@ def _select_region_source(source, version):
             cursor += 1
         if depth or comma is None:
             raise TextConversionError("US_OR_JP requires exactly two arguments")
-        selected = source[start:comma] if version == "us" else source[comma + 1:cursor]
+        selected = source[comma + 1:cursor] if version == "jp" else source[start:comma]
         selected = _select_region_source(selected, version)
         output.append(source[position:match.start()])
         output.append(selected)
@@ -279,8 +279,8 @@ def _select_region_source(source, version):
 
 
 def process_source(source, characters, named_values, small_charmap=None, version="us"):
-    if version not in ("us", "jp"):
-        raise TextConversionError("version must be us or jp")
+    if version not in ("us", "jp", "pal"):
+        raise TextConversionError("version must be us, jp or pal")
     source = _select_region_source(source, version)
     if "font_encoding.h" not in source:
         return source
@@ -356,7 +356,7 @@ def main(argv=None):
     parser.add_argument("output")
     parser.add_argument("--decode", action="store_true", help="decode big-endian u16 binary to readable text")
     parser.add_argument("--small-charmap", type=Path, default=Path(__file__).with_name("charmap.small.txt"))
-    parser.add_argument("--version", choices=("us", "jp"), default="us")
+    parser.add_argument("--version", choices=("us", "jp", "pal"), default="us")
     args = parser.parse_args(argv)
 
     try:

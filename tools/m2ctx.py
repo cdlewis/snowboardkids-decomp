@@ -20,12 +20,15 @@ CPP_FLAGS = [
 ]
 
 
-def import_c_file(in_file, jp=False):
+def import_c_file(in_file, jp=False, version=None):
     rel_file = os.path.relpath(in_file, ROOT_DIR)
     parts = rel_file.split(os.sep)
     source_root = os.path.join(*parts[:2]) if parts[:2] in (["src", "us"], ["src", "jp"]) else parts[0]
     source_include = "-I" + (source_root if source_root in ("src", "src/us", "src/jp") else "src")
-    cpp_flags = CPP_FLAGS + (["-DVERSION_JP"] if jp else ["-DVERSION_US"])
+    version = version or ("jp" if jp else "us")
+    if version not in ("us", "jp", "pal"):
+        raise ValueError("version must be us, jp or pal")
+    cpp_flags = CPP_FLAGS + ["-DVERSION_" + version.upper()]
     macro_cmd = ["gcc", "-E", "-P", "-dM", source_include, *cpp_flags, rel_file]
     preprocess_cmd = ["gcc", "-E", "-P", source_include, *cpp_flags, rel_file]
 
@@ -63,10 +66,12 @@ def main():
         description="Create a context file for m2c / decomp.me"
     )
     parser.add_argument("c_file", help="C file from which to create context")
-    parser.add_argument("--jp", action="store_true", help="Define VERSION_JP for Japanese code")
+    region = parser.add_mutually_exclusive_group()
+    region.add_argument("--version", choices=("us", "jp", "pal"))
+    region.add_argument("--jp", action="store_true", help="Define VERSION_JP for Japanese code")
     args = parser.parse_args()
 
-    output = import_c_file(args.c_file, jp=args.jp)
+    output = import_c_file(args.c_file, jp=args.jp, version=args.version)
 
     with open(os.path.join(ROOT_DIR, "ctx.c"), "w", encoding="utf-8") as f:
         f.write(output)

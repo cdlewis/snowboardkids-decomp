@@ -25,9 +25,14 @@ class SourceVersionTests(unittest.TestCase):
         self.assertEqual(region_source(source).strip(), "us")
         self.assertIn("also jp", region_source(source, "jp"))
 
+    def test_pal_guards(self):
+        source = "#if defined(VERSION_JP)\njp\n#elif defined(VERSION_PAL)\npal\n#else\nus\n#endif\n"
+        for region in ("us", "jp", "pal"):
+            self.assertEqual(region_source(source, region).strip(), region)
+
     def test_rejects_invalid_version(self):
         with self.assertRaises(ValueError):
-            region_source("", "pal")
+            region_source("", "invalid")
 
 
 if __name__ == "__main__":

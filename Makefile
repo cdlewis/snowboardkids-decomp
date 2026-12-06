@@ -1,24 +1,24 @@
 BASENAME  = snowboardkids
 .DEFAULT_GOAL := all
 VERSION ?= us
-ifneq ($(VERSION),$(filter $(VERSION),us jp))
-  $(error VERSION must be us or jp)
+ifneq ($(VERSION),$(filter $(VERSION),us jp pal))
+  $(error VERSION must be us, jp or pal)
 endif
 ifeq ($(strip $(VERSION)),)
-  $(error VERSION must be us or jp)
+  $(error VERSION must be us, jp or pal)
 endif
 ifneq ($(words $(VERSION)),1)
-  $(error VERSION must be us or jp)
+  $(error VERSION must be us, jp or pal)
 endif
 
 # Keep the established US paths for asset tools and existing workflows.
-VERSION_SUFFIX = $(if $(filter jp,$(VERSION)),.jp,)
+VERSION_SUFFIX = $(if $(filter-out us,$(VERSION)),.$(VERSION),)
 CONFIG = $(BASENAME)$(VERSION_SUFFIX).yaml
 BASE_ROM = $(BASENAME)$(VERSION_SUFFIX).z64
 SHA1_FILE = $(BASENAME)$(VERSION_SUFFIX).sha1
 BASE_LD_SCRIPT = $(BASENAME)$(VERSION_SUFFIX).ld
-MATCHING_BUILD_DIR = build$(if $(filter jp,$(VERSION)),/jp,)
-VERSION_DEFINE = -DVERSION_$(if $(filter jp,$(VERSION)),JP,US)=1
+MATCHING_BUILD_DIR = build$(if $(filter-out us,$(VERSION)),/$(VERSION),)
+VERSION_DEFINE = -DVERSION_$(shell echo $(VERSION) | tr a-z A-Z)=1
 
 ifndef QUIET
   PRINTF = @printf
@@ -50,14 +50,16 @@ BUILD_MODE ?= matching
 ifeq ($(filter $(BUILD_MODE),matching shiftable),)
   $(error BUILD_MODE must be matching or shiftable)
 endif
-ifeq ($(VERSION):$(BUILD_MODE),jp:shiftable)
+ifneq ($(filter-out us,$(VERSION)),)
+ifeq ($(BUILD_MODE),shiftable)
   $(error BUILD_MODE=shiftable currently supports VERSION=us only)
+endif
 endif
 BUILD_DIR = $(if $(filter shiftable,$(BUILD_MODE)),build/shiftable,$(MATCHING_BUILD_DIR))
 ASM_DIRS  = asm$(VERSION_SUFFIX) asm$(VERSION_SUFFIX)/data
 BIN_DIRS  = assets$(VERSION_SUFFIX)
 SRC_DIR = src
-# Both regional Splat configs use src/ as their common source root.
+# Regional Splat configs use src/ as their common source root.
 SRC_DIRS = src
 TOOLS_DIR = tools
 
@@ -225,6 +227,11 @@ LINKER_SCRIPTS = linker_scripts/hardware_regs.ld linker_scripts/n64_os_syms.ld \
                  undefined_funcs_auto.jp.txt undefined_syms_auto.jp.txt
 endif
 LINKER_SCRIPTS += linker_scripts/runtime_memory.ld linker_scripts/race_graphics_bundles.ld
+ifeq ($(VERSION),pal)
+LINKER_SCRIPTS = linker_scripts/hardware_regs.ld linker_scripts/n64_os_syms.ld \
+                 linker_scripts/game_syms.pal.ld \
+                 undefined_funcs_auto.pal.txt undefined_syms_auto.pal.txt
+endif
 LDFLAGS        = -T $(LD_SCRIPT) -Map $(TARGET).map \
                  $(foreach ld,$(LINKER_SCRIPTS),-T $(ld)) \
                  --no-check-sections
@@ -313,12 +320,12 @@ extract: check
 ifeq ($(VERSION),us)
 	$(V)$(PYTHON) $(TOOLS_DIR)/asset_inventory.py --source-views-only
 	$(V)$(PYTHON) $(TOOLS_DIR)/asset_bundles.py init
-else
+else ifeq ($(VERSION),jp)
 	$(V)$(PYTHON) $(TOOLS_DIR)/regional_menu_assets.py prepare
 endif
 
 .PHONY: asset-report verify-assets asset-previews migrate-assets
-ifeq ($(VERSION),jp)
+ifneq ($(VERSION),us)
 asset-report verify-assets asset-previews migrate-assets decompilation-summary:
 	$(error $@ currently supports VERSION=us only)
 else
@@ -348,9 +355,9 @@ $(ULTRA_IDO_AS_O_FILES): $(BUILD_DIR)/%.o: %.s
 	$(V)$(RM_MDEBUG)
 
 # *.s -> *.o (through C preprocessor)
-# JP splits may end at four-byte boundaries. Keep assembler section padding
+# Regional splits may end at four-byte boundaries. Keep assembler section padding
 # from shifting subsequent functions; extracted assembly owns its ROM padding.
-ifeq ($(VERSION),jp)
+ifneq ($(VERSION),us)
 ASFLAGS += -no-pad-sections
 endif
 
@@ -543,7 +550,7 @@ clean:
 	$(PRINTF) "[$(YELLOW) clean  $(NO_COL)]  Removing generated files\n"
 	$(V)rm -rf asm$(VERSION_SUFFIX)
 ifeq ($(VERSION),us)
-	$(V)rm -rf $(filter-out build/jp,$(wildcard build/*))
+	$(V)rm -rf $(filter-out build/jp build/pal,$(wildcard build/*))
 else
 	$(V)rm -rf $(BUILD_DIR)
 endif

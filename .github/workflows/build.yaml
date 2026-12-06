@@ -19,6 +19,9 @@ jobs:
           - version: jp
             report_version: jp
             baserom: snowboardkids.jp.z64
+          - version: pal
+            report_version: pal
+            baserom: snowboardkids.pal.z64
     env:
       VERSION: ${{ matrix.version }}
       REPORT_VERSION: ${{ matrix.report_version }}

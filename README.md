@@ -75,6 +75,7 @@ Place your ROM in the repository root using the filename below:
 | Version | Filename | SHA1 |
 | --- | --- | --- |
 | North America (`us`) | `snowboardkids.z64` | `1583bacc9046a360df8ea4d536942155247e154c` |
+| Europe (`pal`) | `snowboardkids.pal.z64` | `b26802748f4cc15f44492bcc6941a487e75bbca6` |
 | Japan (`jp`) | `snowboardkids.jp.z64` | `96480c8fa7285d9e850f6ba002e56bcb7ada9796` |
 
 Build and verify the ROM:
@@ -82,23 +83,31 @@ Build and verify the ROM:
 ```bash
 ./tools/build-and-verify.sh              # North America (default)
 ./tools/build-and-verify.sh --version jp
+./tools/build-and-verify.sh --version pal
 ```
 
-The output is `build/snowboardkids.z64` for US or
-`build/jp/snowboardkids.z64` for JP. A successful build prints the output path
+The output is `build/snowboardkids.z64` for US,
+`build/jp/snowboardkids.z64` for JP, or `build/pal/snowboardkids.z64` for PAL.
+A successful build prints the output path
 followed by `OK`, confirming that its SHA1 matches the original ROM.
 
-For incremental builds, extract once, then run make. Use `VERSION=us` or
-`VERSION=jp` on both commands:
+For incremental builds, extract once, then run make. Use `VERSION=us`,
+`VERSION=jp`, or `VERSION=pal` on both commands:
 
 ```bash
 make VERSION=jp extract
 make VERSION=jp -j8
 ```
 
-Both regions build from shared C and assembly in `src/`, with `VERSION_US` and
-`VERSION_JP` selecting regional differences. Readable asset tools, progress
-reporting, and `--mode shiftable` support US only.
+US and JP build from shared C and assembly in `src/`, with `VERSION_US` and
+`VERSION_JP` selecting regional differences. The `make` asset targets,
+`decompilation-summary`, and `--mode shiftable` support US only.
+PAL starts from extracted assembly,
+with shared boot code and separate symbols, assets, and build outputs.
+Progress reporting and assembly diffing support all three regions.
+
+The CI matrix also builds PAL; its private baserom repository needs
+`snowboardkids.pal.z64.gpg`, encrypted with the existing `BASEROM_KEY`.
 
 ## Reverse-engineering notes
 

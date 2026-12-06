@@ -1,0 +1,63 @@
+name: Snowboard Kids (Europe)
+sha1: b26802748f4cc15f44492bcc6941a487e75bbca6
+options:
+  basename: snowboardkids.pal
+  target_path: snowboardkids.pal.z64
+  elf_path: build/pal/snowboardkids.elf
+  base_path: .
+  platform: n64
+  compiler: IDO
+  asm_path: asm.pal
+  asset_path: assets.pal
+  src_path: src
+  build_path: build/pal
+  hasm_in_src_path: True
+  create_asm_dependencies: True
+  ld_script_path: snowboardkids.pal.ld
+  ld_dependencies: True
+  symbol_addrs_path: symbol_addrs.pal.txt
+  reloc_addrs_path: reloc_addrs.pal.txt
+  cache_path: .splat_cache.pal
+  undefined_funcs_auto_path: undefined_funcs_auto.pal.txt
+  undefined_syms_auto_path: undefined_syms_auto.pal.txt
+  header_encoding: ASCII
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  mips_abi_float_regs: o32
+  find_file_boundaries: True
+  disassemble_all: True
+  libultra_symbols: True
+  hardware_regs: True
+
+# Initial assembly baseline. Split and integrate shared C as PAL functions match.
+segments:
+  - [0x0, header, header]
+  - [0x40, bin, ipl3]
+  - name: entry
+    type: code
+    start: 0x1000
+    vram: 0x80000400
+    subsegments:
+      - [0x1000, hasm, boot/entrypoint/entrypoint]
+  - name: main
+    type: code
+    start: 0x1050
+    vram: 0x80000450
+    subalign: 4
+    bss_size: 0x7DAC0
+    subsegments:
+      - [0x1050, asm, main]
+      - [0xB19A0, textbin, rspboot]
+      - [0xB1A70, textbin, aspMain]
+      - [0xB2890, textbin, f3dlx]
+      - [0xB3CC0, data, main]
+      - { type: bss, vram: 0x800E2E00, name: main }
+  - name: buffers
+    type: code
+    start: 0xE3A00
+    vram: 0x801608C0
+    bss_size: 0x29E740
+    subsegments:
+      - { type: bss, vram: 0x801608C0, name: buffers }
+  - [0xE3A00, bin, assets]
+  - [0x800000]

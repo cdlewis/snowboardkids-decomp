@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def export_layout(config, region):
-    if region not in ('us', 'jp'):
-        raise ValueError('region must be us or jp')
+    if region not in ('us', 'jp', 'pal'):
+        raise ValueError('region must be us, jp or pal')
     boundaries = []
     names = set()
     for segment in config['segments']:
@@ -20,7 +20,7 @@ def export_layout(config, region):
             if 'start' not in segment:
                 continue  # BSS-only segments have no ROM range.
             subs = segment.get('subsegments', [])
-            if subs and all(isinstance(s, dict) and s.get('type') == '.bss' for s in subs):
+            if subs and all(isinstance(s, dict) and s.get('type') in ('.bss', 'bss') for s in subs):
                 continue
             start = segment['start']
             name = segment.get('name')
@@ -58,14 +58,15 @@ def export_layout(config, region):
 
 
 def load_layout(region, root=ROOT):
-    path = root / ('snowboardkids.jp.yaml' if region == 'jp' else 'snowboardkids.yaml')
+    suffix = f'.{region}' if region != 'us' else ''
+    path = root / f'snowboardkids{suffix}.yaml'
     with path.open() as stream:
         return export_layout(yaml.safe_load(stream), region)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version', choices=('us', 'jp'), required=True)
+    parser.add_argument('--version', choices=('us', 'jp', 'pal'), required=True)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     encoded = json.dumps(load_layout(args.version), indent=2) + '\n'
