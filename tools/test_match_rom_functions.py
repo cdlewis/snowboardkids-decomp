@@ -1,7 +1,7 @@
 import struct
 import unittest
 
-from match_rom_functions import (Function, assembly_splits, code_layout,
+from match_rom_functions import (Function, assembly_splits, code_layout, function_body,
                                  infer_boundaries, match_functions, normalized, preserve_c_splits)
 
 RAM = [(0x80000400, 0x80160000)]
@@ -27,6 +27,18 @@ class RegionMatcherTests(unittest.TestCase):
         us = [function(0x80001000, leaf(2))]
         jp = [function(0x80002000, leaf(2))]
         self.assertEqual(self.match(us, jp), {0: 0})
+
+    def test_explicit_padding_comparison_retains_real_instructions(self):
+        code = leaf(2)
+        us = [function(0x80001000, code)]
+        jp = [function(0x80002000, code + body(0, 0))]
+        self.assertEqual(match_functions(us, jp, RAM, RAM, allow_padding=True)[0], {0: 0})
+        different = [function(0x80002000, code + body(1))]
+        self.assertEqual(match_functions(us, different, RAM, RAM, allow_padding=True)[0], {})
+
+    def test_branch_target_is_not_discarded_as_alignment_padding(self):
+        code = body(0x10000003, 0, 0x03E00008, 0, 0, 0)
+        self.assertEqual(function_body(function(0x80001000, code)), code)
 
     def test_normalized_data_and_calls(self):
         a = body(0x3c04800d, 0x24848000, 0x0c002000, 0, 0x03e00008, 0)

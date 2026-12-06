@@ -29,7 +29,8 @@ options:
   libultra_symbols: True
   hardware_regs: True
 
-# Initial assembly baseline. Split and integrate shared C as PAL functions match.
+# PAL boundaries mapped from verified US and JP ROMs; see reports/pal-segments.md.
+# Keep assembly and raw assets until each shared C/asset decoder is verified for PAL.
 segments:
   - [0x0, header, header]
   - [0x40, bin, ipl3]
@@ -46,12 +47,414 @@ segments:
     subalign: 4
     bss_size: 0x7DAC0
     subsegments:
-      - [0x1050, asm, main]
+      - [0x1050, c, pal/menu/main_menu/controller_subsystem]
+      - [0x1560, c, pal/menu/main_menu/controller_main_menu_flow]
+      - [0x3D40, c, pal/menu/race_setup/race_setup_menu]
+      - [0x5560, c, pal/menu/character_select/character_select_menu]
+      - [0x6140, c, pal/menu/splitscreen_select/race_splitscreen_select_menu]
+      - [0x6870, c, pal/menu/character_select/character_select_course_menu]
+      - [0x7B30, c, pal/menu/course_select/multiplayer_course_select_menu]
+      - [0x9220, c, pal/menu/race_type_select/race_type_select_menu]
+      - [0x9960, c, pal/menu/controller_pak/controller_pak_race_record_save_flow]
+      - [0xA3E0, c, pal/menu/course_select/course_select_menu]
+      - [0xCE80, c, pal/menu/controller_pak/controller_pak_continue_prompt_flow]
+      - [0xD200, c, pal/menu/controller_pak/controller_pak_file_delete_flow]
+      - [0xDB70, c, pal/menu/controller_pak/controller_pak_replay_save_message_flow]
+      - [0xDF40, c, pal/ending/ending_credits_flow]
+      - [0xE3F0, c, pal/menu/training/training_course_ui]
+      - [0xF680, c, pal/menu/renderer/menu_renderer]
+      - [0x15200, c, pal/menu/race_setup/race_setup_ui]
+      - [0x17DF0, c, pal/menu/character_select/character_select_ui]
+      - [0x19DD0, c, pal/menu/splitscreen_select/race_splitscreen_select_ui]
+      - [0x1C970, c, pal/menu/character_select/character_select_course_ui]
+      - [0x24480, c, pal/menu/course_select/course_select_ui]
+      - [0x29E00, c, pal/menu/race_type_select/race_type_select_ui]
+      - [0x2C160, c, pal/menu/controller_pak/controller_pak_race_record_save_ui]
+      - [0x2D0E0, c, pal/menu/course_select/course_select_shop_ui]
+      - [0x30BD0, c, pal/menu/controller_pak/controller_pak_ui]
+      - [0x33060, c, pal/menu/main_menu/main_menu_title_ui]
+      - [0x334C0, c, pal/ending/ending_credits_slash]
+      - [0x35C60, c, pal/ending/ending_credits_nancy]
+      - [0x36DC0, c, pal/ending/ending_credits_tommy]
+      - [0x37E20, c, pal/ending/ending_credits_jam]
+      - [0x39F20, c, pal/ending/ending_credits_linda]
+      - [0x3C200, c, pal/ending/ending_credits_ui]
+      - [0x3C930, c, pal/ending/ending_credits_effects]
+      - [0x3E810, c, pal/race/effects/race_start_transition]
+      - [0x3F040, c, pal/demo/main_menu_demo_race_intro]
+      - [0x3F740, c, pal/demo/title_demo_race_intro]
+      - [0x3FF60, c, pal/menu/main_menu/main_menu_race_flow]
+      - [0x40A10, c, pal/menu/main_menu/training_course_race_flow]
+      - [0x416C0, c, pal/menu/main_menu/main_menu_scene_model]
+      - [0x43600, c, pal/engine/relocatable_heap]
+      - [0x43B10, c, pal/engine/asset_manager]
+      - [0x44390, c, pal/race/scene/race_scene_setup]
+      - [0x46320, c, pal/menu/renderer/menu_render_utils]
+      - [0x49A40, c, pal/math/spatial_math]
+      - [0x49E80, c, pal/race/items/race_projectiles]
+      - [0x4E5A0, c, pal/race/effects/race_visual_effects]
+      - [0x51A30, c, pal/menu/main_menu/main_menu_panel_ui]
+      - [0x540A0, c, pal/menu/renderer/menu_screen_effects]
+      - [0x560F0, c, pal/race/effects/race_intro_effects]
+      - [0x57CE0, c, pal/race/ui/race_ui_effects]
+      - [0x671A0, c, pal/race/course/race_course_props_and_pickups]
+      - [0x6A2D0, c, pal/race/course/race_course_effects]
+      - [0x6DF60, c, pal/race/camera/race_camera]
+      - [0x70F30, c, pal/engine/viewport_manager]
+      - [0x71960, c, pal/engine/callback_task_scheduler]
+      - [0x722D0, c, pal/audio/sound_manager]
+      - [0x736D0, c, pal/race/flow/race_flow]
+      - [0x78CF0, c, pal/race/motion/race_motion_animation_debug_viewer]
+      - [0x78ED0, c, pal/race/ui/race_hud]
+      - [0x7BCF0, c, pal/race/player/race_player_progress]
+      - [0x7C8E0, c, pal/race/player/race_player_model_renderer]
+      - [0x7DBF0, c, pal/race/motion/race_motion]
+      - [0x83B20, c, race/player/race_player_rumble]
+      - [0x83C20, c, pal/race/course/race_surface_cues]
+      - [0x84230, c, pal/race/effects/snowboard_trail_effects]
+      - [0x847E0, c, pal/race/player/race_player_input]
+      - [0x85440, c, pal/race/player/race_player_equipment_use]
+      - [0x859B0, c, pal/race/player/race_player_collision]
+      - [0x88060, c, pal/race/player/race_player_movement]
+      - [0x8C910, c, pal/race/player/race_player_update]
+      - [0x984C0, c, pal/math/fixed_point_math]
+      - [0x997C0, c, pal/engine/game_task_scheduler]
+      - [0x9A0E0, c, pal/engine/system_runtime]
+      - [0x9CC90, c, pal/audio/scheduler]
+      - [0x9D6E0, c, pal/libmus/player]
+      - [0xA0250, c, pal/libmus/aud_thread]
+      - [0xA0980, c, pal/libmus/aud_samples]
+      - [0xA09C0, c, pal/libmus/aud_dma]
+      - [0xA0CD0, c, ultra/os/createmesgqueue]
+      - [0xA0D00, c, ultra/os/seteventmesg]
+      - [0xA0D70, c, pal/ultra/io/controller]
+      - [0xA1130, c, ultra/os/createthread]
+      - [0xA1280, c, ultra/os/startthread]
+      - [0xA13D0, c, ultra/os/recvmesg]
+      - [0xA1510, c, pal/ultra/io/contreaddata]
+      - [0xA1770, c, ultra/os/sendmesg]
+      - [0xA18C0, c, ultra/io/motor]
+      - [0xA2060, c, ultra/io/pfsinitpak]
+      - [0xA22D0, c, ultra/io/pfssearchfile]
+      - [0xA2490, c, ultra/io/pfsnumfiles]
+      - [0xA25E0, c, ultra/io/pfsfreeblocks]
+      - [0xA2730, c, ultra/io/pfsreadwritefile]
+      - [0xA2C30, c, ultra/io/pfsallocatefile]
+      - [0xA33E0, c, ultra/io/pfsrepairid]
+      - [0xA3640, c, ultra/io/pfsfilestate]
+      - [0xA3F40, c, ultra/libc/sprintf]
+      - [0xA3FC0, c, ultra/libc/syncprintf]
+      - [0xA4000, c, ultra/libc/ll]
+      - [0xA42C0, asm, ultra/os/writebackdcache]
+      - [0xA4340, c, ultra/gu/perspective]
+      - [0xA45D0, c, ultra/os/stopthread]
+      - [0xA4690, c, ultra/os/initialize]
+      - [0xA4920, c, ultra/io/pimgr]
+      - [0xA4AB0, c, pal/ultra/os/setthreadpri]
+      - [0xA4D20, c, ultra/io/viblack]
+      - [0xA4D90, asm, ultra/os/invaldcache]
+      - [0xA4E40, c, ultra/io/pidma]
+      - [0xA4F50, c, ultra/io/visetspecial]
+      - [0xA5110, c, ultra/io/vimgr]
+      - [0xA5470, c, ultra/io/visetmode]
+      - [0xA54E0, c, ultra/io/visetevent]
+      - [0xA5550, asm, ultra/os/writebackdcacheall]
+      - [0xA5580, c, ultra/io/sptask]
+      - [0xA5840, c, ultra/io/sptaskyield]
+      - [0xA58E0, c, ultra/io/viswapbuf]
+      - [0xA5930, asm, ultra/os/setintmask]
+      - [0xA59D0, c, ultra/io/vigetcurrframebuf]
+      - [0xA5A10, c, ultra/io/vigetnextframebuf]
+      # PAL retains 0x60 bytes of zero text padding after the VI getters.
+      - [0xA5A50, pad]
+      - [0xA5AB0, c, ultra/audio/heapinit]
+      - [0xA5AF0, c, ultra/audio/heapalloc]
+      - [0xA5B50, c, ultra/audio/synaddplayer]
+      - [0xA5BA0, c, ultra/audio/synallocvoice]
+      - [0xA5DD0, c, ultra/audio/synstopvoice]
+      - [0xA5E50, c, ultra/audio/synstartvoice]
+      - [0xA5EE0, c, ultra/audio/synsetfxmix]
+      - [0xA5F80, c, ultra/audio/synsetvol]
+      - [0xA6020, c, ultra/audio/synsetpan]
+      - [0xA60B0, c, ultra/audio/synsetpitch]
+      - [0xA6140, c, pal/ultra/gu/sinf]
+      - [0xA6300, c, ultra/io/aisetfreq]
+      - [0xA6460, c, ultra/audio/sl]
+      - [0xA6520, c, ultra/os/virtualtophysical]
+      - [0xA65A0, c, ultra/io/aisetnextbuf]
+      - [0xA6650, c, ultra/io/aigetlen]
+      - [0xA6660, c, ultra/audio/synthesizer]
+      - [0xA6D40, c, ultra/os/thread]
+      - [0xA6D80, asm, ultra/os/interrupt]
+      - [0xA6DC0, c, ultra/os/gettime]
+      - [0xA6E50, c, ultra/os/settimer]
+      - [0xA6F30, c, ultra/io/sirawdma]
+      - [0xA6FE0, c, ultra/io/siacs]
+      - [0xA70A0, asm, ultra/os/exceptasm]
+      - [0xA79B0, c, pal/ultra/io/pfsisplug]
+      - [0xA7D20, c, ultra/io/crc]
+      - [0xA7EA0, c, pal/ultra/io/contramwrite]
+      - [0xA8220, c, pal/ultra/io/contramread]
+      - [0xA85B0, c, ultra/io/pfsgetstatus]
+      - [0xA86C0, c, ultra/io/contpfs]
+      - [0xA9420, c, ultra/io/pfschecker]
+      - [0xA9E80, c, pal/ultra/libc/xprintf]
+      - [0xAAB40, c, ultra/libc/string]
+      - [0xAABE0, c, ultra/gu/mtxutil]
+      - [0xAAE50, c, pal/ultra/gu/cosf]
+      - [0xAAFC0, asm, ultra/os/setsr]
+      - [0xAAFD0, asm, ultra/os/getsr]
+      - [0xAAFE0, asm, ultra/os/setfpccsr]
+      - [0xAAFF0, c, ultra/io/sirawread]
+      - [0xAB040, c, ultra/io/sirawwrite]
+      - [0xAB090, asm, ultra/os/invalicache]
+      - [0xAB110, asm, ultra/os/maptlbrdb]
+      - [0xAB170, c, ultra/io/pirawread]
+      - [0xAB1D0, asm, ultra/libc/bzero]
+      - [0xAB270, c, ultra/io/cartrominit]
+      - [0xAB360, c, ultra/io/leodiskinit]
+      - [0xAB460, c, ultra/io/piacs]
+      - [0xAB520, c, ultra/os/getthreadpri]
+      - [0xAB540, c, ultra/io/pirawdma]
+      - [0xAB620, c, pal/ultra/io/epirawdma]
+      - [0xAB850, c, pal/ultra/io/devmgr]
+      - [0xABCE0, c, ultra/io/vi]
+      - [0xABE20, c, ultra/os/jammesg]
+      - [0xABF70, c, ultra/io/pigetcmdq]
+      - [0xABFA0, c, ultra/os/timerintr]
+      - [0xAC3A0, c, ultra/io/vigetcurrcontext]
+      - [0xAC3B0, c, ultra/io/viswapcontext]
+      - [0xAC710, asm, ultra/os/getcount]
+      - [0xAC720, asm, ultra/libc/bcopy]
+      - [0xACA30, c, ultra/io/spsetstat]
+      - [0xACA40, c, ultra/io/spsetpc]
+      - [0xACA80, c, ultra/io/sprawdma]
+      - [0xACB10, c, ultra/io/sp]
+      - [0xACB40, c, ultra/io/spgetstat]
+      - [0xACB50, c, ultra/audio/syndelete]
+      - [0xACB60, asm, ultra/os/probetlb]
+      - [0xACC20, c, ultra/io/ai]
+      - [0xACC50, c, ultra/audio/drvrnew]
+      - [0xAD3F0, c, ultra/audio/synallocfx]
+      - [0xAD490, c, ultra/audio/mainbus]
+      - [0xAD5E0, c, ultra/audio/load]
+      - [0xAE130, c, pal/ultra/audio/resample]
+      - [0xAE430, c, ultra/audio/env]
+      - [0xAF090, c, ultra/audio/auxbus]
+      - [0xAF1A0, c, ultra/audio/save]
+      - [0xAF260, c, ultra/io/si]
+      - [0xAF290, c, ultra/io/leointerrupt]
+      - [0xAFB10, c, ultra/os/destroythread]
+      - [0xAFC10, c, ultra/libc/xlitob]
+      - [0xAFEB0, c, ultra/libc/xldtob]
+      - [0xB0970, c, ultra/os/resetglobalintmask]
+      - [0xB09D0, c, ultra/io/epirawwrite]
+      - [0xB0A20, c, ultra/io/epirawread]
+      - [0xB0A70, c, ultra/os/setglobalintmask]
+      - [0xB0AC0, c, ultra/os/yieldthread]
+      - [0xB0B10, asm, ultra/os/setcompare]
+      - [0xB0B20, c, ultra/audio/filter]
+      - [0xB0B40, c, ultra/audio/reverb]
+      - [0xB1790, c, ultra/audio/copy]
+      - [0xB1810, c, ultra/libc/ldiv]
       - [0xB19A0, textbin, rspboot]
       - [0xB1A70, textbin, aspMain]
       - [0xB2890, textbin, f3dlx]
-      - [0xB3CC0, data, main]
-      - { type: bss, vram: 0x800E2E00, name: main }
+      - [0xB3CC0, .data, pal/menu/main_menu/controller_main_menu_flow]
+      - [0xB3D60, .data, pal/menu/race_setup/race_setup_menu]
+      - [0xB3FD0, .data, pal/menu/character_select/character_select_menu]
+      - [0xB3FF0, .data, pal/menu/character_select/character_select_course_menu]
+      - [0xB4060, .data, pal/menu/course_select/multiplayer_course_select_menu]
+      - [0xB4080, .data, pal/menu/course_select/course_select_menu]
+      - [0xB40D0, .data, pal/menu/training/training_course_ui]
+      - [0xB5DA0, .data, pal/menu/renderer/menu_renderer]
+      - [0xB5DD0, .data, pal/menu/race_setup/race_setup_ui]
+      - [0xB6640, .data, pal/menu/character_select/character_select_ui]
+      - [0xB6720, .data, pal/menu/splitscreen_select/race_splitscreen_select_ui]
+      - [0xB6B90, .data, pal/menu/character_select/character_select_course_ui]
+      - [0xB77B0, .data, pal/menu/course_select/course_select_ui]
+      - [0xB7CC0, .data, pal/menu/race_type_select/race_type_select_ui]
+      - [0xB7FC0, .data, pal/menu/controller_pak/controller_pak_race_record_save_ui]
+      - [0xB8590, .data, pal/menu/course_select/course_select_shop_ui]
+      - [0xB8A30, .data, pal/menu/controller_pak/controller_pak_ui]
+      - [0xB8CD0, .data, pal/ending/ending_credits_tommy]
+      - [0xB8D10, .data, pal/ending/ending_credits_ui]
+      - [0xBA100, .data, pal/ending/ending_credits_effects]
+      - [0xBA110, .data, pal/race/effects/race_start_transition]
+      - [0xBC400, data, demo/main_menu_demo_race_intro_data]
+      - [0xBC460, data, demo/title_demo_race_intro_data]
+      - [0xD47D0, .data, pal/menu/main_menu/main_menu_race_flow]
+      - [0xD4880, .data, pal/menu/main_menu/main_menu_scene_model]
+      - [0xD4AD0, .data, pal/engine/asset_manager]
+      - [0xD4BF0, .data, pal/race/scene/race_scene_setup]
+      - [0xD4C80, .data, pal/menu/renderer/menu_render_utils]
+      - [0xD4CA0, .data, pal/math/spatial_math]
+      - [0xD51B0, .data, pal/race/items/race_projectiles]
+      - [0xD52A0, .data, pal/race/effects/race_visual_effects]
+      - [0xD5610, .data, pal/menu/main_menu/main_menu_panel_ui]
+      - [0xD6300, .data, pal/menu/renderer/menu_screen_effects]
+      - [0xD6820, .data, pal/race/effects/race_intro_effects]
+      - [0xD6BC0, .data, pal/race/ui/race_ui_effects]
+      - [0xD8320, .data, pal/race/course/race_course_props_and_pickups]
+      - [0xDA810, .data, pal/race/course/race_course_effects]
+      - [0xDB450, .data, pal/race/camera/race_camera]
+      - [0xDB780, .data, pal/audio/sound_manager]
+      - [0xDD060, .data, pal/race/flow/race_flow]
+      - [0xDD1B0, data, race/player/race_player_properties]
+      - [0xDD4C0, .data, pal/race/ui/race_hud]
+      - [0xDEA40, .data, pal/race/player/race_player_progress]
+      - [0xDEC40, .data, pal/race/player/race_player_model_renderer]
+      - [0xDEF50, .data, pal/race/motion/race_motion]
+      - [0xDF120, .data, race/player/race_player_rumble]
+      - [0xDF160, .data, pal/race/course/race_surface_cues]
+      - [0xDF380, .data, pal/race/player/race_player_movement]
+      - [0xDF4A0, .data, pal/race/player/race_player_update]
+      - [0xDFA00, .data, pal/math/fixed_point_math]
+      - [0xDFAA0, .data, pal/engine/game_task_scheduler]
+      - [0xDFAE0, .data, pal/engine/system_runtime]
+      - [0xDFD20, .data, pal/audio/scheduler]
+      - [0xDFD30, .data, pal/libmus/player]
+      - [0xDFE60, .data, pal/libmus/aud_thread]
+      - [0xDFE80, .data, pal/ultra/io/controller]
+      - [0xDFE90, .data, ultra/io/motor]
+      - [0xDFEA0, .data, ultra/os/initialize]
+      - [0xDFEC0, .data, ultra/io/pimgr]
+      - [0xDFEF0, .data, ultra/io/vimgr]
+      - [0xDFF10, data, ultra/io/vitbl]
+      - [0xE1090, .data, ultra/audio/sl]
+      - [0xE10A0, .data, ultra/io/aisetnextbuf]
+      - [0xE10B0, .data, ultra/os/thread]
+      - [0xE10D0, .data, ultra/io/siacs]
+      - [0xE10E0, data, ultra/os/exceptasm]
+      - [0xE1100, .data, pal/ultra/libc/xprintf]
+      - [0xE1150, .data, ultra/io/piacs]
+      - [0xE1160, .data, ultra/io/vi]
+      - [0xE11D0, .data, ultra/os/timerintr]
+      - [0xE11E0, .data, ultra/audio/drvrnew]
+      - [0xE1370, .data, ultra/audio/env]
+      - [0xE14B0, .data, ultra/libc/xlitob]
+      - [0xE14E0, data, ultra/io/vimodepallan1]
+      - [0xE1530, data, ultra/io/vimodempallan1]
+      - [0xE1580, data, ultra/io/vimodentsclan1]
+      - [0xE15D0, .rodata, pal/menu/main_menu/controller_subsystem]
+      - [0xE18E0, .rodata, pal/menu/main_menu/controller_main_menu_flow]
+      - [0xE1930, .rodata, pal/menu/race_setup/race_setup_menu]
+      - [0xE19B0, .rodata, pal/menu/character_select/character_select_menu]
+      - [0xE19C0, .rodata, pal/menu/splitscreen_select/race_splitscreen_select_menu]
+      - [0xE19D0, .rodata, pal/menu/character_select/character_select_course_menu]
+      - [0xE19E0, .rodata, pal/menu/course_select/multiplayer_course_select_menu]
+      - [0xE1A00, .rodata, pal/menu/race_type_select/race_type_select_menu]
+      - [0xE1A10, .rodata, pal/menu/controller_pak/controller_pak_race_record_save_flow]
+      - [0xE1A60, .rodata, pal/menu/course_select/course_select_menu]
+      - [0xE1A70, .rodata, pal/menu/controller_pak/controller_pak_continue_prompt_flow]
+      - [0xE1A80, .rodata, pal/menu/controller_pak/controller_pak_file_delete_flow]
+      - [0xE1A90, .rodata, pal/menu/controller_pak/controller_pak_replay_save_message_flow]
+      - [0xE1AA0, .rodata, pal/ending/ending_credits_flow]
+      - [0xE1AB0, .rodata, pal/menu/race_setup/race_setup_ui]
+      - [0xE1AE0, .rodata, pal/menu/character_select/character_select_ui]
+      - [0xE1B10, .rodata, pal/menu/splitscreen_select/race_splitscreen_select_ui]
+      - [0xE1BB0, .rodata, pal/menu/character_select/character_select_course_ui]
+      - [0xE1DD0, .rodata, pal/menu/course_select/course_select_ui]
+      - [0xE1ED0, .rodata, pal/menu/race_type_select/race_type_select_ui]
+      - [0xE1F60, .rodata, pal/menu/controller_pak/controller_pak_race_record_save_ui]
+      - [0xE1F90, .rodata, pal/menu/course_select/course_select_shop_ui]
+      - [0xE2050, .rodata, pal/menu/controller_pak/controller_pak_ui]
+      - [0xE2080, .rodata, pal/menu/main_menu/main_menu_title_ui]
+      - [0xE2090, .rodata, pal/ending/ending_credits_ui]
+      - [0xE20C0, .rodata, pal/race/effects/race_start_transition]
+      - [0xE20D0, .rodata, pal/demo/main_menu_demo_race_intro]
+      - [0xE20F0, .rodata, pal/demo/title_demo_race_intro]
+      - [0xE2100, .rodata, pal/menu/main_menu/main_menu_race_flow]
+      - [0xE2120, .rodata, pal/menu/main_menu/training_course_race_flow]
+      - [0xE21A0, .rodata, pal/menu/main_menu/main_menu_scene_model]
+      - [0xE21D0, .rodata, pal/race/scene/race_scene_setup]
+      - [0xE2220, .rodata, pal/menu/renderer/menu_screen_effects]
+      - [0xE2250, .rodata, pal/race/ui/race_ui_effects]
+      - [0xE2510, .rodata, pal/race/course/race_course_effects]
+      - [0xE2560, .rodata, pal/engine/viewport_manager]
+      - [0xE2580, .rodata, pal/engine/callback_task_scheduler]
+      - [0xE25E0, .rodata, pal/audio/sound_manager]
+      - [0xE2610, .rodata, pal/race/flow/race_flow]
+      - [0xE2730, .rodata, pal/race/motion/race_motion_animation_debug_viewer]
+      - [0xE2740, .rodata, pal/race/ui/race_hud]
+      - [0xE2880, .rodata, pal/race/course/race_surface_cues]
+      - [0xE28A0, .rodata, pal/race/player/race_player_collision]
+      - [0xE28F0, .rodata, pal/race/player/race_player_movement]
+      - [0xE2940, .rodata, pal/race/player/race_player_update]
+      - [0xE2A60, .rodata, pal/engine/system_runtime]
+      - [0xE2A90, .rodata, pal/audio/scheduler]
+      - [0xE2AA0, .rodata, pal/libmus/player]
+      - [0xE2B30, .rodata, ultra/gu/perspective]
+      - [0xE2B40, rodata, ultra/os/setintmask]
+      - [0xE2BC0, .rodata, pal/ultra/gu/sinf]
+      - [0xE2C10, .rodata, ultra/audio/synthesizer]
+      - [0xE2C20, rodata, ultra/os/exceptasm]
+      - [0xE2C70, .rodata, pal/ultra/libc/xprintf]
+      - [0xE2D70, .rodata, pal/ultra/gu/cosf]
+      - [0xE2DC0, .rodata, pal/ultra/io/devmgr]
+      - [0xE2DE0, rodata, ultra/gu/libm_vals]
+      - [0xE2DF0, .rodata, ultra/audio/drvrnew]
+      - [0xE2E10, .rodata, pal/ultra/audio/resample]
+      - [0xE2E50, .rodata, ultra/audio/env]
+      - [0xE2EB0, .rodata, ultra/libc/xldtob]
+      - [0xE2F10, .rodata, ultra/audio/reverb]
+      - [0xE2F40, rodata, rsp/aspMain]
+      - [0xE3200, rodata, rsp/f3dlx]
+      - { type: .bss, name: pal/menu/main_menu/controller_subsystem, vram: 0x800E2E00 }
+      - { type: .bss, name: pal/menu/main_menu/controller_main_menu_flow, vram: 0x800ECCF0 }
+      - { type: .bss, name: pal/menu/race_setup/race_setup_menu, vram: 0x8010B210 }
+      - { type: .bss, name: pal/menu/character_select/character_select_menu, vram: 0x8010B290 }
+      - { type: .bss, name: pal/menu/splitscreen_select/race_splitscreen_select_menu, vram: 0x8010B2B0 }
+      - { type: .bss, name: pal/menu/character_select/character_select_course_menu, vram: 0x8010B2C0 }
+      - { type: bss, name: menu/course_select/course_select_selection_state, vram: 0x8010B2E0 }
+      - { type: bss, name: menu/course_select/course_select_transition_state, vram: 0x8010B308 }
+      - { type: bss, name: menu/course_select/course_select_course_tables, vram: 0x8010B318 }
+      - { type: bss, name: menu/course_select/course_select_status, vram: 0x8010B358 }
+      - { type: .bss, name: pal/menu/race_type_select/race_type_select_menu, vram: 0x8010B390 }
+      - { type: .bss, name: pal/menu/controller_pak/controller_pak_race_record_save_flow, vram: 0x8010B3A0 }
+      - { type: .bss, name: pal/menu/course_select/course_select_menu, vram: 0x8010B3B0 }
+      - { type: .bss, name: pal/menu/controller_pak/controller_pak_continue_prompt_flow, vram: 0x8010B3C0 }
+      - { type: .bss, name: pal/menu/controller_pak/controller_pak_file_delete_flow, vram: 0x8010B3D0 }
+      - { type: .bss, name: pal/ending/ending_credits_flow, vram: 0x8010B5E0 }
+      - { type: .bss, name: pal/ending/ending_credits_tommy, vram: 0x8010B600 }
+      - { type: .bss, name: pal/ending/ending_credits_effects, vram: 0x8010B610 }
+      - { type: .bss, name: pal/demo/title_demo_race_intro, vram: 0x8010B620 }
+      - { type: .bss, name: pal/menu/main_menu/main_menu_race_flow, vram: 0x8010B630 }
+      - { type: .bss, name: pal/menu/main_menu/main_menu_scene_model, vram: 0x8010B640 }
+      - { type: .bss, name: pal/engine/relocatable_heap, vram: 0x801105C0 }
+      - { type: .bss, name: pal/engine/asset_manager, vram: 0x80110D60 }
+      - { type: .bss, name: pal/menu/renderer/menu_render_utils, vram: 0x80112570 }
+      - { type: .bss, name: pal/race/effects/race_visual_effects, vram: 0x80112610 }
+      - { type: .bss, name: pal/race/camera/race_camera, vram: 0x80112620 }
+      - { type: .bss, name: pal/engine/viewport_manager, vram: 0x801128F0 }
+      - { type: .bss, name: pal/engine/callback_task_scheduler, vram: 0x80112BB0 }
+      - { type: .bss, name: pal/audio/sound_manager, vram: 0x80121C90 }
+      - { type: .bss, name: pal/race/flow/race_flow, vram: 0x80121F80 }
+      - { type: .bss, name: pal/race/ui/race_hud, vram: 0x80121FB0 }
+      - { type: .bss, name: pal/race/motion/race_motion, vram: 0x80121FD0 }
+      - { type: .bss, name: pal/race/player/race_player_collision, vram: 0x80122190 }
+      - { type: .bss, name: pal/race/player/race_player_movement, vram: 0x801221B0 }
+      - { type: .bss, name: pal/race/player/race_player_input, vram: 0x801221C0 }
+      - { type: .bss, name: pal/engine/game_task_scheduler, vram: 0x801239F0 }
+      - { type: .bss, name: pal/engine/system_runtime, vram: 0x80123BF0 }
+      - { type: .bss, name: pal/audio/scheduler, vram: 0x80156A60 }
+      - { type: .bss, name: pal/libmus/player, vram: 0x8015AA70 }
+      - { type: .bss, name: pal/libmus/aud_thread, vram: 0x8015AAE0 }
+      - { type: .bss, name: ultra/os/seteventmesg, vram: 0x8015CDC0 }
+      - { type: .bss, name: pal/ultra/io/controller, vram: 0x8015CE40 }
+      - { type: .bss, name: ultra/io/motor, vram: 0x8015CED0 }
+      - { type: .bss, name: ultra/os/initialize, vram: 0x8015D110 }
+      - { type: .bss, name: ultra/io/pimgr, vram: 0x8015D120 }
+      - { type: .bss, name: ultra/io/vimgr, vram: 0x8015E2F0 }
+      - { type: .bss, name: ultra/io/sptask, vram: 0x8015F510 }
+      - { type: .bss, name: ultra/io/siacs, vram: 0x8015F550 }
+      - { type: .bss, name: pal/ultra/io/pfsisplug, vram: 0x8015F570 }
+      - { type: .bss, name: ultra/io/cartrominit, vram: 0x8015F5B0 }
+      - { type: .bss, name: ultra/io/leodiskinit, vram: 0x8015F630 }
+      - { type: .bss, name: ultra/io/piacs, vram: 0x8015F6B0 }
+      - { type: .bss, name: ultra/os/timerintr, vram: 0x8015F6D0 }
+      - { type: bss, name: ultra/os/exceptasm, vram: 0x8015F710 }
+      - { type: .bss, name: ultra/io/leointerrupt, vram: 0x8015F8C0 }
   - name: buffers
     type: code
     start: 0xE3A00
@@ -59,5 +462,259 @@ segments:
     bss_size: 0x29E740
     subsegments:
       - { type: bss, vram: 0x801608C0, name: buffers }
-  - [0xE3A00, bin, assets]
+  - { start: 0xE3A00, type: bin, name: BIG_SNOWMAN_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0xE3B60, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_1_DISPLAY_LIST, vram: 0x2000160, align: 1, subalign: 1 }
+  - { start: 0xE3E10, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_4_DISPLAY_LIST, vram: 0x2000410, align: 1, subalign: 1 }
+  - { start: 0xE3F68, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0xE4530, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_10_DISPLAY_LIST, vram: 0x2000B30, align: 1, subalign: 1 }
+  - { start: 0xE53C0, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_17_DISPLAY_LIST, vram: 0x20019C0, align: 1, subalign: 1 }
+  - { start: 0xE68D0, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_25_DISPLAY_LIST, vram: 0x2002ED0, align: 1, subalign: 1 }
+  - { start: 0xEC300, type: bin, name: BIG_SNOWMAN_COURSE_DISPLAY_LIST, vram: 0x2008900, align: 1, subalign: 1 }
+  - { start: 0xEC3E0, type: bin, name: BIG_SNOWMAN_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x20089E0, align: 1, subalign: 1 }
+  - { start: 0xEC750, type: bin, name: BIG_SNOWMAN_COURSE_SECONDARY_BACKDROP_DISPLAY_LIST, vram: 0x2008D50, align: 1, subalign: 1 }
+  - { start: 0xEC840, type: bin, name: BIG_SNOWMAN_COURSE_FINISH_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x2008E40, align: 1, subalign: 1 }
+  - { start: 0xECA20, type: bin, name: BIG_SNOWMAN_COURSE_FINISH_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x2009020, align: 1, subalign: 1 }
+  - { start: 0xECC00, type: bin, name: BIG_SNOWMAN_COURSE_SURFACE_1_RANK_MODEL_DISPLAY_LIST, vram: 0x2009200, align: 1, subalign: 1 }
+  - { start: 0xECDE0, type: bin, name: SUNSET_ROCK_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0xED348, type: bin, name: SUNSET_ROCK_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0xED910, type: bin, name: SUNSET_ROCK_COURSE_SCENERY_ENTRY_10_DISPLAY_LIST, vram: 0x2000B30, align: 1, subalign: 1 }
+  - { start: 0xEE130, type: bin, name: SUNSET_ROCK_COURSE_SCENERY_ENTRY_11_DISPLAY_LIST, vram: 0x2001350, align: 1, subalign: 1 }
+  - { start: 0xEE328, type: bin, name: SUNSET_ROCK_COURSE_THROWN_PICKUP_MODEL_DISPLAY_LIST, vram: 0x2001548, align: 1, subalign: 1 }
+  - { start: 0xEEAE0, type: bin, name: SUNSET_ROCK_COURSE_SCENERY_ENTRY_18_DISPLAY_LIST, vram: 0x2001D00, align: 1, subalign: 1 }
+  - { start: 0xEEE88, type: bin, name: SUNSET_ROCK_COURSE_PROP_MODEL_DISPLAY_LIST, vram: 0x20020A8, align: 1, subalign: 1 }
+  - { start: 0xF5C10, type: bin, name: SUNSET_ROCK_COURSE_DISPLAY_LIST, vram: 0x2008E30, align: 1, subalign: 1 }
+  - { start: 0xF5D60, type: bin, name: SUNSET_ROCK_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x2008F80, align: 1, subalign: 1 }
+  - { start: 0xF5F28, type: bin, name: SUNSET_ROCK_COURSE_TRIGGER_VOLUME_DISPLAY_LIST, vram: 0x2009148, align: 1, subalign: 1 }
+  - { start: 0xF5FC0, type: bin, name: SUNSET_ROCK_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x20091E0, align: 1, subalign: 1 }
+  - { start: 0xF61C8, type: bin, name: SUNSET_ROCK_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x20093E8, align: 1, subalign: 1 }
+  - { start: 0xF63D8, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_0_DISPLAY_LIST, vram: 0x20095F8, align: 1, subalign: 1 }
+  - { start: 0xF6488, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_1_DISPLAY_LIST, vram: 0x20096A8, align: 1, subalign: 1 }
+  - { start: 0xF64E0, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_0_DISPLAY_LIST, vram: 0x2009700, align: 1, subalign: 1 }
+  - { start: 0xF64F8, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_DISPLAY_LIST, vram: 0x2009718, align: 1, subalign: 1 }
+  - { start: 0xF6550, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_1_DISPLAY_LIST, vram: 0x2009770, align: 1, subalign: 1 }
+  - { start: 0xF65A0, type: bin, name: NIGHT_HIGHWAY_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0xF6B08, type: bin, name: NIGHT_HIGHWAY_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0xFEBC8, type: bin, name: NIGHT_HIGHWAY_COURSE_DISPLAY_LIST, vram: 0x2008628, align: 1, subalign: 1 }
+  - { start: 0xFED30, type: bin, name: NIGHT_HIGHWAY_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x2008790, align: 1, subalign: 1 }
+  - { start: 0xFF0E0, type: bin, name: NIGHT_HIGHWAY_COURSE_SCROLLING_TEXTURE_GEOMETRY_0_DISPLAY_LIST, vram: 0x2008B40, align: 1, subalign: 1 }
+  - { start: 0xFF128, type: bin, name: NIGHT_HIGHWAY_COURSE_SCROLLING_TEXTURE_GEOMETRY_1_DISPLAY_LIST, vram: 0x2008B88, align: 1, subalign: 1 }
+  - { start: 0xFF170, type: bin, name: NIGHT_HIGHWAY_COURSE_SCROLLING_TEXTURE_GEOMETRY_2_DISPLAY_LIST, vram: 0x2008BD0, align: 1, subalign: 1 }
+  - { start: 0xFF1B8, type: bin, name: NIGHT_HIGHWAY_COURSE_SCROLLING_TEXTURE_DISPLAY_LIST, vram: 0x2008C18, align: 1, subalign: 1 }
+  - { start: 0xFF1E0, type: bin, name: GRASS_VALLEY_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0xFF748, type: bin, name: GRASS_VALLEY_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0x10A5E0, type: bin, name: GRASS_VALLEY_COURSE_DISPLAY_LIST, vram: 0x200B400, align: 1, subalign: 1 }
+  - { start: 0x10A6C0, type: bin, name: GRASS_VALLEY_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x200B4E0, align: 1, subalign: 1 }
+  - { start: 0x10A8D0, type: bin, name: GRASS_VALLEY_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x200B6F0, align: 1, subalign: 1 }
+  - { start: 0x10AA60, type: bin, name: GRASS_VALLEY_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x200B880, align: 1, subalign: 1 }
+  - { start: 0x10AEF0, type: bin, name: DIZZY_LAND_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x10B458, type: bin, name: DIZZY_LAND_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0x10C240, type: bin, name: DIZZY_LAND_COURSE_SCENERY_ENTRY_11_DISPLAY_LIST, vram: 0x2001350, align: 1, subalign: 1 }
+  - { start: 0x10CBF0, type: bin, name: DIZZY_LAND_COURSE_SCENERY_ENTRY_18_DISPLAY_LIST, vram: 0x2001D00, align: 1, subalign: 1 }
+  - { start: 0x116C38, type: bin, name: DIZZY_LAND_COURSE_DISPLAY_LIST, vram: 0x200BD48, align: 1, subalign: 1 }
+  - { start: 0x116E30, type: bin, name: DIZZY_LAND_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x200BF40, align: 1, subalign: 1 }
+  - { start: 0x1170B8, type: bin, name: DIZZY_LAND_CAROUSEL_CANOPY_DISPLAY_LIST, vram: 0x200C1C8, align: 1, subalign: 1 }
+  - { start: 0x117590, type: bin, name: DIZZY_LAND_CAROUSEL_HORSES_NEGATIVE_SINE_DISPLAY_LIST, vram: 0x200C6A0, align: 1, subalign: 1 }
+  - { start: 0x1176C8, type: bin, name: DIZZY_LAND_CAROUSEL_HORSES_POSITIVE_SINE_DISPLAY_LIST, vram: 0x200C7D8, align: 1, subalign: 1 }
+  - { start: 0x117800, type: bin, name: DIZZY_LAND_TEACUP_BUMPER_DISPLAY_LIST, vram: 0x200C910, align: 1, subalign: 1 }
+  - { start: 0x117B10, type: bin, name: DIZZY_LAND_FERRIS_WHEEL_DISPLAY_LIST, vram: 0x200CC20, align: 1, subalign: 1 }
+  - { start: 0x117D38, type: bin, name: DIZZY_LAND_FERRIS_WHEEL_SUPPORT_DISPLAY_LIST, vram: 0x200CE48, align: 1, subalign: 1 }
+  - { start: 0x117EA0, type: bin, name: DIZZY_LAND_SPINNING_CABIN_RIDE_CANOPY_DISPLAY_LIST, vram: 0x200CFB0, align: 1, subalign: 1 }
+  - { start: 0x118298, type: bin, name: DIZZY_LAND_SPINNING_CABIN_RIDE_POLE_DISPLAY_LIST, vram: 0x200D3A8, align: 1, subalign: 1 }
+  - { start: 0x118338, type: bin, name: DIZZY_LAND_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x200D448, align: 1, subalign: 1 }
+  - { start: 0x1184D0, type: bin, name: DIZZY_LAND_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x200D5E0, align: 1, subalign: 1 }
+  - { start: 0x118680, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_DISPLAY_LIST, vram: 0x200D790, align: 1, subalign: 1 }
+  - { start: 0x1186F0, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_0_DISPLAY_LIST, vram: 0x200D800, align: 1, subalign: 1 }
+  - { start: 0x118700, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_0_DISPLAY_LIST, vram: 0x200D810, align: 1, subalign: 1 }
+  - { start: 0x118768, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_1_DISPLAY_LIST, vram: 0x200D878, align: 1, subalign: 1 }
+  - { start: 0x1187D0, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_2_DISPLAY_LIST, vram: 0x200D8E0, align: 1, subalign: 1 }
+  - { start: 0x118828, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_3_DISPLAY_LIST, vram: 0x200D938, align: 1, subalign: 1 }
+  - { start: 0x118910, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_4_DISPLAY_LIST, vram: 0x200DA20, align: 1, subalign: 1 }
+  - { start: 0x118A48, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_DISPLAY_LIST, vram: 0x200DB58, align: 1, subalign: 1 }
+  - { start: 0x118AB0, type: bin, name: QUICKSAND_VALLEY_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x119018, type: bin, name: QUICKSAND_VALLEY_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0x124B10, type: bin, name: QUICKSAND_VALLEY_COURSE_DISPLAY_LIST, vram: 0x200C060, align: 1, subalign: 1 }
+  - { start: 0x124CE8, type: bin, name: QUICKSAND_VALLEY_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x200C238, align: 1, subalign: 1 }
+  - { start: 0x124ED8, type: bin, name: QUICKSAND_VALLEY_COURSE_AUXILIARY_DISPLAY_LISTS_A, vram: 0x200C428, align: 1, subalign: 1 }
+  - { start: 0x125050, type: bin, name: QUICKSAND_VALLEY_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x200C5A0, align: 1, subalign: 1 }
+  - { start: 0x125210, type: bin, name: QUICKSAND_VALLEY_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x200C760, align: 1, subalign: 1 }
+  - { start: 0x125258, type: bin, name: QUICKSAND_VALLEY_COURSE_SECONDARY_BACKDROP_DISPLAY_LIST, vram: 0x200C7A8, align: 1, subalign: 1 }
+  - { start: 0x1252B8, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_0_DISPLAY_LIST, vram: 0x200C808, align: 1, subalign: 1 }
+  - { start: 0x125400, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_1_DISPLAY_LIST, vram: 0x200C950, align: 1, subalign: 1 }
+  - { start: 0x125468, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_2_DISPLAY_LIST, vram: 0x200C9B8, align: 1, subalign: 1 }
+  - { start: 0x125528, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_3_DISPLAY_LIST, vram: 0x200CA78, align: 1, subalign: 1 }
+  - { start: 0x125598, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_4_DISPLAY_LIST, vram: 0x200CAE8, align: 1, subalign: 1 }
+  - { start: 0x125710, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_5_DISPLAY_LIST, vram: 0x200CC60, align: 1, subalign: 1 }
+  - { start: 0x1259C8, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_6_DISPLAY_LIST, vram: 0x200CF18, align: 1, subalign: 1 }
+  - { start: 0x125A98, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_7_DISPLAY_LIST, vram: 0x200CFE8, align: 1, subalign: 1 }
+  - { start: 0x125D38, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_8_DISPLAY_LIST, vram: 0x200D288, align: 1, subalign: 1 }
+  - { start: 0x125E00, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_DISPLAY_LIST, vram: 0x200D350, align: 1, subalign: 1 }
+  - { start: 0x125E88, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_0_DISPLAY_LIST, vram: 0x200D3D8, align: 1, subalign: 1 }
+  - { start: 0x125F10, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_1_DISPLAY_LIST, vram: 0x200D460, align: 1, subalign: 1 }
+  - { start: 0x126080, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_1_DISPLAY_LIST, vram: 0x200D5D0, align: 1, subalign: 1 }
+  - { start: 0x1260D0, type: bin, name: SILVER_MOUNTAIN_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x126638, type: bin, name: SILVER_MOUNTAIN_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0x131888, type: bin, name: SILVER_MOUNTAIN_COURSE_DISPLAY_LIST, vram: 0x200B7B8, align: 1, subalign: 1 }
+  - { start: 0x131998, type: bin, name: SILVER_MOUNTAIN_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x200B8C8, align: 1, subalign: 1 }
+  - { start: 0x131BA8, type: bin, name: SILVER_MOUNTAIN_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x200BAD8, align: 1, subalign: 1 }
+  - { start: 0x131D38, type: bin, name: SILVER_MOUNTAIN_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x200BC68, align: 1, subalign: 1 }
+  - { start: 0x131ED0, type: bin, name: ANIMAL_LAND_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x133220, type: bin, name: ANIMAL_LAND_COURSE_SCENERY_ENTRY_11_DISPLAY_LIST, vram: 0x2001350, align: 1, subalign: 1 }
+  - { start: 0x138300, type: bin, name: ANIMAL_LAND_COURSE_DISPLAY_LIST, vram: 0x2006430, align: 1, subalign: 1 }
+  - { start: 0x138418, type: bin, name: ANIMAL_LAND_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x2006548, align: 1, subalign: 1 }
+  - { start: 0x138728, type: bin, name: ANIMAL_LAND_COURSE_SCROLLING_TEXTURE_GEOMETRY_0_DISPLAY_LIST, vram: 0x2006858, align: 1, subalign: 1 }
+  - { start: 0x1387D0, type: bin, name: ANIMAL_LAND_COURSE_SCROLLING_TEXTURE_GEOMETRY_1_DISPLAY_LIST, vram: 0x2006900, align: 1, subalign: 1 }
+  - { start: 0x138840, type: bin, name: ANIMAL_LAND_COURSE_SCROLLING_TEXTURE_DISPLAY_LIST, vram: 0x2006970, align: 1, subalign: 1 }
+  - { start: 0x138858, type: bin, name: ANIMAL_LAND_COURSE_TRIGGER_VOLUME_DISPLAY_LIST, vram: 0x2006988, align: 1, subalign: 1 }
+  - { start: 0x1388F0, type: bin, name: NINJA_LAND_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x138E58, type: bin, name: NINJA_LAND_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0x13F0A0, type: bin, name: NINJA_LAND_COURSE_DISPLAY_LIST, vram: 0x20067B0, align: 1, subalign: 1 }
+  - { start: 0x13F170, type: bin, name: NINJA_LAND_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x2006880, align: 1, subalign: 1 }
+  - { start: 0x13F490, type: bin, name: NINJA_LAND_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x2006BA0, align: 1, subalign: 1 }
+  - { start: 0x13F640, type: bin, name: NINJA_LAND_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x2006D50, align: 1, subalign: 1 }
+  - { start: 0x13F7F0, type: bin, name: ROOKIE_MOUNTAIN_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x13FD58, type: bin, name: ROOKIE_MOUNTAIN_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  - { start: 0x140320, type: bin, name: ROOKIE_MOUNTAIN_COURSE_SCENERY_ENTRY_10_DISPLAY_LIST, vram: 0x2000B30, align: 1, subalign: 1 }
+  - { start: 0x144FC8, type: bin, name: ROOKIE_MOUNTAIN_COURSE_DISPLAY_LIST, vram: 0x20057D8, align: 1, subalign: 1 }
+  - { start: 0x145098, type: bin, name: ROOKIE_MOUNTAIN_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x20058A8, align: 1, subalign: 1 }
+  - { start: 0x145398, type: bin, name: ROOKIE_MOUNTAIN_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x2005BA8, align: 1, subalign: 1 }
+  - { start: 0x1455A8, type: bin, name: ROOKIE_MOUNTAIN_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x2005DB8, align: 1, subalign: 1 }
+  - { start: 0x1457C0, type: bin, name: _145380, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x146BF0, type: bin, name: _1467B0, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x147D50, type: bin, name: SHARED_RACE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  - { start: 0x148660, type: bin, name: _148220, vram: 0x2000910, align: 1, subalign: 1 }
+  - { start: 0x148880, type: bin, name: _148440, vram: 0x2000B30, align: 1, subalign: 1 }
+  - { start: 0x1493C8, type: bin, name: _148F88, vram: 0x2001678, align: 1, subalign: 1 }
+  - { start: 0x149480, type: bin, name: _149040, vram: 0x2001730, align: 1, subalign: 1 }
+  - { start: 0x149560, type: bin, name: _149120, vram: 0x2001810, align: 1, subalign: 1 }
+  - { start: 0x149638, type: bin, name: _1491F8, vram: 0x20018E8, align: 1, subalign: 1 }
+  - { start: 0x149710, type: bin, name: _ADDR_20019C0, vram: 0x20019C0, align: 1, subalign: 1 }
+  - { start: 0x149A50, type: bin, name: _149610, vram: 0x2001D00, align: 1, subalign: 1 }
+  - { start: 0x149DF8, type: bin, name: _1499B8, vram: 0x20020A8, align: 1, subalign: 1 }
+  - { start: 0x14A1E0, type: bin, name: _ADDR_2002490, vram: 0x2002490, align: 1, subalign: 1 }
+  - { start: 0x14A3B0, type: bin, name: PAN_DISPLAY_LIST, vram: 0x2002660, align: 1, subalign: 1 }
+  - { start: 0x14A640, type: bin, name: _14A200, vram: 0x20028F0, align: 1, subalign: 1 }
+  - { start: 0x14AF68, type: bin, name: _14AB28, vram: 0x2003218, align: 1, subalign: 1 }
+  - { start: 0x14B288, type: bin, name: _ADDR_2003538, vram: 0x2003538, align: 1, subalign: 1 }
+  - { start: 0x14B348, type: bin, name: _ADDR_20035F8, vram: 0x20035F8, align: 1, subalign: 1 }
+  - { start: 0x14B5C0, type: bin, name: _ADDR_2003870, vram: 0x2003870, align: 1, subalign: 1 }
+  - { start: 0x14B788, type: bin, name: SHARED_RACE_GRAPHICS_SUFFIX, vram: 0x2003A38, align: 1, subalign: 1 }
+  - { start: 0x14B890, type: bin, name: SNOWBOARD_MODELS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1506E0, type: bin, name: SLASH_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x152D70, type: bin, name: WENDY_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x155E60, type: bin, name: JAM_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1591D0, type: bin, name: LINDA_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x15CB90, type: bin, name: TOMMY_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1607A0, type: bin, name: NINJA_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x163850, type: bin, name: BIG_SNOWMAN_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1718C0, type: bin, name: SUNSET_ROCK_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x17D660, type: bin, name: NIGHT_HIGHWAY_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x186D50, type: bin, name: GRASS_VALLEY_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1978D0, type: bin, name: DIZZY_LAND_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1A5A60, type: bin, name: QUICKSAND_VALLEY_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1B35A0, type: bin, name: SILVER_MOUNTAIN_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1C28F0, type: bin, name: ANIMAL_LAND_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1C9A70, type: bin, name: NINJA_LAND_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1D34B0, type: bin, name: ROOKIE_MOUNTAIN_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1D86F0, type: bin, name: SHARED_RACE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1DD310, type: bin, name: _1DCED0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1DE7A0, type: bin, name: _1DE360, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1E13B0, type: bin, name: _1E0F70, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1E1E00, type: bin, name: SLASH_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1E27C0, type: bin, name: WENDY_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1E3220, type: bin, name: JAM_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1E4420, type: bin, name: LINDA_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1E4EF0, type: bin, name: TOMMY_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1E6CE0, type: bin, name: NINJA_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1E7920, type: bin, name: RACE_EFFECT_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1EC530, type: bin, name: BIG_SNOWMAN_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1EC8E0, type: bin, name: SUNSET_ROCK_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1ECC50, type: bin, name: NIGHT_HIGHWAY_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1ED140, type: bin, name: GRASS_VALLEY_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1EDD50, type: bin, name: DIZZY_LAND_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1EE0C0, type: bin, name: QUICKSAND_VALLEY_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1EE4A0, type: bin, name: SILVER_MOUNTAIN_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1EF2E0, type: bin, name: NINJA_LAND_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1EF610, type: bin, name: ROOKIE_MOUNTAIN_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1EF970, type: bin, name: SNOWBOARD_TEXTURES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1F1ED0, type: bin, name: _1F1A90, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1F2660, type: bin, name: SLASH_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1F8160, type: bin, name: WENDY_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x1FECA0, type: bin, name: JAM_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x2048F0, type: bin, name: LINDA_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x20AD80, type: bin, name: TOMMY_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x2118B0, type: bin, name: NINJA_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x216020, type: bin, name: _215BE0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x21DE10, type: bin, name: BIG_SNOWMAN_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x222940, type: bin, name: SUNSET_ROCK_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x2278E0, type: bin, name: NIGHT_HIGHWAY_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x22B290, type: bin, name: GRASS_VALLEY_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x230D20, type: bin, name: DIZZY_LAND_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x234E20, type: bin, name: QUICKSAND_VALLEY_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x23AC10, type: bin, name: SILVER_MOUNTAIN_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x23EE10, type: bin, name: ANIMAL_LAND_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x240100, type: bin, name: NINJA_LAND_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x2415A0, type: bin, name: ROOKIE_MOUNTAIN_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x242C10, type: bin, name: _2427D0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x2436B0, type: bin, name: RACE_ITEM_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x245EC0, type: bin, name: SHARED_UI_SPRITES, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x24CD20, type: bin, name: _24C8E0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x24E020, type: bin, name: MAIN_MENU_DEMO_ROOKIE_MOUNTAIN_REPLAY, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x2506A0, type: bin, name: MAIN_MENU_DEMO_BIG_SNOWMAN_REPLAY, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x252630, type: bin, name: MAIN_MENU_DEMO_SUNSET_ROCK_REPLAY, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x2547C0, type: bin, name: MAIN_MENU_DEMO_ANIMAL_LAND_REPLAY, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x256860, type: bin, name: MAIN_MENU_DEMO_GRASS_VALLEY_REPLAY, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x2590C0, type: bin, name: _258C80, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x25B850, type: bin, name: _25B410, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x25E3C0, type: bin, name: _25DF80, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x260E70, type: bin, name: _260A30, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x263960, type: bin, name: _263520, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x266170, type: bin, name: _265D30, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x268D00, type: bin, name: _2688C0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x26B610, type: bin, name: _26B1D0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x26E2A0, type: bin, name: _26DE60, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x270B70, type: bin, name: _270730, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x273720, type: bin, name: _2732E0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x275ED0, type: bin, name: SOUND_POINTER_BANK, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x27E6D0, type: bin, name: _27E290, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x369440, type: bin, name: _369000, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x542190, type: bin, name: _541D50, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x546AB0, type: bin, name: _5457B0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x547C40, type: bin, name: _546940, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5481E0, type: bin, name: _546EE0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x549AA0, type: bin, name: _5487A0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x54A950, type: bin, name: _549650, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x54ADA0, type: bin, name: _549AA0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x54B1F0, type: bin, name: _549EF0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x54C2E0, type: bin, name: _54AFE0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x554F90, type: bin, name: _552640, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x55E970, type: bin, name: _55C020, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x566870, type: bin, name: _563F20, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x56F940, type: bin, name: _56CFF0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x578100, type: bin, name: _5757B0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x580CA0, type: bin, name: _57E350, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x587EC0, type: bin, name: _585570, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x592000, type: bin, name: _58F6B0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x596660, type: bin, name: MENU_FONT_WIDE, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x59B3C0, type: bin, name: MENU_FONT_NARROW, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x59D3F0, type: bin, name: _59AAA0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5A0930, type: bin, name: MENU_LOGO_BACKGROUND, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5A1140, type: bin, name: _59E7F0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5A4820, type: bin, name: _5A1ED0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5C7C70, type: bin, name: _5C5320, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5CE3D0, type: bin, name: _5CBA80, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5CF690, type: bin, name: _5CCD40, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5D6BD0, type: bin, name: _5D4280, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5DD880, type: bin, name: _5DAF30, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5DE320, type: bin, name: _5DB9D0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5DF530, type: bin, name: _5DCBE0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5E2720, type: bin, name: _5DFDD0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5E2C20, type: bin, name: _5E0350, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5E38F0, type: bin, name: _5E0E40, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5E5190, type: bin, name: _5E26E0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x5E5F50, type: bin, name: _5E34A0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x60B010, type: bin, name: _608560, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x60C550, type: bin, name: _609AA0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x611760, type: bin, name: _60ECB0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x611C50, type: bin, name: _60F1A0, vram: 0, align: 1, subalign: 1 }
+  - { start: 0x612440, type: bin, name: _60F990, vram: 0, align: 1, subalign: 1 }
   - [0x800000]

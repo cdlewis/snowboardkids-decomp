@@ -13,6 +13,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import struct
@@ -52,7 +53,9 @@ def code_layout(config):
 
 
 def read_region(root, version):
-    suffix = '.jp' if version == 'jp' else ''
+    if version not in ('us', 'jp', 'pal'):
+        raise ValueError('version must be us, jp or pal')
+    suffix = f'.{version}' if version != 'us' else ''
     config = yaml.safe_load((root / f'snowboardkids{suffix}.yaml').read_text())
     rom = (root / config['options']['target_path']).read_bytes()
     expected = config['sha1']
@@ -94,6 +97,39 @@ def read_region(root, version):
                 if old is None or name < old.name:
                     functions[offset] = f
                 break
+    # IDO omits some static helper names from its ELF symbol table. Splat's
+    # disassembly retains their boundaries, so include those non-overlapping
+    # functions rather than silently excluding them from regional comparisons.
+    asm_root = root / config['options'].get('asm_path', 'asm')
+    for directory in ('matchings', 'nonmatchings'):
+        for path in (asm_root / directory).rglob('*.s'):
+            text = path.read_text()
+            marker = re.search(r'^nonmatching (\w+), (0x[0-9A-Fa-f]+)', text, re.MULTILINE)
+            if marker is None:
+                continue
+            label = re.search(r'^glabel ' + re.escape(marker[1]) + r'\s*$', text, re.MULTILINE)
+            if label is None:
+                continue
+            instructions = re.findall(
+                r'/\* ([0-9A-Fa-f]+) ([0-9A-Fa-f]+) ([0-9A-Fa-f]{8}) \*/',
+                text[label.end():].split('endlabel ' + marker[1], 1)[0],
+            )
+            if not instructions:
+                continue
+            offset, address = int(instructions[0][0], 16), int(instructions[0][1], 16)
+            size = int(marker[2], 16)
+            if size < 8 or len(instructions) * 4 != size:
+                continue
+            if any(f.rom < offset + size and offset < f.rom + f.size for f in functions.values()):
+                continue
+            body = bytes.fromhex(''.join(i[2] for i in instructions))
+            if body != rom[offset:offset + size]:
+                continue
+            for start, end, file, delta in ranges:
+                if start <= offset and offset + size <= end and address == offset + delta:
+                    implementation = 'asm' if address in nonmatching else kinds[start]
+                    functions[offset] = Function(marker[1], offset, address, size, file, body, implementation)
+                    break
     result = sorted(functions.values(), key=lambda f: f.rom)
     for left, right in zip(result, result[1:]):
         if left.rom + left.size > right.rom:
@@ -104,7 +140,7 @@ def read_region(root, version):
     for s in config['segments']:
         if isinstance(s, dict) and s.get('type') == 'code':
             end = next((x['vram'] for x in s['subsegments'] if isinstance(x, dict)
-                        and x.get('type') == 'bss'), None)
+                        and x.get('type') in ('bss', '.bss')), None)
             if end is not None:
                 ram.append((s['vram'], end + s.get('bss_size', 0)))
     return result, ranges, ram, expected
@@ -213,16 +249,36 @@ def normalized(body, vram, ram):
     return tuple(output), refs
 
 
-def match_functions(us, jp, us_ram, jp_ram):
-    us_norm = [normalized(f.body, f.vram, us_ram) for f in us]
-    jp_norm = [normalized(f.body, f.vram, jp_ram) for f in jp]
+def function_body(function):
+    """Exclude alignment NOPs following the final return and its delay slot."""
+    words = struct.unpack(f'>{len(function.body)//4}I', function.body)
+    for i in range(len(words) - 2, -1, -1):
+        if words[i] != 0x03E00008 or any(words[i + 2:]):
+            continue
+        end = i + 2
+        # Padding reached by a branch remains part of the executable function.
+        for pc, word in enumerate(words[:end]):
+            op = word >> 26
+            branch = op in (1, 4, 5, 6, 7, 20, 21, 22, 23) or (op == 17 and (word >> 21) & 31 == 8)
+            target = pc + 1 + signed16(word & 0xFFFF)
+            if branch and end <= target < len(words):
+                return function.body
+        return function.body[:end * 4]
+    return function.body
+
+
+def match_functions(us, jp, us_ram, jp_ram, *, allow_padding=False):
+    us_bodies = [function_body(f) if allow_padding else f.body for f in us]
+    jp_bodies = [function_body(f) if allow_padding else f.body for f in jp]
+    us_norm = [normalized(body, f.vram, us_ram) for body, f in zip(us_bodies, us)]
+    jp_norm = [normalized(body, f.vram, jp_ram) for body, f in zip(jp_bodies, jp)]
     exact_index, norm_index = defaultdict(list), defaultdict(list)
     for j, f in enumerate(jp):
-        exact_index[f.body].append(j)
+        exact_index[jp_bodies[j]].append(j)
         norm_index[jp_norm[j][0]].append(j)
     candidates, methods = {}, {}
     for i, f in enumerate(us):
-        exact = exact_index.get(f.body, [])
+        exact = exact_index.get(us_bodies[i], [])
         candidates[i] = list(exact or norm_index.get(us_norm[i][0], []))
         methods[i] = 'exact' if exact else 'address-normalized'
     accepted = {}

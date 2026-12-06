@@ -79,7 +79,7 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ char pad[0x18];
-#if defined(VERSION_JP)
+#if defined(VERSION_JP) || defined(VERSION_PAL)
     /* 0x18 */ Vec2s positions[4];
     /* 0x28 */ s16 cursorScale;
     /* 0x2A */ u16 cursorTimer;
