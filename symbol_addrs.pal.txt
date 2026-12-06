@@ -2483,3 +2483,11 @@ gCharacterSelectViewportAspectRatio = 0x800E0DB0; // force_not_migration:true
 gControllerPakContinuePromptViewportAspectRatio = 0x800E0E70; // force_not_migration:true
 
 gSoundPlayerNoChannelMessage = 0x800E1EA0; // force_not_migration:true
+initMainMenuSceneModelRenderer = 0x800423A4; // rom:0x42FA4 size:0x8 type:func
+initMainMenuSceneModelRenderer_pad = 0x800423AC; // rom:0x42FAC size:0x8 type:func
+noopRaceCameraUpdate = 0x8006E0F4; // rom:0x6ECF4 size:0x8 type:func
+unusedRaceCameraNoop1 = 0x8006E0FC; // rom:0x6ECFC size:0x8 type:func
+noopRaceCameraDebugUpdate = 0x8006EAA4; // rom:0x6F6A4 size:0x8 type:func
+unusedRaceCameraNoop2 = 0x8006EAAC; // rom:0x6F6AC size:0x8 type:func
+noopRaceCameraReplayUpdate = 0x8006F6EC; // rom:0x702EC size:0x8 type:func
+unusedRaceCameraNoop3 = 0x8006F6F4; // rom:0x702F4 size:0x8 type:func

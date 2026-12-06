@@ -773,9 +773,11 @@ void updateMainMenuSceneModelTransforms(MainMenuSceneModel *model) {
     }
 }
 
-// clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/menu/main_menu/main_menu_scene_model/func_800423A4.s")
-// clang-format on
+void initMainMenuSceneModelRenderer(void) {
+}
+
+void initMainMenuSceneModelRenderer_pad(void) {
+}
 
 // clang-format off
 // clang-format off

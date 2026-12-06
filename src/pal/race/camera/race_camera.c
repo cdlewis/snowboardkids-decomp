@@ -404,9 +404,11 @@ void updateRaceCameraAlternateLookAtTransform(void) {
     packFixedTransformMatrix(&resultTransform, &gCurrentRaceCamera->packedTransform);
 }
 
-// clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/camera/race_camera/func_8006E0F4.s")
-// clang-format on
+void noopRaceCameraUpdate(void) {
+}
+
+void unusedRaceCameraNoop1(void) {
+}
 
 // clang-format off
 void initRaceCameraFollowPlayer(void) {
@@ -563,9 +565,11 @@ void updateRaceCameraFollowPlayer(void) {
 }
 // clang-format on
 
-// clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/camera/race_camera/func_8006EAA4.s")
-// clang-format on
+void noopRaceCameraDebugUpdate(void) {
+}
+
+void unusedRaceCameraNoop2(void) {
+}
 
 void initRaceCameraCourseStart(void) {
     gCurrentRaceCamera->update = updateRaceCameraCourseStart;
@@ -788,9 +792,11 @@ void updateRaceCameraFinishOrbit(void) {
 }
 // clang-format on
 
-// clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/camera/race_camera/func_8006F6EC.s")
-// clang-format on
+void noopRaceCameraReplayUpdate(void) {
+}
+
+void unusedRaceCameraNoop3(void) {
+}
 
 void initRaceCameraReplayPosition(void) {
     gCurrentRaceCamera->pos.x = gRaceCameraReplayStartX;
