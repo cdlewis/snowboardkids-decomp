@@ -28,7 +28,7 @@
 #include "game/menu/main_menu/controller_subsystem.h"
 #include "game/menu/race_setup/race_setup_menu.h"
 
-#define CONTROLLER_PAK_GAME_CODE 'NSKE'
+#define CONTROLLER_PAK_GAME_CODE 'NSKP'
 
 #define CONTROLLER_PAK_SAVE_FIELD_OFFSET(field) ((u32) & (((GameSaveData *)0)->field))
 #define CONTROLLER_PAK_RECORD_AT(cursor, field) \
@@ -253,7 +253,7 @@ void requestControllerPakSaveStatus(u16 controllerIndex) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/menu/main_menu/controller_main_menu_flow/func_80000E00.s")
+#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/menu/main_menu/controller_main_menu_flow/checkControllerPakSaveStatus.s")
 // clang-format on
 
 void requestControllerPakSaveRead(u16 controllerIndex) {
@@ -270,7 +270,93 @@ void requestControllerPakSaveRead(u16 controllerIndex) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/menu/main_menu/controller_main_menu_flow/func_8000105C.s")
+void readControllerPakSave(u16 controllerIndex) {
+    u8 *cursor;
+    s32 offset;
+    s32 readStatus;
+    u16 checksumFailed;
+    GameSaveData *save;
+    s32 checksum;
+
+    checksumFailed = 0;
+    osPfsInitPak(&gControllerEventQueue, &gControllerPakHandles[controllerIndex], controllerIndex);
+
+    gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
+    gControllerPakSaveFileIdentity.companyCode = '01';
+
+    offset = 0;
+    while (1) {
+        gControllerPakSaveFileIdentity.extName[offset] = gControllerPakSaveExtNameBytes[offset];
+        offset++;
+        if (!(&gControllerPakSaveExtNameBytes[offset] < gControllerPakSaveExtNameBytesEnd)) {
+            break;
+        }
+    }
+
+    offset = 0;
+    while (1) {
+        gControllerPakSaveFileIdentity.gameName[offset] = gControllerPakSaveGameNameBytes[offset];
+        offset++;
+        if (!(&gControllerPakSaveGameNameBytes[offset] < gControllerPakSaveExtNameBytes)) {
+            break;
+        }
+    }
+
+    osPfsFindFile(
+        &gControllerPakHandles[controllerIndex],
+        gControllerPakSaveFileIdentity.companyCode,
+        gControllerPakSaveFileIdentity.gameCode,
+        gControllerPakSaveFileIdentity.gameName,
+        gControllerPakSaveFileIdentity.extName,
+        &gControllerPakFileNos[controllerIndex]
+    );
+
+    save = &gGameSaveDataBuffer[controllerIndex];
+    readStatus = osPfsReadWriteFile(
+        &gControllerPakHandles[controllerIndex],
+        gControllerPakFileNos[controllerIndex],
+        0,
+        0,
+        CONTROLLER_PAK_SAVE_READ_SIZE,
+        (u8 *)save
+    );
+
+    if (readStatus == 0) {
+        checksum = 0;
+        cursor = (u8 *)save->highScores;
+        offset = CONTROLLER_PAK_CHECKSUM_START_OFFSET;
+        for (; offset != CONTROLLER_PAK_SAVE_READ_SIZE;) {
+            checksum += *cursor++;
+            offset++;
+            }
+
+        if (checksum != save->checksum) {
+            checksumFailed = 1;
+        }
+
+        cursor = &gControllerPakRetryCounts[controllerIndex];
+        if (checksumFailed == 0) {
+            if (validateControllerPakSave(controllerIndex) == 0) {
+                gControllerPakRetryCounts[controllerIndex] = 0;
+            }
+            cursor = &gControllerPakRetryCounts[controllerIndex];
+        } else {
+            (*cursor)++;
+        }
+    } else {
+        goto read_failed;
+    read_failed:
+        cursor = &gControllerPakRetryCounts[controllerIndex];
+        (*cursor)++;
+    }
+
+    if ((readStatus != 0) || (*cursor != 0)) {
+        if (*cursor != CONTROLLER_PAK_MAX_READ_RETRIES) {
+            return;
+        }
+    }
+    gControllerPakOperationCounts[controllerIndex]++;
+}
 // clang-format on
 
 void requestControllerPakSaveWrite(u16 controllerIndex) {
@@ -287,7 +373,76 @@ void requestControllerPakSaveWrite(u16 controllerIndex) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/menu/main_menu/controller_main_menu_flow/func_80001318.s")
+void writeControllerPakSave(u16 controllerIndex) {
+    s32 *fileNo;
+    GameSaveData *save;
+    u8 *src;
+    s32 i;
+    s32 checksum;
+    OSPfs *handle;
+    OSPfs *volatile pfs;
+
+    handle = &gControllerPakHandles[controllerIndex];
+    gControllerPakSaveFileIdentity.size = CONTROLLER_PAK_SAVE_NOTE_SIZE;
+    gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
+    gControllerPakSaveFileIdentity.companyCode = '01';
+
+    i = 0;
+    while (1) {
+        gControllerPakSaveFileIdentity.extName[i] = gControllerPakSaveExtNameBytes[i];
+        i++;
+        if (!(&gControllerPakSaveExtNameBytes[i] < gControllerPakSaveExtNameBytesEnd)) {
+            break;
+        }
+    }
+
+    i = 0;
+    while (1) {
+        gControllerPakSaveFileIdentity.gameName[i] = gControllerPakSaveGameNameBytes[i];
+        i++;
+        if (!(&gControllerPakSaveGameNameBytes[i] < gControllerPakSaveExtNameBytes)) {
+            break;
+        }
+    }
+
+    fileNo = &gControllerPakFileNos[controllerIndex];
+    osPfsInitPak(&gControllerEventQueue, (pfs = handle), controllerIndex);
+
+    if (osPfsFindFile(
+            pfs,
+            gControllerPakSaveFileIdentity.companyCode,
+            gControllerPakSaveFileIdentity.gameCode,
+            gControllerPakSaveFileIdentity.gameName,
+            gControllerPakSaveFileIdentity.extName,
+            fileNo
+        ) == 5) {
+        osPfsAllocateFile(
+            pfs,
+            gControllerPakSaveFileIdentity.companyCode,
+            gControllerPakSaveFileIdentity.gameCode,
+            gControllerPakSaveFileIdentity.gameName,
+            gControllerPakSaveFileIdentity.extName,
+            0x7900,
+            fileNo
+        );
+    }
+
+    save = &gGameSaveDataBuffer[controllerIndex];
+    checksum = 0;
+    src = (u8 *)save->highScores;
+    i = 4;
+    for (; i != 0x78E0;) {
+        checksum += *src++;
+        i++;
+        }
+    gGameSaveDataBuffer[controllerIndex].checksum = checksum;
+
+    if (osPfsReadWriteFile(pfs, *fileNo, 1, 0, 0x78E0, (u8 *)save) == 0) {
+        gControllerPakRetryCounts[controllerIndex] = 0;
+    } else {
+        gControllerPakRetryCounts[controllerIndex]++;
+    }
+}
 // clang-format on
 
 void requestControllerPakRepair(u16 controllerIndex) {

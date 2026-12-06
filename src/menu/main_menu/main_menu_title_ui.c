@@ -41,7 +41,7 @@ void drawMainMenuTitleOptions(MainMenuTitleOptionsActor *arg0) {
     s32 tile;
     u16 palette;
 
-#if defined(VERSION_US)
+#if defined(VERSION_US) || defined(VERSION_PAL)
     if (gConnectedControllerCount != 0) {
 #endif
         for (i = 0; i < 3; i++) {
@@ -64,7 +64,7 @@ void drawMainMenuTitleOptions(MainMenuTitleOptionsActor *arg0) {
                 palette + 1
             );
         }
-#if defined(VERSION_US)
+#if defined(VERSION_US) || defined(VERSION_PAL)
     }
 #endif
 
@@ -74,7 +74,11 @@ void drawMainMenuTitleOptions(MainMenuTitleOptionsActor *arg0) {
 #else
     drawMenuSprite(-0x48, 0x4F, getRelocatableHeapBlockBase(TITLE_SCREEN_TEXTURE_HANDLE), 0xA, 0x20, 0x20, 0, 0);
     drawMenuAsciiText(0x68, -0x1A, "TM", 0, 0x100);
+#if defined(VERSION_PAL)
+    drawMenuSprite(-0x48, 0x5A, getRelocatableHeapBlockBase(TITLE_SCREEN_TEXTURE_HANDLE), 0xC, 0x20, 0x20, 0, 0);
+#else
     drawMenuSprite(-0x48, 0x5A, getRelocatableHeapBlockBase(TITLE_SCREEN_TEXTURE_HANDLE), 0xB, 0x20, 0x20, 0, 0);
+#endif
 #endif
 }
 

@@ -21,7 +21,52 @@ u8 gSchedulerRdpTaskActive;
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/audio/scheduler/func_8009C090.s")
+void initScheduler(SchedulerState *scheduler, u8 viModeIndex, u8 retraceInterval) {
+    scheduler->curRSPTask = 0;
+    scheduler->curRDPTask = 0;
+    scheduler->clients = 0;
+    scheduler->doAudio = 1;
+    scheduler->doAudio = scheduler->doAudio & 0xFFFFFFFFFFFFFFFF;
+    scheduler->unk0 = 1;
+    scheduler->unk2 = 3;
+    gSchedulerYieldResult = 0;
+    gSchedulerYieldRequested = 0;
+    gSchedulerRspTaskState = 0;
+    gSchedulerRdpTaskActive = 0;
+    osCreateMesgQueue(&scheduler->retraceQueue, scheduler->retraceMsgs, 0x20);
+    osCreateMesgQueue(&scheduler->queue1A4, scheduler->msgs1BC, 0x10);
+    osCreateMesgQueue(&scheduler->eventQueue, scheduler->eventMsgs, 0x10);
+    osCreateMesgQueue(&scheduler->messageQueue, scheduler->messageMsgs, 0x10);
+    osCreateMesgQueue(&scheduler->framebufferQueue, scheduler->framebufferMsgs, 0x10);
+    osCreateMesgQueue(&scheduler->queue14C, scheduler->msgs164, 0x10);
+    osCreateViManager(0xFE);
+    osViSetMode(&osViModeTable[viModeIndex]);
+    osViSetXScale(0.966f);
+    osViSetYScale(0.805f);
+    osViBlack(1);
+    osViSetEvent(&scheduler->retraceQueue, (OSMesg)0x29A, retraceInterval);
+    osSetEventMesg(4, &scheduler->retraceQueue, (OSMesg)0x29B);
+    osSetEventMesg(0xE, &scheduler->retraceQueue, (OSMesg)0x29D);
+    osSetEventMesg(9, &scheduler->queue1A4, (OSMesg)0x29C);
+    osCreateThread(
+        &scheduler->thread258,
+        6,
+        schedulerThreadEntry,
+        scheduler,
+        gSchedulerThreadStack + sizeof(gSchedulerThreadStack),
+        0x78
+    );
+    osStartThread(&scheduler->thread258);
+    osCreateThread(
+        &scheduler->thread408,
+        5,
+        (void (*)(void *))schedulerSwapBufferThreadMain,
+        scheduler,
+        gSchedulerSwapBufferThreadStack + sizeof(gSchedulerSwapBufferThreadStack),
+        0x64
+    );
+    osStartThread(&scheduler->thread408);
+}
 // clang-format on
 
 OSMesgQueue *getSchedulerAudioTaskQueue(SchedulerState *scheduler) {
@@ -33,7 +78,86 @@ OSMesgQueue *getSchedulerGraphicsTaskQueue(SchedulerState *scheduler) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/audio/scheduler/func_8009C27C.s")
+void schedulerThreadMain(SchedulerState *arg0) {
+    s32 started;
+    s32 delayedStart;
+    s32 pendingAudio;
+    s32 changeVideoMode;
+    OSMesg msg;
+
+    started = 0;
+    delayedStart = 0;
+    pendingAudio = 0;
+    changeVideoMode = 1;
+    msg = NULL;
+    gSchedulerStartupRetraceCount = 0;
+loop: \
+    osRecvMesg(&arg0->retraceQueue, &msg, 1); \
+    switch ((s32)msg) { \
+        case 0x29A: \
+            gRetraceCounter = gRetraceCounter + 1; \
+            gRetraceCounter = gRetraceCounter & 0xFFF; \
+            if ((started == 0) || (gSchedulerStartupRetraceCount < (0, 0x16))) { \
+                tryStartPendingRdpTask(arg0); \
+                pendingAudio = pendingAudio * 0; \
+                if (gSchedulerRdpTaskActive != 0) { \
+                    pendingAudio = 1;
+                } else {
+                    notifySchedulerClients(arg0, (s32)arg0);
+                }
+            } else if (changeVideoMode != 0) {
+                changeVideoMode = 0;
+                osViSetMode(&osViModeTable[16]);
+                osViBlack(1);
+            }
+            if ((started != 0) && (gSchedulerStartupRetraceCount < 0x16)) {
+                gSchedulerStartupRetraceCount += 1;
+            }
+            break;
+
+        case 0x29B:
+            if (gSchedulerRspTaskState & 2) {
+                gSchedulerRspTaskState &= ~2;
+                finishCurrentRdpTask(arg0);
+                if (pendingAudio != 0) {
+                    pendingAudio = 0;
+                    notifySchedulerClients(arg0, (s32)arg0);
+                }
+                if (delayedStart != 0) {
+                    delayedStart = 0;
+                    osWritebackDCacheAll();
+                    gSchedulerRspTaskState |= 1;
+                    osSpTaskLoad(&arg0->curRSPTask->rspTask);
+                    osSpTaskStartGo(&arg0->curRSPTask->rspTask);
+                }
+            } else if (gSchedulerRspTaskState & 1) {
+                if (gSchedulerYieldRequested != 0) {
+                    startCurrentRdpTask(arg0);
+                } else {
+                    gSchedulerRspTaskState &= ~1;
+                    osSendMesg(&arg0->queue14C, (OSMesg)arg0, OS_MESG_BLOCK);
+                }
+            }
+            break;
+
+        case 1:
+            if (gSchedulerRdpTaskActive == 0) {
+                osWritebackDCacheAll();
+                gSchedulerRspTaskState |= 1;
+                osSpTaskLoad(&arg0->curRSPTask->rspTask);
+                osSpTaskStartGo(&(*arg0).curRSPTask->rspTask);
+            } else {
+                delayedStart = 1;
+            }
+            break;
+
+        case 0x29D:
+            started = 1;
+            notifySchedulerClients(arg0, (s32)&arg0->unk2);
+            break;
+    }
+    goto loop;
+}
 // clang-format on
 
 void tryStartPendingRdpTask(SchedulerState *arg0) {
@@ -85,7 +209,36 @@ void finishCurrentRdpTask(SchedulerState *arg0) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/audio/scheduler/func_8009C720.s")
+void schedulerSwapBufferThreadMain(SchedulerState *scheduler) {
+    OSMesg msg;
+    SchedulerTask *task;
+    void *framebuffer;
+    s16 retrace;
+
+    msg = NULL;
+    while (1) {
+        osRecvMesg(&scheduler->eventQueue, (OSMesg *)&scheduler->curRSPTask, OS_MESG_BLOCK);
+        waitForFramebufferAvailable(scheduler, scheduler->curRSPTask);
+        osSendMesg(&scheduler->retraceQueue, (OSMesg)1, OS_MESG_BLOCK);
+        osRecvMesg(&scheduler->queue14C, &msg, OS_MESG_BLOCK);
+        osRecvMesg(&scheduler->queue1A4, &msg, OS_MESG_BLOCK);
+
+        task = scheduler->curRSPTask;
+        if (task->flags & 0x40) {
+            framebuffer = task->framebuffer;
+            retrace = task->retrace;
+            osSendMesg(task->doneQueue, task->doneMsg, OS_MESG_BLOCK);
+            while (((gRetraceCounter - retrace) & 0xFFF) > 0x800) {
+                waitForNextFramebufferEvent(scheduler);
+            }
+            if (scheduler->doAudio != 0) {
+                osViBlack(0);
+                scheduler->doAudio = 0;
+            }
+            osViSwapBuffer(framebuffer);
+        }
+    }
+}
 // clang-format on
 
 void addSchedulerClient(SchedulerState *arg0, SchedulerClient *arg1, OSMesgQueue *arg2) {

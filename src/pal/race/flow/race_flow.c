@@ -1721,7 +1721,148 @@ void zoomRaceWinnerViewport(void) {
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/flow/race_flow/func_80075EF4.s")
+void prepareRaceResultsFlow(void) {
+    RacePlayer *player;
+    s32 i;
+    s32 recordTime;
+    s32 currentTime;
+
+    gPendingEndingCreditsFlow = 0;
+    gFramebufferRenderInterval.value = 0;
+    gRaceResultsAwardPlayerNumber = 0;
+    gRaceGhostRecordStatus = 0;
+
+    switch (gRaceSplitscreenMode) {
+        case 0:
+            gRaceResultState = 1;
+            i = 0;
+            if (gPlayerCount > 0) {
+                player = gRacePlayers;
+                while (1) {
+                    if (player->state.rankIndex == 0) {
+                        gRaceResultsAwardPlayerNumber = i + 1;
+                    }
+                    i++;
+                    player++;
+                    if (i >= gPlayerCount) {
+                        break;
+                    }
+                }
+            }
+            break;
+
+        case 2:
+            currentTime = gRaceElapsedTimer.fraction + (gRaceElapsedTimer.seconds * COURSE_TIME_SECOND) +
+                          (gRaceElapsedTimer.minutes * COURSE_TIME_MINUTE);
+            i = 0;
+            for (; i < 5;) {
+                recordTime = gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][i].fraction +
+                             (gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][i].seconds *
+                              COURSE_TIME_SECOND) +
+                             (gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][i].minutes *
+                              COURSE_TIME_MINUTE);
+                if (currentTime < recordTime) {
+                    break;
+                }
+                i++;
+            }
+            if (i < 5) {
+                gRaceResultState = 1;
+                gRaceResultsAwardPlayerNumber = 1;
+                if (i == 0) {
+                    gRaceGhostRecordStatus = 1;
+                }
+            } else {
+                gRaceResultState = 2;
+            }
+            break;
+
+        case 1:
+            if (gRaceTypeSelection != 0) {
+                i = gRaceTypeSelection;
+                if (i != 1) {
+                    if (gRaceTypeSelection == 2) {
+                        i = 0;
+                        for (; i < 5;) {
+                            if (gGameSaveDataBuffer[0].trickAttackScores[gRaceCourseIndex.signedValue][i] <
+                                gRacePlayers[0].state.trickAttackPointTotal) {
+                                break;
+                            }
+                            i++;
+                        }
+                        if (gRaceChallengeFailed != 0) {
+                            i = 5;
+                        }
+                        if (i < 5) {
+                            gRaceResultState = 1;
+                            gRaceResultsAwardPlayerNumber = 1;
+                        } else {
+                            gRaceResultState = 2;
+                        }
+                    }
+                } else {
+                    i = 0;
+                    for (; i < 5;) {
+                        if (gGameSaveDataBuffer[0].scoreAttackScores[gRaceCourseIndex.signedValue][i] <
+                            gRacePlayers[0].state.scoreAttackPointTotal) {
+                            break;
+                        }
+                        i++;
+                    }
+                    if (gRaceChallengeFailed != 0) {
+                        i = 5;
+                    }
+                    if (i < 5) {
+                        gRaceResultState = 1;
+                        gRaceResultsAwardPlayerNumber = 1;
+                    } else {
+                        gRaceResultState = 2;
+                    }
+                }
+            } else {
+                currentTime = gRaceElapsedTimer.fraction + (gRaceElapsedTimer.seconds * COURSE_TIME_SECOND) +
+                              (gRaceElapsedTimer.minutes * COURSE_TIME_MINUTE);
+                i = 0;
+                for (; i < 5;) {
+                    recordTime = gGameSaveDataBuffer[0].raceRecords[gRaceCourseIndex.signedValue][i].fraction +
+                                 (gGameSaveDataBuffer[0].raceRecords[gRaceCourseIndex.signedValue][i].seconds *
+                                  COURSE_TIME_SECOND) +
+                                 (gGameSaveDataBuffer[0].raceRecords[gRaceCourseIndex.signedValue][i].minutes *
+                                  COURSE_TIME_MINUTE);
+                    if (currentTime < recordTime) {
+                        break;
+                    }
+                    i++;
+                }
+                if (gRaceChallengeFailed != 0) {
+                    i = 5;
+                }
+                if (i < 5) {
+                    gRaceResultState = 1;
+                    gRaceResultsAwardPlayerNumber = 1;
+                } else {
+                    gRaceResultState = 2;
+                }
+            }
+            break;
+    }
+
+    gCurrentGameTask->callbackData1 = 0x3C;
+    setCurrentGameTaskCallback(updateRaceResultsFlow, 0);
+    if (gRaceResultsAwardPlayerNumber != 0) {
+        requestMusicSequenceBank(6);
+        if ((gPlayerCount == 1) && (gRaceSplitscreenMode == 0)) {
+            createCallbackTaskWithUserId((CallbackTaskCallback)updateRaceUiResultAwardBadgeDelay, 6, 0x64, 0x85);
+        }
+        createCallbackTaskWithUserId(
+            (CallbackTaskCallback)initFallingConfetti,
+            5,
+            0x64,
+            gRaceResultsAwardPlayerNumber - 1
+        );
+    }
+    updateRaceFlowFrame();
+}
 // clang-format on
 
 // clang-format off
