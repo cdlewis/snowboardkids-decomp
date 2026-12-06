@@ -2491,3 +2491,5 @@ noopRaceCameraDebugUpdate = 0x8006EAA4; // rom:0x6F6A4 size:0x8 type:func
 unusedRaceCameraNoop2 = 0x8006EAAC; // rom:0x6F6AC size:0x8 type:func
 noopRaceCameraReplayUpdate = 0x8006F6EC; // rom:0x702EC size:0x8 type:func
 unusedRaceCameraNoop3 = 0x8006F6F4; // rom:0x702F4 size:0x8 type:func
+drawMenuTilemapSpriteCallback = 0x80011D44; // rom:0x12944 size:0x28 type:func
+noOpMenuTilemapCallback = 0x80011D6C; // rom:0x1296C size:0x8 type:func

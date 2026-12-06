@@ -329,7 +329,6 @@ checkControllerPakSaveStatus = 0x80000E00;
 configureMenuViewport = 0x80070AEC;
 configureViewportWithFovAndFarClip = 0x800706B8;
 drawMainMenuTitleOptions = 0x8003252C;
-drawMenuTilemapSpriteCallback = 0x80011D44;
 gActiveGameTaskListView = 0x80123B48;
 gAudioTaskDoneQueue = 0x8015ACE0;
 gBackdropRenderCallbackList = 0x80124D38;

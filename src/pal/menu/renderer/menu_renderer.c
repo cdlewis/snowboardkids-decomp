@@ -1139,9 +1139,12 @@ void updateMenuSpriteActorDebugControls(MenuRenderSpriteActor *actor) {
 }
 // clang-format on
 
-// clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/menu/renderer/menu_renderer/func_80011D44.s")
-// clang-format on
+void drawMenuTilemapSpriteCallback(MenuRenderSprite *arg0) {
+    drawMenuTilemapSprite(arg0, MENU_TILEMAP_TEXEL_4B, 0, 0);
+}
+
+void noOpMenuTilemapCallback(void) {
+}
 
 // clang-format off
 void drawMenuTilemapSprite(
