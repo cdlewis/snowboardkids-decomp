@@ -19,7 +19,7 @@
 
 #define CHARACTER_SELECT_UI_BANNER_TEXTURE_HANDLE (gAssetHandles[0x29])
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 #define CHARACTER_SELECT_UI_AVAILABLE_CHARACTER_ICON_HANDLE (gAssetHandles[0x1F])
 #endif
 #if defined(VERSION_JP)

@@ -580,7 +580,7 @@ void updateRaceSetupRumblePrompt(void) {
                     gRumblePakConnectedMask |= 1 << i;
 #endif
                     gRumblePakConnectedByController[i] = 1;
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
                     gRumblePakConnectedMask |= 1 << i;
 #endif
                 } else {

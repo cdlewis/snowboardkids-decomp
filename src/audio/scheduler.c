@@ -32,6 +32,10 @@ void initScheduler(SchedulerState *scheduler, u8 viModeIndex, u8 retraceInterval
     osCreateMesgQueue(&scheduler->queue14C, scheduler->msgs164, 0x10);
     osCreateViManager(0xFE);
     osViSetMode(&osViModeTable[viModeIndex]);
+#if defined(VERSION_PAL)
+    osViSetXScale(0.966f);
+    osViSetYScale(0.805f);
+#endif
     osViBlack(1);
     osViSetEvent(&scheduler->retraceQueue, (OSMesg)0x29A, retraceInterval);
     osSetEventMesg(4, &scheduler->retraceQueue, (OSMesg)0x29B);
@@ -73,13 +77,36 @@ void schedulerThreadMain(SchedulerState *arg0) {
     s32 started;
     s32 delayedStart;
     s32 pendingAudio;
+#if defined(VERSION_PAL)
+    s32 changeVideoMode;
+    OSMesg msg;
+#else
     SchedulerThreadMainLocals locals;
+#endif
 
     started = 0;
     delayedStart = 0;
     pendingAudio = 0;
+#if defined(VERSION_PAL)
+    changeVideoMode = 1;
+    msg = NULL;
+#else
     locals.msg = NULL;
+#endif
     gSchedulerStartupRetraceCount = 0;
+#if defined(VERSION_PAL)
+loop: \
+    osRecvMesg(&arg0->retraceQueue, &msg, 1); \
+    switch ((s32)msg) { \
+        case 0x29A: \
+            gRetraceCounter = gRetraceCounter + 1; \
+            gRetraceCounter = gRetraceCounter & 0xFFF; \
+            if ((started == 0) || (gSchedulerStartupRetraceCount < (0, 0x16))) { \
+                tryStartPendingRdpTask(arg0); \
+                pendingAudio = pendingAudio * 0; \
+                if (gSchedulerRdpTaskActive != 0) { \
+                    pendingAudio = 1;
+#else
     locals.queue = &arg0->retraceQueue; \
 loop: \
     osRecvMesg(locals.queue, &locals.msg, 1); \
@@ -92,10 +119,17 @@ loop: \
                 pendingAudio = pendingAudio * 0; \
                 if (gSchedulerRdpTaskActive != 0) { \
                     pendingAudio = 1;
+#endif
                 } else {
                     notifySchedulerClients(arg0, (s32)arg0);
                 }
+#if defined(VERSION_PAL)
+            } else if (changeVideoMode != 0) {
+                changeVideoMode = 0;
+                osViSetMode(&osViModeTable[16]);
+#else
             } else {
+#endif
                 osViBlack(1);
             }
             if ((started != 0) && (gSchedulerStartupRetraceCount < 0x16)) {

@@ -40,7 +40,7 @@
 
 #define mainMenuModeSelectRightTargets gMainMenuModeSelectByteData.rightTargets
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 #define MENU_PANEL_TILE_SIZE 0x20
 #endif
 
@@ -240,7 +240,7 @@ MenuGlyphScript *raceRecordLapCountTexts[] = {
     gRaceRecordSevenLapsText,
     gRaceRecordEightLapsText,
     gRaceRecordNineLapsText,
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
     NULL,
 #endif
 };

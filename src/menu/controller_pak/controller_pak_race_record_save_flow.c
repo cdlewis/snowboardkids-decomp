@@ -38,12 +38,12 @@ void initControllerPakRaceRecordSaveFlow(void) {
     gMenuFadeAlpha = gCurrentGameTask->callbackData0;
     gGameSaveDataBuffer[0].money = gRacePlayers[0].money;
     LOAD_ASSET(_59AAA0, 0x21);
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
     LOAD_ASSET(_59AAA0, 0x24);
 #endif
     LOAD_ASSET(MENU_FONT_WIDE, 0x22);
     LOAD_ASSET(MENU_FONT_NARROW, 0x23);
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
     LOAD_ASSET(_60F1A0, 0x29);
 #endif
     initCallbackTaskScheduler(0);
@@ -54,9 +54,12 @@ void initControllerPakRaceRecordSaveFlow(void) {
     gControllerPakRaceRecordSaveStatusTransition.alpha = 0;
     gControllerPakRaceRecordSaveStatusTransition.targetStatus = 0;
     gControllerPakRaceRecordSaveStatusTransition.nextStatus = 0;
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
     gControllerPakMenuState.state = 0;
     gControllerPakMenuState.confirmChoice = 0;
+#endif
+#if defined(VERSION_PAL)
+    gMenuFlowState = 0;
 #endif
     setCurrentGameTaskCallback(updateControllerPakRaceRecordSaveFlow, 0);
 }
@@ -74,7 +77,7 @@ void updateControllerPakRaceRecordSaveFlow(void) {
     temp_t0 = gMenuScratch1.task;
     if (fade != 0) {
         gCurrentGameTask->callbackData0 = stepMenuFadeAlpha((s32)(s16)fade, 0x24, 0U);
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
         if (gCurrentGameTask->callbackData0 == 0) {
             gControllerPakMenuState.state = 3;
             gControllerPakMenuState.confirmChoice = 1;
@@ -289,7 +292,7 @@ void fadeOutControllerPakRaceRecordSaveFlow(void) {
         removeGameTask(4);
     }
 }
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 
 void updateControllerPakRaceRecordSaveOverwritePrompt(void) {
     if ((gPlayerInputPressed[0] & (STICK_UP | U_JPAD)) && (gControllerPakMenuState.confirmChoice != 0)) {

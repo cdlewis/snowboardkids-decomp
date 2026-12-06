@@ -49,7 +49,7 @@
 
 #define MENU_GLYPH_FONT_VARIANT(fontVariant) (((u8 *)&(fontVariant))[3])
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 #define MENU_GLYPH_TALL_HEIGHT 0x10
 #define MENU_GLYPH_WIDE_WIDTH 0x10
 #define MENU_GLYPH_NARROW_WIDTH 8
@@ -202,7 +202,7 @@ void drawMenuSprite(s16 arg0, s16 arg1, AssetTable *arg2, u16 arg3, u16 arg4, u1
     );
 }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 /* Preserve the promoted tile-index argument used by an older caller. */
 #ifdef __clang__
 void drawMenuSpriteWideIndex(
@@ -427,7 +427,7 @@ void drawMenuSpriteWithAlpha(
         temp_v1
     );
 }
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 
 /*
  * One matched caller predates this function's narrow prototype. Preserve its
@@ -2055,7 +2055,7 @@ s32 stepMenuFadeAlpha(s32 value, s16 step, u8 increase) {
     gMenuFadeAlpha = value;
     return value;
 }
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 
 void drawMenuSpriteCrossfade(s16 x, s16 y, AssetTable *table, u16 imageIndex0, u16 imageIndex1, u8 alpha) {
     AssetTableEntry *entry0;

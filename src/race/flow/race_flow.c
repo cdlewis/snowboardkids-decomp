@@ -123,7 +123,7 @@ RaceCpuBoardConfig gGrassValleyCpuBoardConfigs[8] = {
     { 4, 6 },
     { 0, 0 },
 };
-#if defined(VERSION_JP)
+#if !defined(VERSION_US)
 
 RaceCpuBoardConfig gDizzyLandCpuBoardConfigs[8] = { { 4, 0 }, { 4, 1 }, { 4, 2 }, { 4, 3 }, { 4, 4 }, { 4, 5 }, { 4, 6 }, { 0, 0 } };
 
@@ -173,7 +173,7 @@ RaceCpuBoardConfig gAnimalLandCpuBoardConfigs[8] = {
     { 0, 6 },
     { 0, 0 },
 };
-#if defined(VERSION_JP)
+#if !defined(VERSION_US)
 
 RaceCpuBoardConfig gNinjaLandCpuBoardConfigs[8] = { { 7, 0 }, { 7, 1 }, { 7, 2 }, { 7, 3 }, { 7, 4 }, { 14, 5 }, { 7, 6 }, { 0, 0 } };
 
@@ -214,7 +214,7 @@ RaceCpuBoardConfig *gRaceCpuBoardConfigsByCourse[10] = {
 };
 /* Shared action/item trigger chance: indices 0..8 use 100; Rookie Mountain (9)
  * uses 10. Animal Land (7) is the Trick Game course. */
-#if defined(VERSION_JP)
+#if !defined(VERSION_US)
 u8 gRaceCourseCpuPickupUseChances[12] = { 10, 10, 40, 40, 40, 80, 128, 0, 255, 10, 0, 0 };
 
 #else
@@ -531,7 +531,7 @@ void openRaceRecordSaveOptionsFlow(void) {
 #endif
     createGameTask(4, &initControllerPakRaceRecordSaveFlow, 0x64);
     suspendGameTask(2);
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 }
 
 void handleRaceRecordSaveOptionsFlow(void) {
@@ -1834,7 +1834,11 @@ void prepareRaceResultsFlow(void) {
     if (gRaceResultsAwardPlayerNumber != 0) {
         requestMusicSequenceBank(6);
         if ((gPlayerCount == 1) && (gRaceSplitscreenMode == 0)) {
+#if defined(VERSION_PAL)
+            createCallbackTaskWithUserId((CallbackTaskCallback)updateRaceUiResultAwardBadgeDelay, 6, 0x64, 0x85);
+#else
             createCallbackTaskWithUserId((CallbackTaskCallback)updateRaceUiResultAwardBadgeDelay, 6, 0x64, 0xA9);
+#endif
         }
         createCallbackTaskWithUserId(
             (CallbackTaskCallback)initFallingConfetti,

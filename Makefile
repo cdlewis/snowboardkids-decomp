@@ -158,10 +158,7 @@ OBJCOPYFLAGS = -O binary
 RM_MDEBUG    = $(OBJCOPY) --remove-section .mdebug $@
 C_OBJ_POSTPROCESS = :
 
-ULTRA_OBJ_DIRS = $(BUILD_DIR)/src/ultra $(BUILD_DIR)/src/pal/ultra
-# Partial PAL copies retain access to private headers beside the shared source.
-$(BUILD_DIR)/src/pal/%.o: CFLAGS += -I$(dir $(patsubst $(BUILD_DIR)/src/pal/%.o,src/%,$@))
-$(BUILD_DIR)/src/pal/%.o: CC_CHECK_INCLUDES += -I$(dir $(patsubst $(BUILD_DIR)/src/pal/%.o,src/%,$@))
+ULTRA_OBJ_DIRS = $(BUILD_DIR)/src/ultra
 $(addsuffix /io/%.o,$(ULTRA_OBJ_DIRS)): C_OPT = -O1
 $(addsuffix /io/%.o,$(ULTRA_OBJ_DIRS)): C_MIPS = -mips2
 $(addsuffix /audio/%.o,$(ULTRA_OBJ_DIRS)): C_OPT = -O2

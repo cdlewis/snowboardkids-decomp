@@ -12,14 +12,14 @@
 
 #define TRAINING_COURSE_UI_TEXTURE_HANDLE (gAssetHandles[0x2A])
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 typedef struct {
     TrainingCourseUiScript lessonTitleText[0xB3];
     s16 lessonTitleXPositions[0xD];
 } TrainingCourseLessonTitleLayout;
 #endif
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 typedef union {
     TrainingCourseLessonTitleLayout layout;
     TrainingCourseUiScript lessonTitleText[9][0x14];

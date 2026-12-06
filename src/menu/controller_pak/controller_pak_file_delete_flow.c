@@ -44,7 +44,7 @@ void initControllerPakFileDeleteFlow(void) {
     LOAD_ASSET(MENU_FONT_NARROW, 0x23);
     LOAD_ASSET(_59AAA0, 0x24);
     LOAD_ASSET(_5E0350, 0x26);
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
     LOAD_ASSET(_60F1A0, 0x29);
 #endif
     initCallbackTaskScheduler(0);
@@ -179,7 +179,7 @@ void updateControllerPakFileDeleteConfirm(void) {
     updateCallbackTasks();
 }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 void updateControllerPakFileDeletePrompt(void) {
     if ((gPlayerInputPressed[0] & (STICK_UP | U_JPAD)) && (gControllerPakMenuState.confirmChoice != 0)) {
         gControllerPakMenuState.confirmChoice = 0;

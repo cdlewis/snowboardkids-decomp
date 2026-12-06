@@ -43,7 +43,7 @@ RaceTypeSelectDescriptionScriptTable gRaceTypeSelectPortraitScripts = {
 #endif
 };
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 RaceTypeSelectDescriptionScriptTable gRaceTypeSelectPortraitScripts = {
     {
      {

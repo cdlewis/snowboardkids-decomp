@@ -100,11 +100,11 @@ make VERSION=jp extract
 make VERSION=jp -j8
 ```
 
-US and JP build from shared C and assembly in `src/`, with `VERSION_US` and
-`VERSION_JP` selecting regional differences. The `make` asset targets,
+US, JP, and PAL build from shared C and assembly in `src/`, with `VERSION_US`,
+`VERSION_JP`, and `VERSION_PAL` selecting regional code and data differences.
+The `make` asset targets,
 `decompilation-summary`, and `--mode shiftable` support US only.
-PAL reuses matching US/JP C, with separate copies in `src/pal/` for partially
-matched files and separate symbols, assets, and build outputs.
+Each region has separate symbols, extracted assets, and build outputs.
 Progress reporting and assembly diffing support all three regions.
 
 The CI matrix also builds PAL; its private baserom repository needs

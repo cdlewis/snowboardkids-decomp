@@ -6,7 +6,7 @@ This is a matching decompilation project for Snowboard Kids (N64). The goal is t
 
 ## Project Structure
 
-- `src` C code and assembly shared by US and JP, with `VERSION_US` / `VERSION_JP` conditionals for regional differences.
+- `src` C code and assembly shared by US, JP, and PAL, with `VERSION_US` / `VERSION_JP` / `VERSION_PAL` conditionals for regional differences.
 - `asm.jp` extracted JP assembly-only segments.
 - `include` shared headers and assembly macros.
 - `asm/nonmatchings` unmatched assembly functions extracted from the ROM.

@@ -223,7 +223,7 @@ void drawAssetTableSprite(s16 x, s16 y, AssetTable *table, u16 entryIndex) {
         0x400
     );
 }
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 
 /*
  * Some matched callers were compiled with a pre-prototype s32 entry index.
@@ -682,7 +682,7 @@ void drawAssetTableSpriteWithExplicitPalette(s16 x, s16 y, AssetTable *table, u1
     );
 }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 /*
  * Some matched callers were compiled with a pre-prototype s32 entry index.
  * Keep that source-level promotion isolated from the canonical u16 definition.
@@ -1098,7 +1098,7 @@ void drawMenuAsciiCharImpl(s16 x, s16 y, u8 ch, u16 arg3) {
     }
 }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 #pragma weak drawMenuAsciiChar = drawMenuAsciiCharImpl
 #ifdef __clang__
 void drawMenuAsciiCharLegacy(s16 x, s16 y, volatile s32 ch, u16 arg3) {

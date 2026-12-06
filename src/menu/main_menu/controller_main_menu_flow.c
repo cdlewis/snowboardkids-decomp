@@ -29,6 +29,8 @@
 
 #if defined(VERSION_JP)
 #define CONTROLLER_PAK_GAME_CODE 'NSKJ'
+#elif defined(VERSION_PAL)
+#define CONTROLLER_PAK_GAME_CODE 'NSKP'
 #else
 #define CONTROLLER_PAK_GAME_CODE 'NSKE'
 #endif
@@ -129,7 +131,7 @@ void requestRumbleMotorInit(u16 controllerIndex) {
     osRecvMesg(&gControllerSubsystemReplyQueue, &msg, OS_MESG_BLOCK);
 }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 #pragma weak requestRumbleMotorInitWithContext = requestRumbleMotorInit
 #endif
 
@@ -242,7 +244,7 @@ void requestControllerPakSaveStatus(u16 controllerIndex) {
     osRecvMesg(&gControllerSubsystemReplyQueue, &msg, OS_MESG_BLOCK);
 }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 #pragma weak requestControllerPakSaveStatusWithContext = requestControllerPakSaveStatus
 #endif
 
@@ -255,7 +257,11 @@ void checkControllerPakSaveStatus(u16 controllerIndex) {
 
     gControllerPakSaveFileIdentity.size = CONTROLLER_PAK_SAVE_NOTE_SIZE;
     gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
+#if defined(VERSION_PAL)
+    gControllerPakSaveFileIdentity.companyCode = '01';
+#else
     gControllerPakSaveFileIdentity.companyCode = 'EB';
+#endif
 
     i = 0;
     do {
@@ -314,7 +320,7 @@ void requestControllerPakSaveRead(u16 controllerIndex) {
     osRecvMesg(&gControllerSubsystemReplyQueue, &msg, OS_MESG_BLOCK);
 }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 #pragma weak requestControllerPakSaveReadWithContext = requestControllerPakSaveRead
 #endif
 
@@ -330,7 +336,11 @@ void readControllerPakSave(u16 controllerIndex) {
     osPfsInitPak(&gControllerEventQueue, &gControllerPakHandles[controllerIndex], controllerIndex);
 
     gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
+#if defined(VERSION_PAL)
+    gControllerPakSaveFileIdentity.companyCode = '01';
+#else
     gControllerPakSaveFileIdentity.companyCode = 'EB';
+#endif
 
     offset = 0;
     do {
@@ -425,7 +435,11 @@ void writeControllerPakSave(u16 controllerIndex) {
     handle = &gControllerPakHandles[controllerIndex];
     gControllerPakSaveFileIdentity.size = CONTROLLER_PAK_SAVE_NOTE_SIZE;
     gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
+#if defined(VERSION_PAL)
+    gControllerPakSaveFileIdentity.companyCode = '01';
+#else
     gControllerPakSaveFileIdentity.companyCode = 'EB';
+#endif
 
     i = 0;
     do {
@@ -491,7 +505,7 @@ void requestControllerPakRepair(u16 controllerIndex) {
     osRecvMesg(&gControllerSubsystemReplyQueue, &msg, OS_MESG_BLOCK);
 }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 #pragma weak requestControllerPakRepairWithContext = requestControllerPakRepair
 #endif
 

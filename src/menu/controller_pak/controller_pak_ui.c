@@ -15,6 +15,13 @@
 #include "game/race/player/race_player_input.h"
 #include "game/menu/controller_pak/controller_pak_file_delete_flow.h"
 
+/* JP and PAL omit the US product-code and company-code columns. */
+#if defined(VERSION_US)
+#define PAK_FILE_LIST_REGION(us, other) us
+#else
+#define PAK_FILE_LIST_REGION(us, other) other
+#endif
+
 #define CONTROLLER_PAK_DELETE_PANEL_HANDLE (gAssetHandles[0x29])
 
 /* This script ends in the overlapping sparkle sentinel immediately below. */
@@ -956,13 +963,13 @@ void drawControllerPakFileDeleteFileList(ControllerPakFileListActor *arg0) {
 
             fileNameText[16] = 0xFFFE;
             fileNameText[17] = 0xFFFE;
-            US_OR_JP(insertIndex = gControllerPakFileStates[fileIndex].ext_name[0];,)
-            if (US_OR_JP(insertIndex, gControllerPakFileStates[fileIndex].ext_name[0]) != 0) {
+            PAK_FILE_LIST_REGION(insertIndex = gControllerPakFileStates[fileIndex].ext_name[0];,)
+            if (PAK_FILE_LIST_REGION(insertIndex, gControllerPakFileStates[fileIndex].ext_name[0]) != 0) {
                 if (var_a3 == 0) {
                     var_a3 = 0x10;
                 }
                 fileNameText[var_a3] = 0x2C;
-                fileNameText[var_a3 + 1] = US_OR_JP(insertIndex, gControllerPakFileStates[fileIndex].ext_name[0]) - 0x10;
+                fileNameText[var_a3 + 1] = PAK_FILE_LIST_REGION(insertIndex, gControllerPakFileStates[fileIndex].ext_name[0]) - 0x10;
             }
             fileNameText[18] = 0xFFFF;
             drawMenuGlyphScript(arg0->positions[1].x, arg0->positions[1].y + j * 0x10, fileNameText, 1, alpha, 8);
@@ -1012,8 +1019,8 @@ void drawControllerPakFileDeleteFileList(ControllerPakFileListActor *arg0) {
             } while (digits != 0);
             textB0[3] = 0xFFFF;
             drawMenuGlyphScript(
-                arg0->positions[US_OR_JP(4, 2)].x,
-                arg0->positions[US_OR_JP(4, 2)].y + j * 0x10,
+                arg0->positions[PAK_FILE_LIST_REGION(4, 2)].x,
+                arg0->positions[PAK_FILE_LIST_REGION(4, 2)].y + j * 0x10,
                 textB0,
                 1,
                 alpha,
@@ -1024,7 +1031,7 @@ void drawControllerPakFileDeleteFileList(ControllerPakFileListActor *arg0) {
     }
 
     if (gControllerPakMenuState.state) {
-#if defined(VERSION_JP)
+#if !defined(VERSION_US)
         drawMenuSpriteWithAlphaWideArgs(
             arg0->positions[3].x,
             (s16)(arg0->positions[3].y + (gControllerPakMenuState.visibleFileIndex * 0x10)),
@@ -1076,7 +1083,7 @@ void updateControllerPakFileDeleteFileListUi(ControllerPakFileListActor *arg0) {
 
 void initControllerPakFileDeleteFileList(ControllerPakFileListActor *arg0) {
     s32 temp_v0 = -0x20;
-#if defined(VERSION_JP)
+#if !defined(VERSION_US)
     s32 temp_v1 = -0x6C;
 #else
     s32 temp_v1 = -0x84;
@@ -1084,19 +1091,19 @@ void initControllerPakFileDeleteFileList(ControllerPakFileListActor *arg0) {
 
     arg0->positions[0].x = temp_v1;
     arg0->positions[0].y = temp_v0;
-#if defined(VERSION_JP)
+#if !defined(VERSION_US)
     arg0->positions[1].x = -0x50;
 #else
     arg0->positions[1].x = -0x6A;
 #endif
     arg0->positions[1].y = temp_v0;
-#if defined(VERSION_JP)
+#if !defined(VERSION_US)
     arg0->positions[2].x = 0x58;
 #else
     arg0->positions[2].x = 0x2C;
 #endif
     arg0->positions[2].y = temp_v0;
-#if defined(VERSION_JP)
+#if !defined(VERSION_US)
     arg0->positions[3].x = temp_v1;
     arg0->positions[3].y = -0x1F;
 #else
@@ -1273,7 +1280,7 @@ void initControllerPakFileDeleteErrorPrompt(ControllerPakDeletePromptActor *arg0
     arg0->selectedOption = 0;
     setCallbackTaskCallback(arg0, (CallbackTaskCallback)updateControllerPakFileDeleteErrorPromptUi);
 }
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 
 void drawControllerPakDeleteConfirmPrompt(ControllerPakDeletePromptActor *arg0) {
     s32 i;

@@ -232,11 +232,15 @@ void initGameSystems(void) {
 #if defined(VERSION_JP)
     initScheduler(&gSchedulerState, SCHEDULER_VI_MODE_INDEX_NTSC, SCHEDULER_RETRACE_INTERVAL);
 #else
+#if defined(VERSION_PAL)
+    initScheduler(&gSchedulerState, 44, SCHEDULER_RETRACE_INTERVAL);
+#else
     if (osTvType == OS_TV_NTSC) {
         initScheduler(&gSchedulerState, SCHEDULER_VI_MODE_INDEX_NTSC, SCHEDULER_RETRACE_INTERVAL);
     } else {
         initScheduler(&gSchedulerState, SCHEDULER_VI_MODE_INDEX_PAL, SCHEDULER_RETRACE_INTERVAL);
     }
+#endif
 #endif
     addSchedulerClient(&gSchedulerState, &gMainSchedulerClient, &gSchedulerClientQueue);
     initRelocatableHeap();
@@ -312,6 +316,10 @@ void gameThreadMain(void *arg0) {
     }
 
     fadeOutAllMusicSequences();
+#if defined(VERSION_PAL)
+    osViSetXScale(1.0f);
+    osViSetYScale(1.0f);
+#endif
     osViBlack(1);
     requestRumbleMotorInit(0);
     requestRumbleMotorInit(1);
@@ -391,8 +399,13 @@ void appendViewportDisplayLists(u8 frameIndex) {
     gUiBlinkTimer++;
     gMenuViewportWidth = 288;
     gMenuViewportHeight = 208;
+#if defined(VERSION_PAL)
+    gMenuViewportCenterX = 153;
+    gMenuViewportCenterY = 115;
+#else
     gMenuViewportCenterX = 160;
     gMenuViewportCenterY = 120;
+#endif
 
     gDPPipeSync(gRegionAllocPtr++);
 #if defined(VERSION_JP)
@@ -650,8 +663,13 @@ void appendViewportDisplayLists(u8 frameIndex) {
 
     gMenuViewportWidth = MENU_DEFAULT_VIEWPORT_WIDTH;
     gMenuViewportHeight = MENU_DEFAULT_VIEWPORT_HEIGHT;
+#if defined(VERSION_PAL)
+    gMenuViewportCenterX = 153;
+    gMenuViewportCenterY = 115;
+#else
     gMenuViewportCenterX = 160;
     gMenuViewportCenterY = 120;
+#endif
 
     if ((gMenuForegroundRenderCallbackList != NULL) || (gMenuRenderCallbackList != NULL)) {
         gDPSetScissor(gRegionAllocPtr++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
@@ -665,7 +683,7 @@ void appendViewportDisplayLists(u8 frameIndex) {
         }
     }
 
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
     gDPPipeSync(gRegionAllocPtr++);
 #endif
     gDPSetScissor(gRegionAllocPtr++, G_SC_NON_INTERLACE, 0, 0, 320, 240);

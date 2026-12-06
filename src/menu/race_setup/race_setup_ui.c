@@ -376,7 +376,7 @@ RaceSetupSavePromptData gRaceSetupSavePromptData = {
 #else
     {
 #endif
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
 _("{COLOR:7}PLEASE SELECT\nTHE NUMBER OF\nPLAYERS."),
 }
 ,
@@ -1661,7 +1661,7 @@ void drawRaceSetupSaveStatusWidgets(TitleMenuWidgetActor *arg0) {
 #endif
                 state = 2;
                 drawMenuGlyphScript((s16)(actor->x[i] + state), (s16)(actor->y[i] + 0x10), text, 1, actor->alpha[i], 0);
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
             }
 #endif
 

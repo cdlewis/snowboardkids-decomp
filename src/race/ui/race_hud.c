@@ -19,6 +19,13 @@
 #include "game/engine/system_render.h"
 #include "game/race/flow/race_flow.h"
 
+/* PAL HUD layouts use a smaller inset within each viewport. */
+#if defined(VERSION_PAL)
+#define HUD_COORDINATE(ntsc, pal) (pal)
+#else
+#define HUD_COORDINATE(ntsc, pal) (ntsc)
+#endif
+
 #define ASSET_HANDLE(index) (gAssetHandles[index])
 
 #define RACE_HUD_MAIN_FONT_HANDLE (gAssetHandles[0x1C])
@@ -511,7 +518,7 @@ void drawTargetTimeChallengeHud(void *arg0) {
     s32 i;
 
     sprintf(buffer, "%2.2d", gRaceElapsedTimer.minutes);
-    x = 0x48;
+    x = HUD_COORDINATE(0x48, 0x44);
     for (i = 0; i < 2; i++) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
         x += 8;
@@ -531,8 +538,8 @@ void drawTargetTimeChallengeHud(void *arg0) {
         x += 8;
     }
 
-    drawAssetTableSprite(0x58, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36);
-    drawAssetTableSprite(0x70, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35);
+    drawAssetTableSprite(HUD_COORDINATE(0x58, 0x54), 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36);
+    drawAssetTableSprite(HUD_COORDINATE(0x70, 0x6C), 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35);
 
     if (gRaceChallengeFailed != 0) {
         drawAssetTableSprite(0x48, 0x54, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x4F);
@@ -553,8 +560,8 @@ void drawTargetTimeChallengeLabels(void *arg0) {
     char sp28[0x20];
     RaceTimer *targetTime;
 
-    drawMenuAsciiTextDefaultScale(0x48, 0x47, ASCII_TEXT("Lap Time"), 5);
-    drawMenuAsciiTextDefaultScale(0x32, -0x60, ASCII_TEXT("Target Time"), 7);
+    drawMenuAsciiTextDefaultScale(HUD_COORDINATE(0x48, 0x44), 0x47, ASCII_TEXT("Lap Time"), 5);
+    drawMenuAsciiTextDefaultScale(HUD_COORDINATE(0x32, 0x2E), -0x60, ASCII_TEXT("Target Time"), 7);
     targetTime = &gRaceCourseTargetTimes[gRaceCourseIndex.signedValue];
     sprintf(
         sp28,
@@ -563,7 +570,7 @@ void drawTargetTimeChallengeLabels(void *arg0) {
         targetTime->seconds,
         targetTime->fraction >> 8
     );
-    drawMenuAsciiTextDefaultScale(0x48, -0x57, sp28, 7);
+    drawMenuAsciiTextDefaultScale(HUD_COORDINATE(0x48, 0x44), -0x57, sp28, 7);
     sprintf(
         sp28,
         "*%d/%d",
@@ -583,7 +590,7 @@ void drawTimeTrialHud(void *arg0) {
     s32 i;
 
     sprintf(buffer, "%2.2d", gRaceElapsedTimer.minutes);
-    x = 0x48;
+    x = HUD_COORDINATE(0x48, 0x44);
     for (i = 0; i < 2; i++, x += 8) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
     }
@@ -600,8 +607,8 @@ void drawTimeTrialHud(void *arg0) {
         drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
     }
 
-    drawAssetTableSprite(0x58, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36);
-    drawAssetTableSprite(0x70, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35);
+    drawAssetTableSprite(HUD_COORDINATE(0x58, 0x54), 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36);
+    drawAssetTableSprite(HUD_COORDINATE(0x70, 0x6C), 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35);
 
     if (gRacePlayers[0].state.itemType != RACE_ITEM_NONE) {
         drawAssetTableSprite(
@@ -619,8 +626,8 @@ void drawTimeTrialHud(void *arg0) {
 void drawTimeTrialLabels(void *unused) {
     char bestLapText[0x20];
 
-    drawMenuAsciiTextDefaultScale(0x48, 0x47, ASCII_TEXT("Lap Time"), 5);
-    drawMenuAsciiTextDefaultScale(0x48, -0x61, ASCII_TEXT("Best Lap"), 7);
+    drawMenuAsciiTextDefaultScale(HUD_COORDINATE(0x48, 0x44), 0x47, ASCII_TEXT("Lap Time"), 5);
+    drawMenuAsciiTextDefaultScale(HUD_COORDINATE(0x48, 0x44), -0x61, ASCII_TEXT("Best Lap"), 7);
     sprintf(
         bestLapText,
         "%2.2d'%2.2d\"%2.2d",
@@ -628,7 +635,7 @@ void drawTimeTrialLabels(void *unused) {
         gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][0].seconds,
         gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][0].fraction >> 8
     );
-    drawMenuAsciiTextDefaultScale(0x48, -0x58, bestLapText, 7);
+    drawMenuAsciiTextDefaultScale(HUD_COORDINATE(0x48, 0x44), -0x58, bestLapText, 7);
 }
 
 void drawSinglePlayerRaceHud(void *arg0) {
@@ -804,13 +811,13 @@ void drawTwoPlayerRaceHud(void *arg0) {
     char buffer[5];
 
     if (gCurrentViewportIndex == 0) {
-        y = -0x28;
+        y = -HUD_COORDINATE(0x28, 0x24);
     } else {
-        y = 0x1A;
+        y = HUD_COORDINATE(0x1A, 0x16);
     }
 
     sprintf(buffer, "%5ld", gRacePlayers[gCurrentViewportIndex].state.score);
-    x = 0x50;
+    x = HUD_COORDINATE(0x50, 0x4C);
     if (gRacePlayers[gCurrentViewportIndex].state.score < 0x64) {
         color = 0x10;
     } else {
@@ -839,7 +846,7 @@ void drawTwoPlayerRaceHud(void *arg0) {
     if (gRacePlayers[gCurrentViewportIndex].state.shotPalette != 0) {
         drawScaledAssetTableSprite(
             -0x88,
-            -0x30,
+            -HUD_COORDINATE(0x30, 0x2C),
             getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
             gRaceHudShotTileOffsets[gRacePlayers[gCurrentViewportIndex].state.shotType] +
                 gRacePlayers[gCurrentViewportIndex].state.shotCount - 1,
@@ -848,7 +855,7 @@ void drawTwoPlayerRaceHud(void *arg0) {
     } else {
         drawAssetTableSprite(
             -0x88,
-            -0x30,
+            -HUD_COORDINATE(0x30, 0x2C),
             getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
             gRaceHudShotTileOffsets[gRacePlayers[gCurrentViewportIndex].state.shotType] +
                 gRacePlayers[gCurrentViewportIndex].state.shotCount - 1
@@ -858,7 +865,7 @@ void drawTwoPlayerRaceHud(void *arg0) {
     if (gRacePlayers[gCurrentViewportIndex].state.itemPalette != 0) {
         drawScaledAssetTableSprite(
             -0x68,
-            -0x30,
+            -HUD_COORDINATE(0x30, 0x2C),
             getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
             gRaceHudItemTileIds[gRacePlayers[gCurrentViewportIndex].state.itemType],
             gRacePlayers[gCurrentViewportIndex].state.itemPalette
@@ -866,7 +873,7 @@ void drawTwoPlayerRaceHud(void *arg0) {
     } else {
         drawAssetTableSprite(
             -0x68,
-            -0x30,
+            -HUD_COORDINATE(0x30, 0x2C),
             getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
             gRaceHudItemTileIds[gRacePlayers[gCurrentViewportIndex].state.itemType]
         );
@@ -874,17 +881,17 @@ void drawTwoPlayerRaceHud(void *arg0) {
 
     drawAssetTableSprite(
         -0x88,
-        0x12,
+        HUD_COORDINATE(0x12, 0x0E),
         getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
         gRacePlayers[gCurrentViewportIndex].state.rankIndex
     );
 
     if (gCurrentViewportIndex == 0) {
-        y = -0x30;
+        y = -HUD_COORDINATE(0x30, 0x2C);
     } else {
-        y = 0x2A;
+        y = HUD_COORDINATE(0x2A, 0x26);
     }
-    drawAssetTableSprite(0x58, y, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
+    drawAssetTableSprite(HUD_COORDINATE(0x58, 0x54), y, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
 }
 
 void drawTwoPlayerLapCounter(void *arg0) {
@@ -893,14 +900,14 @@ void drawTwoPlayerLapCounter(void *arg0) {
 
     viewportIndex = gCurrentViewportIndex;
     if (viewportIndex == 0) {
-        y = -0x30;
+        y = -HUD_COORDINATE(0x30, 0x2C);
     } else {
-        y = 0x2A;
+        y = HUD_COORDINATE(0x2A, 0x26);
     }
 
-    drawMenuAsciiChar(0x70, (s16)y, gRacePlayers[viewportIndex].state.lapDigit + '1', 2);
-    drawMenuAsciiChar(0x78, (s16)y, '/', 2);
-    drawMenuAsciiChar(0x80, (s16)y, gRaceLapCount + '0', 2);
+    drawMenuAsciiChar(HUD_COORDINATE(0x70, 0x6C), (s16)y, gRacePlayers[viewportIndex].state.lapDigit + '1', 2);
+    drawMenuAsciiChar(HUD_COORDINATE(0x78, 0x74), (s16)y, '/', 2);
+    drawMenuAsciiChar(HUD_COORDINATE(0x80, 0x7C), (s16)y, gRaceLapCount + '0', 2);
 }
 
 void drawMultiplayerRaceHud(void *arg0) {
@@ -908,8 +915,8 @@ void drawMultiplayerRaceHud(void *arg0) {
     AssetTable *texture;
 
     drawScaledAssetTableSprite(
-        0x38,
-        0x24,
+        HUD_COORDINATE(0x38, 0x34),
+        HUD_COORDINATE(0x24, 0x20),
         getRelocatableHeapBlockBase(RACE_HUD_MAIN_FONT_HANDLE),
         (gRaceHudCoinSpinnerFrame >> 1) + 4,
         1
@@ -931,13 +938,13 @@ void drawMultiplayerRaceHud(void *arg0) {
     drawScaledAssetTableSprite(-8, -0x38, texture, gRaceHudItemTileIds[player->state.itemType], player->state.itemPalette + 1);
 
     texture = getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE);
-    drawScaledAssetTableSprite(-0x4C, 0x18, texture, gRacePlayers[gCurrentViewportIndex].state.rankIndex, 1);
+    drawScaledAssetTableSprite(-HUD_COORDINATE(0x4C, 0x48), HUD_COORDINATE(0x18, 0x14), texture, gRacePlayers[gCurrentViewportIndex].state.rankIndex, 1);
 
     if (gCurrentViewportIndex < 2) {
-        drawAssetTableSprite(-0x44, -0x30, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
+        drawAssetTableSprite(-HUD_COORDINATE(0x44, 0x42), -HUD_COORDINATE(0x30, 0x2C), getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
         return;
     }
-    drawAssetTableSprite(0x14, -0x30, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
+    drawAssetTableSprite(HUD_COORDINATE(0x14, 0x12), -HUD_COORDINATE(0x30, 0x2C), getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
 }
 
 void drawMultiplayerScoreAndLapCounter(void *arg0) {
@@ -951,17 +958,17 @@ void drawMultiplayerScoreAndLapCounter(void *arg0) {
     } else {
         palette = 2;
     }
-    drawMenuAsciiTextDefaultScale(0x14, 0x28, buffer, palette);
+    drawMenuAsciiTextDefaultScale(HUD_COORDINATE(0x14, 0x10), HUD_COORDINATE(0x28, 0x24), buffer, palette);
 
     if (gCurrentViewportIndex < 2) {
-        x = -0x2C;
+        x = -HUD_COORDINATE(0x2C, 0x2A);
     } else {
-        x = 0x2C;
+        x = HUD_COORDINATE(0x2C, 0x2A);
     }
 
-    drawMenuAsciiChar((s16)x, -0x30, gRacePlayers[gCurrentViewportIndex].state.lapDigit + '1', 2);
-    drawMenuAsciiChar((s16)(x + 8), -0x30, 0x2F, 2);
-    drawMenuAsciiChar((s16)(x + 0x10), -0x30, gRaceLapCount + 0x30, 2);
+    drawMenuAsciiChar((s16)x, -HUD_COORDINATE(0x30, 0x2C), gRacePlayers[gCurrentViewportIndex].state.lapDigit + '1', 2);
+    drawMenuAsciiChar((s16)(x + 8), -HUD_COORDINATE(0x30, 0x2C), 0x2F, 2);
+    drawMenuAsciiChar((s16)(x + 0x10), -HUD_COORDINATE(0x30, 0x2C), gRaceLapCount + 0x30, 2);
 }
 
 void drawThreePlayerNoEntryPanel(void *arg0) {
@@ -1169,13 +1176,13 @@ void updateRaceHud(void) {
             for (i = 0; i < 2; i++) {
                 if (gRacePlayers[i].state.shotPalette != 0) {
                     if (gRacePlayers[i].state.shotPalette == 4) {
-                        spawnRaceUiSparkle(-0x88, -0x30, (s16)i, 0, 0);
+                        spawnRaceUiSparkle(-0x88, -HUD_COORDINATE(0x30, 0x2C), (s16)i, 0, 0);
                     }
                     gRacePlayers[i].state.shotPalette--;
                 }
                 if (gRacePlayers[i].state.itemPalette != 0) {
                     if (gRacePlayers[i].state.itemPalette == 4) {
-                        spawnRaceUiSparkle(-0x68, -0x30, (s16)i, 0, 1);
+                        spawnRaceUiSparkle(-0x68, -HUD_COORDINATE(0x30, 0x2C), (s16)i, 0, 1);
                     }
                     gRacePlayers[i].state.itemPalette--;
                 }

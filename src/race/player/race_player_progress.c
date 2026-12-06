@@ -6,13 +6,17 @@
 #include "game/race/player/race_player_progress.h"
 #include "game/race/ui/race_hud.h"
 
-#if defined(VERSION_JP)
-#define RANK_ARROW_DISTANCE 0x04000000
-#define RANK_ARROW_NEGATIVE_LIMIT ((s32)0xFC000001)
-#define SINGLE_PLAYER_RANK_INDEX(order, index) (index)
-#else
+#if defined(VERSION_US)
 #define RANK_ARROW_DISTANCE 0x03800000
 #define RANK_ARROW_NEGATIVE_LIMIT ((s32)0xFC800001)
+#else
+#define RANK_ARROW_DISTANCE 0x04000000
+#define RANK_ARROW_NEGATIVE_LIMIT ((s32)0xFC000001)
+#endif
+
+#if defined(VERSION_JP)
+#define SINGLE_PLAYER_RANK_INDEX(order, index) (index)
+#else
 #define SINGLE_PLAYER_RANK_INDEX(order, index) ((order)[index])
 #endif
 
@@ -296,16 +300,22 @@ void updateRacePlayerRankDisplay(void) {
                     break;
 
                 case 2:
-#if defined(VERSION_US)
+#if !defined(VERSION_JP)
+#if defined(VERSION_PAL)
+#else
                     if (gPlayerCount == 1) {
                         if (gRacePlayers[0].state.rankIndex < gRacePlayers[i].state.rankIndex) {
                             gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_RANK_BONUS;
                         } else {
+#endif
                             gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_YIELD;
+#if defined(VERSION_PAL)
+#else
                         }
                     } else {
                         gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_YIELD;
                     }
+#endif
 #else
                     gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_YIELD;
 #endif
