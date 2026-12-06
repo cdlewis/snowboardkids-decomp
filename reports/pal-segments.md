@@ -7,7 +7,7 @@ Compared verified US, JP, and PAL ROMs and ELF function extents using `tools/mat
 The paths identify corresponding US/JP source groups. They do not establish the original PAL compilation units. Similarity evidence locates file starts. Whole-function matches supply function identities; corresponding address operands identify additional referenced symbols.
 
 - CPU text: 210 named source groups (194 C, 16 assembly), plus explicit zero padding at ROM `0xA5A50..0xA5AB0`.
-- PAL compiles 2,091 of 2,129 identified functions from C (98.2%). The audit reports zero remaining reusable instruction matches against either reference region.
+- PAL compiles 2,105 of 2,129 identified functions from C (98.9%). The audit reports zero remaining reusable instruction matches against either reference region.
 - Partial conversions live in `src/pal/`, with reused US/JP C bodies and PAL `GLOBAL_ASM` placeholders. Shared source is used only for completely matching units.
 - Data and rodata retain their original group boundaries, with C ownership where verified. The PAL audio scheduler has an additional rodata range at `0xE2A90..0xE2AA0`.
 - Main BSS uses the US group boundaries shifted by `0x440`, established from corresponding address operands. Runtime buffers remain separate.
@@ -257,7 +257,7 @@ All asset ranges use `bin` extraction initially. Semantic US decoders are not as
 
 ## Shared C reuse
 
-Complete unchanged units reuse shared sources. Partial units retain separate plain C copies under `src/pal/`, combining verified US/JP function bodies with PAL assembly placeholders. PAL-specific data and regional differences stay in those copies. The resulting ROM verifies instruction scheduling, symbol bindings, constants, data and BSS placement together. The remaining 38 assembly functions have no reusable C instruction match from either reference build.
+Complete unchanged units reuse shared sources. Partial units retain separate plain C copies under `src/pal/`, combining verified US/JP function bodies with PAL assembly placeholders. PAL-specific data and regional differences stay in those copies. The resulting ROM verifies instruction scheduling, symbol bindings, constants, data and BSS placement together. All PAL C source files are free of assembly placeholders. The remaining 24 assembly functions are original boot and libultra assembly routines (cache, interrupt, exception, TLB, register access, and memory-copy primitives).
 
 ## Validation
 

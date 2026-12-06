@@ -1,4 +1,4 @@
-/* PAL copy: regional C and remaining PAL assembly. */
+/* PAL regional implementation. */
 #include "game/race/race_state.h"
 #include "game/engine/game_task_scheduler.h"
 #include "common.h"
@@ -7,8 +7,8 @@
 #include "game/race/player/race_player_progress.h"
 #include "game/race/ui/race_hud.h"
 
-#define RANK_ARROW_DISTANCE 0x03800000
-#define RANK_ARROW_NEGATIVE_LIMIT ((s32)0xFC800001)
+#define RANK_ARROW_DISTANCE 0x04000000
+#define RANK_ARROW_NEGATIVE_LIMIT ((s32)0xFC000001)
 #define SINGLE_PLAYER_RANK_INDEX(order, index) ((order)[index])
 
 char gRacePlayerProgressUnusedData[4] = "\t\t\t";
@@ -151,7 +151,175 @@ u8 gSinglePlayerRankDisplayPatternFourth[12] = { 0, 2, 1, 0 };
 
 /* Same offset scale and Animal Land constants as the smoother, without racer state. */
 
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/player/race_player_progress/func_8007B0F0.s")
+void updateRacePlayerRankDisplay(void) {
+    s32 deltaX;
+    s32 deltaZ;
+    s32 i;
+    s32 order[RACE_PLAYER_COUNT];
+    s32 j;
+    s32 temp;
+
+    if (gRaceSplitscreenMode != 0) {
+        return;
+    }
+
+    order[0] = 0;
+    order[1] = 1;
+    order[2] = 2;
+    order[3] = 3;
+
+    for (i = 0; i < 3; i++) {
+        for (j = i; j < RACE_PLAYER_COUNT; j++) {
+            if (gRacePlayers[order[j]].state.rankIndex < gRacePlayers[order[i]].state.rankIndex) {
+                temp = order[i];
+                order[i] = order[j];
+                order[j] = temp;
+            }
+        }
+    }
+
+    switch (gPlayerCount) {
+        case 1:
+            i = 0;
+            if (gRacePlayers[0].state.rankIndex == 0) {
+                for (j = 0; j < RACE_PLAYER_COUNT; j++) {
+                    if (gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].isCpu) {
+                        gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].state.displayRank = gSinglePlayerRankDisplayPatternFirst[i];
+                        gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].state.rankTargetPlayer = 0;
+                        i++;
+                    }
+                }
+            }
+
+            i = 0;
+            if (gRacePlayers[0].state.rankIndex == 1) {
+                for (j = 0; j < RACE_PLAYER_COUNT; j++) {
+                    if (gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].isCpu) {
+                        gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].state.displayRank = gSinglePlayerRankDisplayPatternSecond[i];
+                        gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].state.rankTargetPlayer = 0;
+                        i++;
+                    }
+                }
+            }
+
+            i = 0;
+            if (gRacePlayers[0].state.rankIndex == 2) {
+                for (j = 0; j < RACE_PLAYER_COUNT; j++) {
+                    if (gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].isCpu) {
+                        gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].state.displayRank = gSinglePlayerRankDisplayPatternThird[i];
+                        gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].state.rankTargetPlayer = 0;
+                        i++;
+                    }
+                }
+            }
+
+            i = 0;
+            if (gRacePlayers[0].state.rankIndex == 3) {
+                for (j = 0; j < RACE_PLAYER_COUNT; j++) {
+                    if (gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].isCpu) {
+                        gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].state.displayRank = gSinglePlayerRankDisplayPatternFourth[i];
+                        gRacePlayers[SINGLE_PLAYER_RANK_INDEX(order, j)].state.rankTargetPlayer = 0;
+                        i++;
+                    }
+                }
+            }
+            break;
+
+        case 2:
+            if (gRacePlayers[1].state.rankIndex >= gRacePlayers[0].state.rankIndex) {
+                if (gRacePlayers[1].state.rankIndex == 3) {
+                    if (gRacePlayers[3].state.rankIndex >= gRacePlayers[2].state.rankIndex) {
+                        gRacePlayers[2].state.displayRank = 2;
+                        gRacePlayers[3].state.displayRank = 1;
+                    } else {
+                        gRacePlayers[2].state.displayRank = 1;
+                        gRacePlayers[3].state.displayRank = 2;
+                    }
+                } else if (gRacePlayers[3].state.rankIndex >= gRacePlayers[2].state.rankIndex) {
+                    gRacePlayers[2].state.displayRank = 1;
+                    gRacePlayers[3].state.displayRank = 2;
+                } else {
+                    gRacePlayers[2].state.displayRank = 2;
+                    gRacePlayers[3].state.displayRank = 1;
+                }
+                gRacePlayers[2].state.rankTargetPlayer = 1;
+                gRacePlayers[3].state.rankTargetPlayer = 1;
+            } else {
+                if (gRacePlayers[0].state.rankIndex == 3) {
+                    if (gRacePlayers[3].state.rankIndex >= gRacePlayers[2].state.rankIndex) {
+                        gRacePlayers[2].state.displayRank = 2;
+                        gRacePlayers[3].state.displayRank = 1;
+                    } else {
+                        gRacePlayers[2].state.displayRank = 1;
+                        gRacePlayers[3].state.displayRank = 2;
+                    }
+                } else if (gRacePlayers[3].state.rankIndex >= gRacePlayers[2].state.rankIndex) {
+                    gRacePlayers[2].state.displayRank = 1;
+                    gRacePlayers[3].state.displayRank = 2;
+                } else {
+                    gRacePlayers[2].state.displayRank = 2;
+                    gRacePlayers[3].state.displayRank = 1;
+                }
+                gRacePlayers[2].state.rankTargetPlayer = 0;
+                gRacePlayers[3].state.rankTargetPlayer = 0;
+            }
+            break;
+
+        case 3:
+            gRacePlayers[3].state.rankTargetPlayer = 0;
+            gRacePlayers[3].state.displayRank = 1;
+            if (gRacePlayers[gRacePlayers[3].state.rankTargetPlayer].state.rankIndex < gRacePlayers[1].state.rankIndex) {
+                gRacePlayers[3].state.rankTargetPlayer = 1;
+            }
+            if (gRacePlayers[gRacePlayers[3].state.rankTargetPlayer].state.rankIndex < gRacePlayers[2].state.rankIndex) {
+                gRacePlayers[3].state.rankTargetPlayer = 2;
+            }
+            break;
+    }
+
+    for (i = 0; i < RACE_PLAYER_COUNT; i++) {
+        if (gRacePlayers[i].isCpu) {
+            switch (gRacePlayers[i].state.displayRank) {
+                case 0:
+                    gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_RANK_BONUS;
+                    break;
+
+                case 1:
+                    gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_RANK_BONUS;
+                    deltaX = gRacePlayers[gRacePlayers[i].state.rankTargetPlayer].state.pos.x - gRacePlayers[i].state.pos.x;
+                    deltaZ = gRacePlayers[gRacePlayers[i].state.rankTargetPlayer].state.pos.z - gRacePlayers[i].state.pos.z;
+                    if ((deltaX >= RANK_ARROW_DISTANCE) || (deltaX < RANK_ARROW_NEGATIVE_LIMIT) ||
+                        (deltaZ >= RANK_ARROW_DISTANCE) || (deltaZ < RANK_ARROW_NEGATIVE_LIMIT)) {
+                        if (gRacePlayers[gRacePlayers[i].state.rankTargetPlayer].state.rankIndex < gRacePlayers[i].state.rankIndex) {
+                            gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_CATCH_UP;
+                        } else {
+                            gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_SLOW_DOWN;
+                        }
+                    }
+                    break;
+
+                case 2:
+
+
+
+
+
+
+
+
+
+
+
+                    gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_YIELD;
+
+                    break;
+            }
+            if (gRacePlayers[i].characterId == 5) {
+                gRacePlayers[i].state.cpuPaceMode = RACE_CPU_PACE_RANK_BONUS;
+            }
+        }
+    }
+}
 
 void updateRacePlayerCheckpointEvents(RacePlayer *player) {
     RacePlayerCheckpointEvent *eventList;

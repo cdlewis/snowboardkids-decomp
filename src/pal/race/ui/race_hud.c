@@ -1,4 +1,4 @@
-/* PAL copy: verified C and PAL assembly; consolidate after the whole file matches. */
+/* PAL regional implementation. */
 #include "font_encoding.h"
 #include "game/race/items/race_items.h"
 #include "game/race/race_state.h"
@@ -523,19 +523,137 @@ void drawScoreAttackChallengeLabels(void *arg0) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/func_80078C3C.s")
+void drawTargetTimeChallengeHud(void *arg0) {
+    char buffer[12];
+    s32 x;
+    s32 i;
+
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.minutes);
+    x = 0x44;
+    for (i = 0; i < 2; i++) {
+        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
+        x += 8;
+    }
+
+    x += 8;
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.seconds);
+    for (i = 0; i < 2; i++) {
+        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
+        x += 8;
+    }
+
+    x += 8;
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.fraction >> 8);
+    for (i = 0; i != 2; i++) {
+        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
+        x += 8;
+    }
+
+    drawAssetTableSprite(0x54, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36);
+    drawAssetTableSprite(0x6C, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35);
+
+    if (gRaceChallengeFailed != 0) {
+        drawAssetTableSprite(0x48, 0x54, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x4F);
+    }
+
+    drawAssetTableSprite(-0x88, -0x60, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), gRaceHudItemTileIds[1]);
+    drawAssetTableSprite(-0x88, 0x40, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x24);
+    drawAssetTableSprite(-0x88, 0x40, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x25);
+
+    sprintf(buffer, "%d", gRacePlayers[0].state.collectedCourseCoinMarkerCount);
+    drawAssetTableSprite(-0x60, -0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[0] - 5);
+    if (buffer[1] != 0) {
+        drawAssetTableSprite(-0x58, -0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[1] - 5);
+    }
+}
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/func_80078F08.s")
+void drawTargetTimeChallengeLabels(void *arg0) {
+    char sp28[0x20];
+    RaceTimer *targetTime;
+
+    drawMenuAsciiTextDefaultScale(0x44, 0x47, ASCII_TEXT("Lap Time"), 5);
+    drawMenuAsciiTextDefaultScale(0x2E, -0x60, ASCII_TEXT("Target Time"), 7);
+    targetTime = &gRaceCourseTargetTimes[gRaceCourseIndex.signedValue];
+    sprintf(
+        sp28,
+        "%2.2d'%2.2d\"%2.2d",
+        targetTime->minutes,
+        targetTime->seconds,
+        targetTime->fraction >> 8
+    );
+    drawMenuAsciiTextDefaultScale(0x44, -0x57, sp28, 7);
+    sprintf(
+        sp28,
+        "*%d/%d",
+        gRacePlayers[0].state.collectedCourseCoinMarkerCount,
+        gRacePlayers[0].state.totalCourseCoinMarkerCount
+    );
+    sp28[1] = ' ';
+    if (sp28[2] != '/') {
+        sp28[2] = ' ';
+    }
+    drawMenuAsciiTextDefaultScale(-0x68, -0x48, sp28, 6);
+}
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/func_80078FF4.s")
+void drawTimeTrialHud(void *arg0) {
+    char buffer[0xC];
+    s32 x;
+    s32 i;
+
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.minutes);
+    x = 0x44;
+    for (i = 0; i < 2; i++, x += 8) {
+        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
+    }
+
+    x += 8;
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.seconds);
+    for (i = 0; i < 2; i++, x += 8) {
+        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
+    }
+
+    x += 8;
+    sprintf(buffer, "%2.2d", gRaceElapsedTimer.fraction >> 8);
+    for (i = 0; i != 2; i++, x += 8) {
+        drawAssetTableSprite((s16)x, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), (u8)buffer[i] - 5);
+    }
+
+    drawAssetTableSprite(0x54, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x36);
+    drawAssetTableSprite(0x6C, 0x50, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x35);
+
+    if (gRacePlayers[0].state.itemType != RACE_ITEM_NONE) {
+        drawAssetTableSprite(
+            -0x10,
+            -0x60,
+            getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+            gRaceHudItemTileIds[gRacePlayers[0].state.itemType]
+        );
+    }
+
+    drawAssetTableSprite(-0x88, 0x40, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x24);
+    drawAssetTableSprite(-0x88, 0x40, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x2A);
+}
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/func_80079234.s")
+void drawTimeTrialLabels(void *unused) {
+    char bestLapText[0x20];
+
+    drawMenuAsciiTextDefaultScale(0x44, 0x47, ASCII_TEXT("Lap Time"), 5);
+    drawMenuAsciiTextDefaultScale(0x44, -0x61, ASCII_TEXT("Best Lap"), 7);
+    sprintf(
+        bestLapText,
+        "%2.2d'%2.2d\"%2.2d",
+        gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][0].minutes,
+        gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][0].seconds,
+        gGameSaveDataBuffer[0].timeTrialRecords[gRaceCourseIndex.signedValue][0].fraction >> 8
+    );
+    drawMenuAsciiTextDefaultScale(0x44, -0x58, bestLapText, 7);
+}
 // clang-format on
 
 // clang-format off
@@ -706,19 +824,180 @@ void drawTrainingRaceHud(void *arg0) {
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/func_8007987C.s")
+void drawTwoPlayerRaceHud(void *arg0) {
+    volatile u8 padding[0x18];
+    s32 y;
+    s32 x;
+    s32 color;
+    s32 i;
+    char buffer[5];
+
+    if (gCurrentViewportIndex == 0) {
+        y = -0x24;
+    } else {
+        y = 0x16;
+    }
+
+    sprintf(buffer, "%5ld", gRacePlayers[gCurrentViewportIndex].state.score);
+    x = 0x4C;
+    if (gRacePlayers[gCurrentViewportIndex].state.score < 0x64) {
+        color = 0x10;
+    } else {
+        color = 0xE;
+    }
+
+    for (i = 0; i < 5; i++, x += 8) {
+        if (buffer[i] != ' ') {
+            drawAssetTableSpriteWithExplicitPalette(
+                x,
+                y,
+                getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+                buffer[i] - 5,
+                color
+            );
+        }
+    }
+
+    drawAssetTableSprite(
+        0x78,
+        y,
+        getRelocatableHeapBlockBase(RACE_HUD_MAIN_FONT_HANDLE),
+        (gRaceHudCoinSpinnerFrame >> 1) + 4
+    );
+
+    if (gRacePlayers[gCurrentViewportIndex].state.shotPalette != 0) {
+        drawScaledAssetTableSprite(
+            -0x88,
+            -0x2C,
+            getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+            gRaceHudShotTileOffsets[gRacePlayers[gCurrentViewportIndex].state.shotType] +
+                gRacePlayers[gCurrentViewportIndex].state.shotCount - 1,
+            gRacePlayers[gCurrentViewportIndex].state.shotPalette
+        );
+    } else {
+        drawAssetTableSprite(
+            -0x88,
+            -0x2C,
+            getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+            gRaceHudShotTileOffsets[gRacePlayers[gCurrentViewportIndex].state.shotType] +
+                gRacePlayers[gCurrentViewportIndex].state.shotCount - 1
+        );
+    }
+
+    if (gRacePlayers[gCurrentViewportIndex].state.itemPalette != 0) {
+        drawScaledAssetTableSprite(
+            -0x68,
+            -0x2C,
+            getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+            gRaceHudItemTileIds[gRacePlayers[gCurrentViewportIndex].state.itemType],
+            gRacePlayers[gCurrentViewportIndex].state.itemPalette
+        );
+    } else {
+        drawAssetTableSprite(
+            -0x68,
+            -0x2C,
+            getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+            gRaceHudItemTileIds[gRacePlayers[gCurrentViewportIndex].state.itemType]
+        );
+    }
+
+    drawAssetTableSprite(
+        -0x88,
+        0x0E,
+        getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE),
+        gRacePlayers[gCurrentViewportIndex].state.rankIndex
+    );
+
+    if (gCurrentViewportIndex == 0) {
+        y = -0x2C;
+    } else {
+        y = 0x26;
+    }
+    drawAssetTableSprite(0x54, y, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
+}
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/func_80079CE8.s")
+void drawTwoPlayerLapCounter(void *arg0) {
+    s32 y;
+    s32 viewportIndex;
+
+    viewportIndex = gCurrentViewportIndex;
+    if (viewportIndex == 0) {
+        y = -0x2C;
+    } else {
+        y = 0x26;
+    }
+
+    drawMenuAsciiChar(0x6C, (s16)y, gRacePlayers[viewportIndex].state.lapDigit + '1', 2);
+    drawMenuAsciiChar(0x74, (s16)y, '/', 2);
+    drawMenuAsciiChar(0x7C, (s16)y, gRaceLapCount + '0', 2);
+}
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/func_80079DA4.s")
+void drawMultiplayerRaceHud(void *arg0) {
+    RacePlayer *player;
+    AssetTable *texture;
+
+    drawScaledAssetTableSprite(
+        0x34,
+        0x20,
+        getRelocatableHeapBlockBase(RACE_HUD_MAIN_FONT_HANDLE),
+        (gRaceHudCoinSpinnerFrame >> 1) + 4,
+        1
+    );
+
+    texture = getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE);
+    player = &gRacePlayers[gCurrentViewportIndex];
+    drawScaledAssetTableSprite(
+        -0x18,
+        -0x38,
+        texture,
+        gRaceHudShotTileOffsets[gRacePlayers[gCurrentViewportIndex].state.shotType] +
+            gRacePlayers[gCurrentViewportIndex].state.shotCount - 1,
+        player->state.shotPalette + 1
+    );
+
+    texture = getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE);
+    player = &gRacePlayers[gCurrentViewportIndex];
+    drawScaledAssetTableSprite(-8, -0x38, texture, gRaceHudItemTileIds[player->state.itemType], player->state.itemPalette + 1);
+
+    texture = getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE);
+    drawScaledAssetTableSprite(-0x48, 0x14, texture, gRacePlayers[gCurrentViewportIndex].state.rankIndex, 1);
+
+    if (gCurrentViewportIndex < 2) {
+        drawAssetTableSprite(-0x42, -0x2C, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
+        return;
+    }
+    drawAssetTableSprite(0x12, -0x2C, getRelocatableHeapBlockBase(RACE_HUD_POPUP_FONT_HANDLE), 0x1A);
+}
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/func_80079FA8.s")
+void drawMultiplayerScoreAndLapCounter(void *arg0) {
+    s32 x;
+    s32 palette;
+    char buffer[0x20];
+
+    sprintf(buffer, "%5ld", gRacePlayers[gCurrentViewportIndex].state.score);
+    if (gRacePlayers[gCurrentViewportIndex].state.score < 0x64) {
+        palette = 1;
+    } else {
+        palette = 2;
+    }
+    drawMenuAsciiTextDefaultScale(0x10, 0x24, buffer, palette);
+
+    if (gCurrentViewportIndex < 2) {
+        x = -0x2A;
+    } else {
+        x = 0x2A;
+    }
+
+    drawMenuAsciiChar((s16)x, -0x2C, gRacePlayers[gCurrentViewportIndex].state.lapDigit + '1', 2);
+    drawMenuAsciiChar((s16)(x + 8), -0x2C, 0x2F, 2);
+    drawMenuAsciiChar((s16)(x + 0x10), -0x2C, gRaceLapCount + 0x30, 2);
+}
 // clang-format on
 
 void drawThreePlayerNoEntryPanel(void *arg0) {
@@ -899,7 +1178,161 @@ void updateRaceCourseProgressMeter(void) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/race/ui/race_hud/updateRaceHud.s")
+void updateRaceHud(void) {
+    s32 i;
+
+    gRaceHudCoinSpinnerFrame++;
+    if (gRaceHudCoinSpinnerFrame >= 12) {
+        gRaceHudCoinSpinnerFrame = 0;
+    }
+
+    switch (*(u16 *)&gRaceHudMode) {
+        case RACE_HUD_MODE_ONE_PLAYER:
+            if (gRacePlayers[0].state.shotPalette != 0) {
+                if (gRacePlayers[0].state.shotPalette == 4) {
+                    spawnRaceUiSparkle(-0x20, -0x60, 0, 0, 0);
+                }
+                gRacePlayers[0].state.shotPalette--;
+            }
+            if (gRacePlayers[0].state.itemPalette != 0) {
+                if (gRacePlayers[0].state.itemPalette == 4) {
+                    spawnRaceUiSparkle(0, -0x60, 0, 0, 1);
+                }
+                gRacePlayers[0].state.itemPalette--;
+            }
+            addRenderCallback(&gRaceOverlayRenderCallbackList, drawSinglePlayerRaceHud, 0);
+            addRenderCallback(&gRaceForegroundRenderCallbackList, noopRaceHudCallback, 0);
+            updateRaceCourseProgressMeter();
+            return;
+        case RACE_HUD_MODE_TWO_PLAYER:
+            for (i = 0; i < 2; i++) {
+                if (gRacePlayers[i].state.shotPalette != 0) {
+                    if (gRacePlayers[i].state.shotPalette == 4) {
+                        spawnRaceUiSparkle(-0x88, -0x2C, (s16)i, 0, 0);
+                    }
+                    gRacePlayers[i].state.shotPalette--;
+                }
+                if (gRacePlayers[i].state.itemPalette != 0) {
+                    if (gRacePlayers[i].state.itemPalette == 4) {
+                        spawnRaceUiSparkle(-0x68, -0x2C, (s16)i, 0, 1);
+                    }
+                    gRacePlayers[i].state.itemPalette--;
+                }
+            }
+            addRenderCallback(&gRaceOverlayRenderCallbackList, drawTwoPlayerRaceHud, 0);
+            addRenderCallback(&gRaceForegroundRenderCallbackList, drawTwoPlayerLapCounter, 0);
+            updateRaceCourseProgressMeter();
+            return;
+        case RACE_HUD_MODE_FOUR_PLAYER:
+            if (gRacePlayers[3].state.shotPalette != 0) {
+                if (gRacePlayers[3].state.shotPalette == 4) {
+                    spawnRaceUiSparkle(-0x10, -0x30, 3, 1, 0);
+                }
+                gRacePlayers[3].state.shotPalette--;
+            }
+            if (gRacePlayers[3].state.itemPalette != 0) {
+                if (gRacePlayers[3].state.itemPalette == 4) {
+                    spawnRaceUiSparkle(0, -0x30, 3, 1, 1);
+                }
+                gRacePlayers[3].state.itemPalette--;
+            }
+        case RACE_HUD_MODE_THREE_PLAYER:
+            for (i = 0; i < 3; i++) {
+                if (gRacePlayers[i].state.shotPalette != 0) {
+                    if (gRacePlayers[i].state.shotPalette == 4) {
+                        spawnRaceUiSparkle(-0x10, -0x30, (s16)i, 1, 0);
+                    }
+                    gRacePlayers[i].state.shotPalette--;
+                }
+                if (gRacePlayers[i].state.itemPalette != 0) {
+                    if (gRacePlayers[i].state.itemPalette == 4) {
+                        spawnRaceUiSparkle(0, -0x30, (s16)i, 1, 1);
+                    }
+                    gRacePlayers[i].state.itemPalette--;
+                }
+            }
+            addRenderCallback(&gRaceOverlayRenderCallbackList, drawMultiplayerRaceHud, 0);
+            addRenderCallback(&gRaceForegroundRenderCallbackList, drawMultiplayerScoreAndLapCounter, 0);
+            updateRaceCourseProgressMeter();
+            if ((s16)gRaceHudMode == RACE_HUD_MODE_THREE_PLAYER) {
+                addRenderCallback(&gMenuRenderCallbackList, drawThreePlayerNoEntryPanel, 0);
+            }
+            return;
+        case RACE_HUD_MODE_TIME_TRIAL: {
+            s32 sp40;
+            s32 sp3C;
+
+            if (!(gMenuFlowState & 3)) {
+                incrementRaceElapsedTimer();
+                if (gRaceTimeTrialFinishRecorded == 0) {
+                    getRacePlayerRankingProgress(0, &sp40, &sp3C);
+                    if ((gRaceCourseStartEntries[gRaceCourseIndex.signedValue].finishLinePathIndex * 8) < sp40) {
+                        gRaceTimeTrialFinishTime = gRaceElapsedTimer;
+                        gRaceTimeTrialFinishRecorded = 1;
+                        createCallbackTask((CallbackTaskCallback)initTimeTrialRecordDeltaPopup, 0, 0);
+                    }
+                }
+            }
+            addRenderCallback(&gRaceOverlayRenderCallbackList, drawTimeTrialHud, 0);
+            addRenderCallback(&gRaceForegroundRenderCallbackList, drawTimeTrialLabels, 0);
+            return;
+        }
+        case RACE_HUD_MODE_TARGET_TIME_CHALLENGE: {
+            RaceTimer sp38;
+
+            if (!(gMenuFlowState & 3)) {
+                incrementRaceElapsedTimer();
+            }
+            if (calculateRaceTimerDelta(
+                    &gRaceCourseTargetTimes[gRaceCourseIndex.signedValue],
+                    &gRaceElapsedTimer,
+                    &sp38
+                ) != 0) {
+                gRaceChallengeFailed = 1;
+            }
+            addRenderCallback(&gRaceOverlayRenderCallbackList, drawTargetTimeChallengeHud, 0);
+            addRenderCallback(&gRaceForegroundRenderCallbackList, drawTargetTimeChallengeLabels, 0);
+            return;
+        }
+        case RACE_HUD_MODE_SCORE_ATTACK:
+            if (!(gMenuFlowState & 3)) {
+                decrementRaceChallengeTimeLimit();
+            }
+            if ((gRaceChallengeTimeLimit.minutes == 0) && (gRaceChallengeTimeLimit.seconds == 0) &&
+                (gRaceChallengeTimeLimit.fraction == 0)) {
+                gRaceChallengeFailed = 1;
+            }
+            addRenderCallback(&gRaceOverlayRenderCallbackList, drawScoreAttackChallengeHud, 0);
+            addRenderCallback(&gRaceForegroundRenderCallbackList, drawScoreAttackChallengeLabels, 0);
+            return;
+        case RACE_HUD_MODE_TRICK_ATTACK:
+            if (!(gMenuFlowState & 3)) {
+                decrementRaceChallengeTimeLimit();
+            }
+            if ((gRaceChallengeTimeLimit.minutes == 0) && (gRaceChallengeTimeLimit.seconds == 0) &&
+                (gRaceChallengeTimeLimit.fraction == 0)) {
+                gRaceChallengeFailed = 1;
+            }
+            addRenderCallback(&gRaceOverlayRenderCallbackList, drawTrickAttackChallengeHud, 0);
+            addRenderCallback(&gRaceForegroundRenderCallbackList, drawTrickAttackChallengeLabels, 0);
+            return;
+        case RACE_HUD_MODE_TRAINING_OR_DEMO:
+            if (gRacePlayers[0].state.shotPalette != 0) {
+                if (gRacePlayers[0].state.shotPalette == 4) {
+                    spawnRaceUiSparkle(-0x20, -0x60, 0, 0, 0);
+                }
+                gRacePlayers[0].state.shotPalette--;
+            }
+            if (gRacePlayers[0].state.itemPalette != 0) {
+                if (gRacePlayers[0].state.itemPalette == 4) {
+                    spawnRaceUiSparkle(0, -0x60, 0, 0, 1);
+                }
+                gRacePlayers[0].state.itemPalette--;
+            }
+            addRenderCallback(&gRaceOverlayRenderCallbackList, drawTrainingRaceHud, 0);
+            return;
+    }
+}
 // clang-format on
 
 s32 calculateRaceTimerDelta(RaceTimer *arg0, RaceTimer *arg1, RaceTimer *arg2) {

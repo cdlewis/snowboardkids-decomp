@@ -1,4 +1,4 @@
-/* PAL copy: verified C and PAL assembly; consolidate after the whole file matches. */
+/* PAL regional implementation. */
 #include "game/engine/runtime_memory.h"
 #include "common.h"
 #include "game/race/camera/race_camera.h"
@@ -231,11 +231,143 @@ void bootThreadMain(void *arg) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/engine/system_runtime/func_800995D0.s")
+void initGameSystems(void) {
+    osCreateMesgQueue(&gRomDmaQueue, gRomDmaMessages, 1);
+    osCreateMesgQueue(&gSchedulerClientQueue, gSchedulerClientMessages, 2);
+    osCreateMesgQueue(&gControllerInputUpdateQueue, gControllerInputUpdateMessages, 8);
+    osCreateMesgQueue(&gFramebufferRenderDoneQueue, gFramebufferRenderDoneMessages, 8);
+
+
+
+    initScheduler(&gSchedulerState, 44, SCHEDULER_RETRACE_INTERVAL);
+    addSchedulerClient(&gSchedulerState, &gMainSchedulerClient, &gSchedulerClientQueue);
+    initRelocatableHeap();
+    initMenuAssetHandles();
+    allocRenderCallbackScratchBuffer();
+    allocMenuRenderScratchBuffers();
+    initGameTaskScheduler();
+    initFramebufferRenderTaskState();
+    initControllerSubsystem();
+    resetAllViewports();
+    initSoundManager();
+    createGameTask(0, initStartupControllerPakFlow, STARTUP_CALLBACK_PRIORITY);
+    gRaceRecordSettingsEnabled = 0;
+    gRaceCourseModelEffectsDisabled = 0;
+    gRaceCourseOverlayEffectsDisabled = 0;
+    gRaceRumbleEnabled = 0;
+    gRumblePakConnectedMask = 0;
+}
 // clang-format on
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/engine/system_runtime/gameThreadMain.s")
+void gameThreadMain(void *arg0) {
+    OSMesg msg;
+    s32 skipGameUpdate;
+    s32 finalType;
+    volatile s32 done;
+
+    msg = NULL;
+    /* Update on the first scheduler-client message, then alternate phases. */
+    skipGameUpdate = 0;
+    done = 0;
+    initGameSystems();
+
+    while ((u64)1) {
+        if ((osRecvMesg(&gFramebufferRenderDoneQueue, &msg, OS_MESG_NOBLOCK) != 0) &&
+            (osRecvMesg(&gControllerInputUpdateQueue, &msg, OS_MESG_NOBLOCK) != 0) &&
+            (osRecvMesg(&gSchedulerClientQueue, &msg, OS_MESG_NOBLOCK) != 0)) {
+            continue;
+        }
+
+        switch (*(s16 *)msg) {
+            case 1:
+                gLastSchedulerRetraceCounter = gRetraceCounter;
+                if (skipGameUpdate == 0) {
+                    skipGameUpdate = 1;
+                    updateGameTaskScheduler();
+                    updateSoundManager();
+                    serviceRumbleMotorRequest(0);
+                    serviceRumbleMotorRequest(1);
+                    serviceRumbleMotorRequest(2);
+                    serviceRumbleMotorRequest(3);
+                    requestControllerRead();
+                } else {
+                    skipGameUpdate = 0;
+                }
+                break;
+            case 5:
+                gPendingFramebufferSwapCount++;
+                gFrameRenderTasks[0].status = gFrameRenderTaskStatuses[0][0] & 0xFFFE;
+                break;
+            case 6:
+                gPendingFramebufferSwapCount++;
+                gFrameRenderTasks[1].status = gFrameRenderTaskStatuses[1][0] & 0xFFFE;
+                break;
+            case 3:
+                done = 1;
+                break;
+            case 9:
+                updateControllerInputState();
+                break;
+        }
+        if (done != 0) {
+            break;
+        }
+    }
+
+    fadeOutAllMusicSequences();
+    osViSetXScale(1.0f);
+    osViSetYScale(1.0f);
+    osViBlack(1);
+    requestRumbleMotorInit(0);
+    requestRumbleMotorInit(1);
+    requestRumbleMotorInit(2);
+    requestRumbleMotorInit(3);
+    serviceRumbleMotorRequest(0);
+    serviceRumbleMotorRequest(1);
+    serviceRumbleMotorRequest(2);
+    serviceRumbleMotorRequest(3);
+    requestRumbleMotorInit(0);
+    requestRumbleMotorInit(1);
+    requestRumbleMotorInit(2);
+    requestRumbleMotorInit(3);
+    serviceRumbleMotorRequest(0);
+    serviceRumbleMotorRequest(1);
+    serviceRumbleMotorRequest(2);
+    serviceRumbleMotorRequest(3);
+    requestRumbleMotorInit(0);
+    requestRumbleMotorInit(1);
+    requestRumbleMotorInit(2);
+    requestRumbleMotorInit(3);
+    serviceRumbleMotorRequest(0);
+    serviceRumbleMotorRequest(1);
+    serviceRumbleMotorRequest(2);
+    serviceRumbleMotorRequest(3);
+
+    finalType = 1;
+loop_16:
+    while (1) {
+    loop_17:
+        if ((osRecvMesg(&gFramebufferRenderDoneQueue, &msg, OS_MESG_NOBLOCK) != 0) &&
+            (osRecvMesg(&gControllerInputUpdateQueue, &msg, OS_MESG_NOBLOCK) != 0) &&
+            (osRecvMesg(&gSchedulerClientQueue, &msg, OS_MESG_NOBLOCK) != 0)) {
+            goto loop_17;
+        }
+        if (*(s16 *)msg == finalType) {
+            break;
+        }
+    }
+
+    requestRumbleMotorInit(0);
+    requestRumbleMotorInit(1);
+    requestRumbleMotorInit(2);
+    requestRumbleMotorInit(3);
+    serviceRumbleMotorRequest(0);
+    serviceRumbleMotorRequest(1);
+    serviceRumbleMotorRequest(2);
+    serviceRumbleMotorRequest(3);
+    goto loop_16;
+}
 // clang-format on
 
 void dmaReadRom(u32 romOffset, void *ramAddress, s32 size) {
@@ -259,10 +391,323 @@ void dmaReadRom(u32 romOffset, void *ramAddress, s32 size) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/engine/system_runtime/appendViewportDisplayLists.s")
+#define VIEWPORT_COUNT 4
+void appendViewportDisplayLists(u8 frameIndex) {
+    RenderCallbackNode **modelCallbackQueueHead;
+    s32 hasModelCallbacks;
+    u32 matrixUpperHalfwordMask;
+    s16 viewportLeft;
+    s16 viewportTop;
+    s32 i;
+
+    gUiBlinkTimer++;
+    gMenuViewportWidth = 288;
+    gMenuViewportHeight = 208;
+    gMenuViewportCenterX = 153;
+    gMenuViewportCenterY = 115;
+
+    gDPPipeSync(gRegionAllocPtr++);
+
+
+
+    gDPSetScissor(gRegionAllocPtr++, G_SC_NON_INTERLACE, 0, 0, FRAMEBUFFER_WIDTH, FRAMEBUFFER_HEIGHT);
+
+    gSPViewport(gRegionAllocPtr++, gFullscreenOverlayViewport);
+
+    if (gMenuOverlayRenderCallbackList != NULL) {
+        gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
+        runRenderCallbacks(&gMenuOverlayRenderCallbackList);
+    }
+
+    appendFadeOverlayDisplayList();
+    gRenderMatricesDirty = 1;
+
+    /* Pack integer/fractional halfwords of N64 fixed-point camera matrices. */
+    matrixUpperHalfwordMask = 0xFFFF0000;
+    for (gCurrentViewportIndex = 0; gCurrentViewportIndex < VIEWPORT_COUNT; gCurrentViewportIndex++) {
+        if (gViewportStates[gCurrentViewportIndex].screenBoundsValid != 0) {
+            gCurrentFrameRenderData->viewport.viewports[gCurrentViewportIndex] =
+                gViewportStates[gCurrentViewportIndex].viewport;
+            gCurrentFrameRenderData->viewport.projections[gCurrentViewportIndex] =
+                gViewportStates[gCurrentViewportIndex].projectionMatrix;
+            gCurrentFrameRenderData->viewport.overlayProjections[gCurrentViewportIndex] =
+                gViewportStates[gCurrentViewportIndex].overlayProjectionMatrix;
+
+            viewportLeft = gViewportStates[gCurrentViewportIndex].left;
+            viewportTop = gViewportStates[gCurrentViewportIndex].top;
+            gMenuViewportWidth = gViewportStates[gCurrentViewportIndex].right - viewportLeft;
+            gMenuViewportHeight = gViewportStates[gCurrentViewportIndex].bottom - viewportTop;
+            gMenuViewportCenterX = viewportLeft + (gMenuViewportWidth / 2);
+            gMenuViewportCenterY = viewportTop + (gMenuViewportHeight / 2);
+
+            gCurrentFrameRenderData->viewport.viewportMatrices[gCurrentViewportIndex] =
+                gRaceCameras[gCurrentViewportIndex].packedTransform;
+            gCurrentFrameRenderData->viewport.viewportMatrices[gCurrentViewportIndex].m[1][2] = 0;
+            gCurrentFrameRenderData->viewport.viewportMatrices[gCurrentViewportIndex].m[1][3] = 1;
+            gCurrentFrameRenderData->viewport.viewportMatrices[gCurrentViewportIndex].m[3][2] = 0;
+            gCurrentFrameRenderData->viewport.viewportMatrices[gCurrentViewportIndex].m[3][3] = 0;
+            gViewportMatrix = &gCurrentFrameRenderData->viewport.viewportMatrices[gCurrentViewportIndex];
+
+            gDPPipeSync(gRegionAllocPtr++);
+            gDPSetScissor(
+                gRegionAllocPtr++,
+                G_SC_NON_INTERLACE,
+                gViewportStates[gCurrentViewportIndex].left,
+                gViewportStates[gCurrentViewportIndex].top,
+                gViewportStates[gCurrentViewportIndex].right,
+                gViewportStates[gCurrentViewportIndex].bottom
+            );
+            hasModelCallbacks = 0;
+
+            if (gViewportStates[gCurrentViewportIndex].clearFramebuffer != 0) {
+                gDPPipeSync(gRegionAllocPtr++);
+                gDPSetCycleType(gRegionAllocPtr++, G_CYC_FILL);
+                gDPSetRenderMode(gRegionAllocPtr++, G_RM_NOOP, G_RM_NOOP2);
+                gDPSetColorImage(gRegionAllocPtr++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 320, gDepthBuffer);
+                gDPSetFillColor(gRegionAllocPtr++, 0xFFFCFFFC);
+                gDPFillRectangle(
+                    gRegionAllocPtr++,
+                    gViewportStates[gCurrentViewportIndex].left,
+                    gViewportStates[gCurrentViewportIndex].top,
+                    gViewportStates[gCurrentViewportIndex].right - 1,
+                    gViewportStates[gCurrentViewportIndex].bottom - 1
+                );
+                gDPPipeSync(gRegionAllocPtr++);
+                gDPSetColorImage(
+                    gRegionAllocPtr++,
+                    G_IM_FMT_RGBA,
+                    G_IM_SIZ_16b,
+                    320,
+                    gFrameRenderTasks[frameIndex].framebuffer
+                );
+            }
+
+            if (gViewportStates[gCurrentViewportIndex].overlayActive != 0) {
+                gDPPipeSync(gRegionAllocPtr++);
+                gDPSetCycleType(gRegionAllocPtr++, G_CYC_FILL);
+                gDPSetRenderMode(gRegionAllocPtr++, G_RM_NOOP, G_RM_NOOP2);
+                gDPSetColorImage(
+                    gRegionAllocPtr++,
+                    G_IM_FMT_RGBA,
+                    G_IM_SIZ_16b,
+                    320,
+                    gFrameRenderTasks[frameIndex].framebuffer
+                );
+                gDPSetFillColor(
+                    gRegionAllocPtr++,
+                    (GPACK_RGBA5551(
+                         (u8)gViewportStates[gCurrentViewportIndex].overlayR,
+                         (u8)gViewportStates[gCurrentViewportIndex].overlayG,
+                         (u8)gViewportStates[gCurrentViewportIndex].overlayB,
+                         1
+                     )
+                     << 16) |
+                        GPACK_RGBA5551(
+                            (u8)gViewportStates[gCurrentViewportIndex].overlayR,
+                            (u8)gViewportStates[gCurrentViewportIndex].overlayG,
+                            (u8)gViewportStates[gCurrentViewportIndex].overlayB,
+                            1
+                        )
+                );
+                gDPFillRectangle(
+                    gRegionAllocPtr++,
+                    gViewportStates[gCurrentViewportIndex].left,
+                    gViewportStates[gCurrentViewportIndex].top,
+                    gViewportStates[gCurrentViewportIndex].right - 1,
+                    gViewportStates[gCurrentViewportIndex].bottom - 1
+                );
+            }
+
+            if (gViewportOverlayRenderCallbackList != NULL) {
+                gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
+                runRenderCallbacks(&gViewportOverlayRenderCallbackList);
+            }
+
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[0][0] =
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[0] << 4) & matrixUpperHalfwordMask) |
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[1] >> 12) & 0xFFFF);
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[0][1] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[2] << 4) & matrixUpperHalfwordMask;
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[0][2] =
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[3] << 4) & matrixUpperHalfwordMask) |
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[4] >> 12) & 0xFFFF);
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[0][3] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[5] << 4) & matrixUpperHalfwordMask;
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[1][0] =
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[6] << 4) & matrixUpperHalfwordMask) |
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[7] >> 12) & 0xFFFF);
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[1][1] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[8] << 4) & matrixUpperHalfwordMask;
+            gCurrentFrameRenderData->viewport.translations[gCurrentViewportIndex].m[1][2] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.translation.x & matrixUpperHalfwordMask) |
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.translation.y >> 16) & 0xFFFF);
+            gCurrentFrameRenderData->viewport.translations[gCurrentViewportIndex].m[1][3] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.translation.z & matrixUpperHalfwordMask) | 1;
+
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[2][0] =
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[0] << 20) & matrixUpperHalfwordMask) |
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[1] << 4) & 0xFFFF);
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[2][1] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[2] << 20) & matrixUpperHalfwordMask;
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[2][2] =
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[3] << 20) & matrixUpperHalfwordMask) |
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[4] << 4) & 0xFFFF);
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[2][3] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[5] << 20) & matrixUpperHalfwordMask;
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[3][0] =
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[6] << 20) & matrixUpperHalfwordMask) |
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[7] << 4) & 0xFFFF);
+            gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex].m[3][1] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.rotation[8] << 20) & matrixUpperHalfwordMask;
+            gCurrentFrameRenderData->viewport.translations[gCurrentViewportIndex].m[3][2] =
+                ((gRaceCameras[gCurrentViewportIndex].cameraTransform.translation.x << 16) & matrixUpperHalfwordMask) |
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.translation.y & 0xFFFF);
+            gCurrentFrameRenderData->viewport.translations[gCurrentViewportIndex].m[3][3] =
+                (gRaceCameras[gCurrentViewportIndex].cameraTransform.translation.z << 16) & matrixUpperHalfwordMask;
+
+            if (gBackdropRenderCallbackList != NULL) {
+                gSPPerspNormalize(gRegionAllocPtr++, gViewportStates[gCurrentViewportIndex].overlayPerspectiveNorm);
+                gSPMatrix(
+                    gRegionAllocPtr++,
+                    &gCurrentFrameRenderData->viewport.overlayProjections[gCurrentViewportIndex],
+                    G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION
+                );
+                gSPViewport(gRegionAllocPtr++, &gCurrentFrameRenderData->viewport.viewports[gCurrentViewportIndex]);
+                gSPMatrix(
+                    gRegionAllocPtr++,
+                    &gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex],
+                    G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION
+                );
+                gSPMatrix(
+                    gRegionAllocPtr++,
+                    &gCurrentFrameRenderData->viewport.translations[gCurrentViewportIndex],
+                    G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION
+                );
+                gSPDisplayList(gRegionAllocPtr++, gBackdropRenderSetupDisplayList);
+                runRenderCallbacks(&gBackdropRenderCallbackList);
+            }
+
+            for (i = 0; i < MODEL_RENDER_CALLBACK_QUEUE_COUNT; i++) {
+                if (gModelRenderCallbackQueues[i].head != NULL) {
+                    hasModelCallbacks = 1;
+                }
+            }
+
+            if (hasModelCallbacks != 0) {
+                gSPPerspNormalize(gRegionAllocPtr++, gViewportStates[gCurrentViewportIndex].perspectiveNorm);
+                gSPMatrix(
+                    gRegionAllocPtr++,
+                    &gCurrentFrameRenderData->viewport.projections[gCurrentViewportIndex],
+                    G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION
+                );
+                gSPViewport(gRegionAllocPtr++, &gCurrentFrameRenderData->viewport.viewports[gCurrentViewportIndex]);
+                gSPMatrix(
+                    gRegionAllocPtr++,
+                    &gCurrentFrameRenderData->viewport.rotations[gCurrentViewportIndex],
+                    G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION
+                );
+                gSPMatrix(
+                    gRegionAllocPtr++,
+                    &gCurrentFrameRenderData->viewport.translations[gCurrentViewportIndex],
+                    G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION
+                );
+                gSPDisplayList(gRegionAllocPtr++, gModelRenderSetupDisplayList);
+
+                for (i = 0; i < MODEL_RENDER_CALLBACK_QUEUE_COUNT; i++) {
+                    if (gModelRenderCallbackQueues[i].head != NULL) {
+                        modelCallbackQueueHead = &gModelRenderCallbackQueues[i].head;
+                        if (modelCallbackQueueHead == &gEffectRenderCallbackList) {
+                            gSPMatrix(
+                                gRegionAllocPtr++,
+                                &gCurrentFrameRenderData->viewport.viewportMatrices[gCurrentViewportIndex],
+                                G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW
+                            );
+                        }
+                        runRenderCallbacks(modelCallbackQueueHead);
+                    }
+                }
+            }
+
+            if ((gRaceForegroundRenderCallbackList != NULL) || (gRaceOverlayRenderCallbackList != NULL)) {
+                gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
+                if (gRaceOverlayRenderCallbackList != NULL) {
+                    runRenderCallbacks(&gRaceOverlayRenderCallbackList);
+                }
+                if (gRaceForegroundRenderCallbackList != NULL) {
+                    initMenuAsciiFontTexture();
+                    runRenderCallbacks(&gRaceForegroundRenderCallbackList);
+                }
+            }
+
+            if (gViewportStates[gCurrentViewportIndex].overlayAlpha != 0) {
+                gSPDisplayList(gRegionAllocPtr++, gTranslucentOverlaySetupDisplayList);
+                gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 0, 0, 0, gViewportStates[gCurrentViewportIndex].overlayAlpha);
+                gSPTextureRectangle(
+                    gRegionAllocPtr++,
+                    (gMenuViewportCenterX - (gMenuViewportWidth / 2)) << 2,
+                    (gMenuViewportCenterY - (gMenuViewportHeight / 2)) << 2,
+                    (gMenuViewportCenterX + (gMenuViewportWidth / 2)) << 2,
+                    (gMenuViewportCenterY + (gMenuViewportHeight / 2)) << 2,
+                    G_TX_RENDERTILE,
+                    0,
+                    0,
+                    1 << 10,
+                    1 << 10
+                );
+            }
+
+            gRenderMatricesDirty = 0;
+        }
+    }
+
+    gMenuViewportWidth = MENU_DEFAULT_VIEWPORT_WIDTH;
+    gMenuViewportHeight = MENU_DEFAULT_VIEWPORT_HEIGHT;
+    gMenuViewportCenterX = 153;
+    gMenuViewportCenterY = 115;
+
+    if ((gMenuForegroundRenderCallbackList != NULL) || (gMenuRenderCallbackList != NULL)) {
+        gDPSetScissor(gRegionAllocPtr++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+        gSPDisplayList(gRegionAllocPtr++, gMenuRenderModeResetDl);
+        if (gMenuRenderCallbackList != NULL) {
+            runRenderCallbacks(&gMenuRenderCallbackList);
+        }
+        if (gMenuForegroundRenderCallbackList != NULL) {
+            initMenuAsciiFontTexture();
+            runRenderCallbacks(&gMenuForegroundRenderCallbackList);
+        }
+    }
+
+
+    gDPPipeSync(gRegionAllocPtr++);
+
+    gDPSetScissor(gRegionAllocPtr++, G_SC_NON_INTERLACE, 0, 0, 320, 240);
+
+    if (gMenuFadeAlpha != 0) {
+        gSPDisplayList(gRegionAllocPtr++, gTranslucentOverlaySetupDisplayList);
+        if (gMenuFadeOverlayActive != 0) {
+            gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 255, 255, 255, gMenuFadeAlpha);
+        } else {
+            gDPSetPrimColor(gRegionAllocPtr++, 0, 0, 0, 0, 0, gMenuFadeAlpha);
+        }
+        gSPTextureRectangle(
+            gRegionAllocPtr++,
+            (gMenuViewportCenterX - (gMenuViewportWidth / 2)) << 2,
+            (gMenuViewportCenterY - (gMenuViewportHeight / 2)) << 2,
+            (gMenuViewportCenterX + (gMenuViewportWidth / 2)) << 2,
+            (gMenuViewportCenterY + (gMenuViewportHeight / 2)) << 2,
+            G_TX_RENDERTILE,
+            0,
+            0,
+            1 << 10,
+            1 << 10
+        );
+    }
+}
 // clang-format on
 
 // clang-format off
+#undef VIEWPORT_COUNT
+
 void resetRenderCallbackQueues(void) {
     u32 end;
     RenderCallbackQueueGroup *group;

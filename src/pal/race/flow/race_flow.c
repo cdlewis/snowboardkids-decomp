@@ -1,4 +1,4 @@
-/* PAL copy: verified C and PAL assembly; consolidate after the whole file matches. */
+/* PAL regional implementation. */
 #include "common.h"
 #include "game/save_data.h"
 #include "game/menu/renderer/menu_renderer.h"

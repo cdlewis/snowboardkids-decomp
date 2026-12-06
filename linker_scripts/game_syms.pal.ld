@@ -429,7 +429,6 @@ gTitleDemoReplaySegmentFrames = 0x800BB860;
 gTrainingCourseLessonTitleXPositions = 0x800B5186;
 gViewportOverlayRenderCallbackList = 0x80124C88;
 gspF3DLX_fifoDataStart = aspMainDataEnd;
-updateRacePlayerRankDisplay = 0x8007B0F0;
 viMgrMain = 0x800A4698;
 gControllerPakFileNos = gControllerSubsystemBssPadding;
 gControllerPakSaveFileIdentity = gControllerSubsystemBssPadding + 0x350;

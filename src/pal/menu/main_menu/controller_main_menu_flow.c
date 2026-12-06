@@ -1,4 +1,4 @@
-/* PAL copy: verified C and PAL assembly; consolidate after the whole file matches. */
+/* PAL regional implementation. */
 #include "common.h"
 #include "game/save_data.h"
 #include "assets.h"
@@ -253,7 +253,66 @@ void requestControllerPakSaveStatus(u16 controllerIndex) {
 }
 
 // clang-format off
-#pragma GLOBAL_ASM("asm.pal/nonmatchings/pal/menu/main_menu/controller_main_menu_flow/checkControllerPakSaveStatus.s")
+void checkControllerPakSaveStatus(u16 controllerIndex) {
+    s32 ret;
+    s32 maxFiles;
+    s32 filesUsed;
+    s32 freeBytes;
+    s32 i;
+
+    gControllerPakSaveFileIdentity.size = CONTROLLER_PAK_SAVE_NOTE_SIZE;
+    gControllerPakSaveFileIdentity.gameCode = CONTROLLER_PAK_GAME_CODE;
+    gControllerPakSaveFileIdentity.companyCode = '01';
+
+    i = 0;
+    for (; i < 4;) {
+        gControllerPakSaveFileIdentity.extName[i] = gControllerPakSaveExtNameBytes[i];
+        i++;
+        }
+
+    i = 0;
+    while (1) {
+        gControllerPakSaveFileIdentity.gameName[i] = gControllerPakSaveGameNameBytes[i];
+        gControllerPakSaveFileIdentity.gameName[i + 1] = gControllerPakSaveGameNameBytes[i + 1];
+        gControllerPakSaveFileIdentity.gameName[i + 2] = gControllerPakSaveGameNameBytes[i + 2];
+        gControllerPakSaveFileIdentity.gameName[i + 3] = gControllerPakSaveGameNameBytes[i + 3];
+        i += 4;
+        if (gControllerPakSaveExtNameBytes == &gControllerPakSaveGameNameBytes[i]) {
+            break;
+        }
+    }
+
+    osPfsInitPak(&gControllerEventQueue, &gControllerPakHandles[controllerIndex], controllerIndex);
+
+    ret = osPfsFindFile(
+        &gControllerPakHandles[controllerIndex],
+        gControllerPakSaveFileIdentity.companyCode,
+        gControllerPakSaveFileIdentity.gameCode,
+        gControllerPakSaveFileIdentity.gameName,
+        gControllerPakSaveFileIdentity.extName,
+        &gControllerPakFileNos[controllerIndex]
+    );
+    if (ret == 0) {
+        gControllerPakStatusCodes[controllerIndex] = 2;
+    } else {
+        osPfsNumFiles(&gControllerPakHandles[controllerIndex], &maxFiles, &filesUsed);
+        if (filesUsed == 0x10) {
+            gControllerPakStatusCodes[controllerIndex] = CONTROLLER_PAK_STATUS_DIRECTORY_FULL;
+        } else {
+            osPfsFreeBlocks(&gControllerPakHandles[controllerIndex], &freeBytes);
+            maxFiles = freeBytes / 256;
+            if (maxFiles < 0x79) {
+                gControllerPakStatusCodes[controllerIndex] = CONTROLLER_PAK_STATUS_INSUFFICIENT_SPACE;
+            } else if (ret == 5) {
+                gControllerPakStatusCodes[controllerIndex] = CONTROLLER_PAK_STATUS_SAVE_NOT_FOUND;
+            }
+        }
+    }
+
+    if (ret != 0) {
+        gControllerPakOperationCounts[controllerIndex]++;
+    }
+}
 // clang-format on
 
 void requestControllerPakSaveRead(u16 controllerIndex) {

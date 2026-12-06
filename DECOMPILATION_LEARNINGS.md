@@ -91,6 +91,11 @@ variable before adopting such a variant.
   materialization instructions. This is a last-mile option when the remaining
   diff is instruction order only and ordinary statement reordering has no
   effect.
+- **Internal alignment depends on the original compilation-unit offset.** An
+  IDO `.align 5` before an unreachable epilogue may produce different NOP counts
+  in an isolated function than in its complete source file. Once executable
+  instructions match, check the full object at its original function offset
+  before changing C or adding padding to compensate for an isolated build.
 - **A folded empty pointer condition can steer induction-update scheduling.**
   Once loop control, registers, and memory accesses already match, a repeated
   empty test such as `if (((!p) && (!p)) && (!p)) {}` can change which of two

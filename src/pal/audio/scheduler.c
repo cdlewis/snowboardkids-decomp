@@ -1,4 +1,4 @@
-/* PAL copy: verified C and PAL assembly; consolidate after the whole file matches. */
+/* PAL regional implementation. */
 #include "game/audio/audio_engine_internal.h"
 
 #pragma weak schedulerThreadEntry = schedulerThreadMain
