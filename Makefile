@@ -155,7 +155,8 @@ CFLAGS       = -c $(C_MIPS) -G 0 -non_shared -fullwarn -Xcpluscomm \
                -I. -Iinclude -Iinclude/PR -I$(SRC_DIR)/ultra/audio -I$(SRC_DIR)/ultra/libc \
                $(C_DEFINES)
 OBJCOPYFLAGS = -O binary
-RM_MDEBUG    = $(OBJCOPY) --remove-section .mdebug $@
+# Recover local procedure metadata before discarding IDO ECOFF debug records.
+RM_MDEBUG    = $(PYTHON) $(TOOLS_DIR)/preserve_static_functions.py $@ && $(OBJCOPY) --remove-section .mdebug $@
 C_OBJ_POSTPROCESS = :
 
 ULTRA_OBJ_DIRS = $(BUILD_DIR)/src/ultra
@@ -289,6 +290,8 @@ ULTRA_IDO_AS_O_FILES := $(patsubst %.s,$(BUILD_DIR)/%.o,$(ULTRA_IDO_AS_FILES))
 O_FILES := $(patsubst $(MATCHING_BUILD_DIR)/%,$(BUILD_DIR)/%,$(shell grep -E '$(MATCHING_BUILD_DIR)/[^ ()]+\.o' $(BASE_LD_SCRIPT) -o 2>/dev/null | sort | uniq))
 
 TARGET = $(BUILD_DIR)/$(BASENAME)
+
+$(C_O_FILES): $(TOOLS_DIR)/preserve_static_functions.py
 
 ### Targets
 
