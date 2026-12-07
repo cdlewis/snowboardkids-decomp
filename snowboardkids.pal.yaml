@@ -30,7 +30,7 @@ options:
   hardware_regs: True
 
 # PAL boundaries mapped from verified US and JP ROMs; see reports/pal-segments.md.
-# Keep assembly and raw assets until each shared C/asset decoder is verified for PAL.
+# Asset format comments follow US/JP identities; PAL assets retain binary extraction.
 segments:
   - [0x0, header, header]
   - [0x40, bin, ipl3]
@@ -464,259 +464,514 @@ segments:
     bss_size: 0x29E740
     subsegments:
       - { type: .bss, vram: 0x801608C0, name: engine/system_runtime_buffers }
+  # course_display_list
   - { start: 0xE3A00, type: bin, name: BIG_SNOWMAN_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xE3B60, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_1_DISPLAY_LIST, vram: 0x2000160, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xE3E10, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_4_DISPLAY_LIST, vram: 0x2000410, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xE3F68, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xE4530, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_10_DISPLAY_LIST, vram: 0x2000B30, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xE53C0, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_17_DISPLAY_LIST, vram: 0x20019C0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xE68D0, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_25_DISPLAY_LIST, vram: 0x2002ED0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xEC300, type: bin, name: BIG_SNOWMAN_COURSE_DISPLAY_LIST, vram: 0x2008900, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xEC3E0, type: bin, name: BIG_SNOWMAN_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x20089E0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xEC750, type: bin, name: BIG_SNOWMAN_COURSE_SECONDARY_BACKDROP_DISPLAY_LIST, vram: 0x2008D50, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xEC840, type: bin, name: BIG_SNOWMAN_COURSE_FINISH_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x2008E40, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xECA20, type: bin, name: BIG_SNOWMAN_COURSE_FINISH_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x2009020, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xECC00, type: bin, name: BIG_SNOWMAN_COURSE_SURFACE_1_RANK_MODEL_DISPLAY_LIST, vram: 0x2009200, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xECDE0, type: bin, name: SUNSET_ROCK_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xED348, type: bin, name: SUNSET_ROCK_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xED910, type: bin, name: SUNSET_ROCK_COURSE_SCENERY_ENTRY_10_DISPLAY_LIST, vram: 0x2000B30, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xEE130, type: bin, name: SUNSET_ROCK_COURSE_SCENERY_ENTRY_11_DISPLAY_LIST, vram: 0x2001350, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xEE328, type: bin, name: SUNSET_ROCK_COURSE_THROWN_PICKUP_MODEL_DISPLAY_LIST, vram: 0x2001548, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xEEAE0, type: bin, name: SUNSET_ROCK_COURSE_SCENERY_ENTRY_18_DISPLAY_LIST, vram: 0x2001D00, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xEEE88, type: bin, name: SUNSET_ROCK_COURSE_PROP_MODEL_DISPLAY_LIST, vram: 0x20020A8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF5C10, type: bin, name: SUNSET_ROCK_COURSE_DISPLAY_LIST, vram: 0x2008E30, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF5D60, type: bin, name: SUNSET_ROCK_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x2008F80, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF5F28, type: bin, name: SUNSET_ROCK_COURSE_TRIGGER_VOLUME_DISPLAY_LIST, vram: 0x2009148, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF5FC0, type: bin, name: SUNSET_ROCK_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x20091E0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF61C8, type: bin, name: SUNSET_ROCK_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x20093E8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF63D8, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_0_DISPLAY_LIST, vram: 0x20095F8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF6488, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_1_DISPLAY_LIST, vram: 0x20096A8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF64E0, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_0_DISPLAY_LIST, vram: 0x2009700, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF64F8, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_DISPLAY_LIST, vram: 0x2009718, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF6550, type: bin, name: SUNSET_ROCK_COURSE_SCROLLING_TEXTURE_1_DISPLAY_LIST, vram: 0x2009770, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF65A0, type: bin, name: NIGHT_HIGHWAY_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xF6B08, type: bin, name: NIGHT_HIGHWAY_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xFEBC8, type: bin, name: NIGHT_HIGHWAY_COURSE_DISPLAY_LIST, vram: 0x2008628, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xFED30, type: bin, name: NIGHT_HIGHWAY_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x2008790, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xFF0E0, type: bin, name: NIGHT_HIGHWAY_COURSE_SCROLLING_TEXTURE_GEOMETRY_0_DISPLAY_LIST, vram: 0x2008B40, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xFF128, type: bin, name: NIGHT_HIGHWAY_COURSE_SCROLLING_TEXTURE_GEOMETRY_1_DISPLAY_LIST, vram: 0x2008B88, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xFF170, type: bin, name: NIGHT_HIGHWAY_COURSE_SCROLLING_TEXTURE_GEOMETRY_2_DISPLAY_LIST, vram: 0x2008BD0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xFF1B8, type: bin, name: NIGHT_HIGHWAY_COURSE_SCROLLING_TEXTURE_DISPLAY_LIST, vram: 0x2008C18, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xFF1E0, type: bin, name: GRASS_VALLEY_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0xFF748, type: bin, name: GRASS_VALLEY_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x10A5E0, type: bin, name: GRASS_VALLEY_COURSE_DISPLAY_LIST, vram: 0x200B400, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x10A6C0, type: bin, name: GRASS_VALLEY_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x200B4E0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x10A8D0, type: bin, name: GRASS_VALLEY_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x200B6F0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x10AA60, type: bin, name: GRASS_VALLEY_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x200B880, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x10AEF0, type: bin, name: DIZZY_LAND_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x10B458, type: bin, name: DIZZY_LAND_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x10C240, type: bin, name: DIZZY_LAND_COURSE_SCENERY_ENTRY_11_DISPLAY_LIST, vram: 0x2001350, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x10CBF0, type: bin, name: DIZZY_LAND_COURSE_SCENERY_ENTRY_18_DISPLAY_LIST, vram: 0x2001D00, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x116C38, type: bin, name: DIZZY_LAND_COURSE_DISPLAY_LIST, vram: 0x200BD48, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x116E30, type: bin, name: DIZZY_LAND_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x200BF40, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1170B8, type: bin, name: DIZZY_LAND_CAROUSEL_CANOPY_DISPLAY_LIST, vram: 0x200C1C8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x117590, type: bin, name: DIZZY_LAND_CAROUSEL_HORSES_NEGATIVE_SINE_DISPLAY_LIST, vram: 0x200C6A0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1176C8, type: bin, name: DIZZY_LAND_CAROUSEL_HORSES_POSITIVE_SINE_DISPLAY_LIST, vram: 0x200C7D8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x117800, type: bin, name: DIZZY_LAND_TEACUP_BUMPER_DISPLAY_LIST, vram: 0x200C910, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x117B10, type: bin, name: DIZZY_LAND_FERRIS_WHEEL_DISPLAY_LIST, vram: 0x200CC20, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x117D38, type: bin, name: DIZZY_LAND_FERRIS_WHEEL_SUPPORT_DISPLAY_LIST, vram: 0x200CE48, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x117EA0, type: bin, name: DIZZY_LAND_SPINNING_CABIN_RIDE_CANOPY_DISPLAY_LIST, vram: 0x200CFB0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118298, type: bin, name: DIZZY_LAND_SPINNING_CABIN_RIDE_POLE_DISPLAY_LIST, vram: 0x200D3A8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118338, type: bin, name: DIZZY_LAND_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x200D448, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1184D0, type: bin, name: DIZZY_LAND_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x200D5E0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118680, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_DISPLAY_LIST, vram: 0x200D790, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1186F0, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_0_DISPLAY_LIST, vram: 0x200D800, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118700, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_0_DISPLAY_LIST, vram: 0x200D810, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118768, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_1_DISPLAY_LIST, vram: 0x200D878, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1187D0, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_2_DISPLAY_LIST, vram: 0x200D8E0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118828, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_3_DISPLAY_LIST, vram: 0x200D938, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118910, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_4_DISPLAY_LIST, vram: 0x200DA20, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118A48, type: bin, name: DIZZY_LAND_COURSE_SCROLLING_TEXTURE_1_DISPLAY_LIST, vram: 0x200DB58, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x118AB0, type: bin, name: QUICKSAND_VALLEY_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x119018, type: bin, name: QUICKSAND_VALLEY_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x124B10, type: bin, name: QUICKSAND_VALLEY_COURSE_DISPLAY_LIST, vram: 0x200C060, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x124CE8, type: bin, name: QUICKSAND_VALLEY_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x200C238, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x124ED8, type: bin, name: QUICKSAND_VALLEY_COURSE_AUXILIARY_DISPLAY_LISTS_A, vram: 0x200C428, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125050, type: bin, name: QUICKSAND_VALLEY_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x200C5A0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125210, type: bin, name: QUICKSAND_VALLEY_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x200C760, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125258, type: bin, name: QUICKSAND_VALLEY_COURSE_SECONDARY_BACKDROP_DISPLAY_LIST, vram: 0x200C7A8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1252B8, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_0_DISPLAY_LIST, vram: 0x200C808, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125400, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_1_DISPLAY_LIST, vram: 0x200C950, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125468, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_2_DISPLAY_LIST, vram: 0x200C9B8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125528, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_3_DISPLAY_LIST, vram: 0x200CA78, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125598, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_4_DISPLAY_LIST, vram: 0x200CAE8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125710, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_5_DISPLAY_LIST, vram: 0x200CC60, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1259C8, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_6_DISPLAY_LIST, vram: 0x200CF18, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125A98, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_7_DISPLAY_LIST, vram: 0x200CFE8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125D38, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_GEOMETRY_8_DISPLAY_LIST, vram: 0x200D288, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125E00, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_0_DISPLAY_LIST, vram: 0x200D350, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125E88, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_0_DISPLAY_LIST, vram: 0x200D3D8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x125F10, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_1_GEOMETRY_1_DISPLAY_LIST, vram: 0x200D460, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x126080, type: bin, name: QUICKSAND_VALLEY_COURSE_SCROLLING_TEXTURE_1_DISPLAY_LIST, vram: 0x200D5D0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1260D0, type: bin, name: SILVER_MOUNTAIN_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x126638, type: bin, name: SILVER_MOUNTAIN_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x131888, type: bin, name: SILVER_MOUNTAIN_COURSE_DISPLAY_LIST, vram: 0x200B7B8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x131998, type: bin, name: SILVER_MOUNTAIN_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x200B8C8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x131BA8, type: bin, name: SILVER_MOUNTAIN_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x200BAD8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x131D38, type: bin, name: SILVER_MOUNTAIN_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x200BC68, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x131ED0, type: bin, name: ANIMAL_LAND_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x133220, type: bin, name: ANIMAL_LAND_COURSE_SCENERY_ENTRY_11_DISPLAY_LIST, vram: 0x2001350, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x138300, type: bin, name: ANIMAL_LAND_COURSE_DISPLAY_LIST, vram: 0x2006430, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x138418, type: bin, name: ANIMAL_LAND_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x2006548, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x138728, type: bin, name: ANIMAL_LAND_COURSE_SCROLLING_TEXTURE_GEOMETRY_0_DISPLAY_LIST, vram: 0x2006858, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1387D0, type: bin, name: ANIMAL_LAND_COURSE_SCROLLING_TEXTURE_GEOMETRY_1_DISPLAY_LIST, vram: 0x2006900, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x138840, type: bin, name: ANIMAL_LAND_COURSE_SCROLLING_TEXTURE_DISPLAY_LIST, vram: 0x2006970, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x138858, type: bin, name: ANIMAL_LAND_COURSE_TRIGGER_VOLUME_DISPLAY_LIST, vram: 0x2006988, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1388F0, type: bin, name: NINJA_LAND_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x138E58, type: bin, name: NINJA_LAND_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x13F0A0, type: bin, name: NINJA_LAND_COURSE_DISPLAY_LIST, vram: 0x20067B0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x13F170, type: bin, name: NINJA_LAND_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x2006880, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x13F490, type: bin, name: NINJA_LAND_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x2006BA0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x13F640, type: bin, name: NINJA_LAND_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x2006D50, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x13F7F0, type: bin, name: ROOKIE_MOUNTAIN_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x13FD58, type: bin, name: ROOKIE_MOUNTAIN_COURSE_SCENERY_ENTRY_8_DISPLAY_LIST, vram: 0x2000568, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x140320, type: bin, name: ROOKIE_MOUNTAIN_COURSE_SCENERY_ENTRY_10_DISPLAY_LIST, vram: 0x2000B30, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x144FC8, type: bin, name: ROOKIE_MOUNTAIN_COURSE_DISPLAY_LIST, vram: 0x20057D8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x145098, type: bin, name: ROOKIE_MOUNTAIN_COURSE_BACKDROP_DISPLAY_LIST, vram: 0x20058A8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x145398, type: bin, name: ROOKIE_MOUNTAIN_COURSE_RANK_MODEL_LAPS_REMAINING_DISPLAY_LIST, vram: 0x2005BA8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1455A8, type: bin, name: ROOKIE_MOUNTAIN_COURSE_RANK_MODEL_FINAL_LAP_DISPLAY_LIST, vram: 0x2005DB8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1457C0, type: bin, name: _145380, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x146BF0, type: bin, name: _1467B0, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x147D50, type: bin, name: SHARED_RACE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x148660, type: bin, name: _148220, vram: 0x2000910, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x148880, type: bin, name: _148440, vram: 0x2000B30, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1493C8, type: bin, name: _148F88, vram: 0x2001678, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x149480, type: bin, name: _149040, vram: 0x2001730, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x149560, type: bin, name: _149120, vram: 0x2001810, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x149638, type: bin, name: _1491F8, vram: 0x20018E8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x149710, type: bin, name: _ADDR_20019C0, vram: 0x20019C0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x149A50, type: bin, name: _149610, vram: 0x2001D00, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x149DF8, type: bin, name: _1499B8, vram: 0x20020A8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x14A1E0, type: bin, name: _ADDR_2002490, vram: 0x2002490, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x14A3B0, type: bin, name: PAN_DISPLAY_LIST, vram: 0x2002660, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x14A640, type: bin, name: _14A200, vram: 0x20028F0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x14AF68, type: bin, name: _14AB28, vram: 0x2003218, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x14B288, type: bin, name: _ADDR_2003538, vram: 0x2003538, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x14B348, type: bin, name: _ADDR_20035F8, vram: 0x20035F8, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x14B5C0, type: bin, name: _ADDR_2003870, vram: 0x2003870, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x14B788, type: bin, name: SHARED_RACE_GRAPHICS_SUFFIX, vram: 0x2003A38, align: 1, subalign: 1 }
+  # embedded_model
   - { start: 0x14B890, type: bin, name: SNOWBOARD_MODELS, vram: 0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1506E0, type: bin, name: SLASH_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x152D70, type: bin, name: WENDY_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x155E60, type: bin, name: JAM_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1591D0, type: bin, name: LINDA_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x15CB90, type: bin, name: TOMMY_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  # course_display_list
   - { start: 0x1607A0, type: bin, name: NINJA_GRAPHICS, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x163850, type: bin, name: BIG_SNOWMAN_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x1718C0, type: bin, name: SUNSET_ROCK_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x17D660, type: bin, name: NIGHT_HIGHWAY_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x186D50, type: bin, name: GRASS_VALLEY_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x1978D0, type: bin, name: DIZZY_LAND_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x1A5A60, type: bin, name: QUICKSAND_VALLEY_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x1B35A0, type: bin, name: SILVER_MOUNTAIN_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x1C28F0, type: bin, name: ANIMAL_LAND_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x1C9A70, type: bin, name: NINJA_LAND_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # course_model_resources
   - { start: 0x1D34B0, type: bin, name: ROOKIE_MOUNTAIN_COURSE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1D86F0, type: bin, name: SHARED_RACE_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1DD310, type: bin, name: _1DCED0, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1DE7A0, type: bin, name: _1DE360, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x1E13B0, type: bin, name: _1E0F70, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1E1E00, type: bin, name: SLASH_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1E27C0, type: bin, name: WENDY_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1E3220, type: bin, name: JAM_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1E4420, type: bin, name: LINDA_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1E4EF0, type: bin, name: TOMMY_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # model_resources
   - { start: 0x1E6CE0, type: bin, name: NINJA_MODEL_RESOURCES, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x1E7920, type: bin, name: RACE_EFFECT_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1EC530, type: bin, name: BIG_SNOWMAN_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1EC8E0, type: bin, name: SUNSET_ROCK_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1ECC50, type: bin, name: NIGHT_HIGHWAY_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1ED140, type: bin, name: GRASS_VALLEY_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1EDD50, type: bin, name: DIZZY_LAND_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1EE0C0, type: bin, name: QUICKSAND_VALLEY_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1EE4A0, type: bin, name: SILVER_MOUNTAIN_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1EF2E0, type: bin, name: NINJA_LAND_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # course_sprite_table
   - { start: 0x1EF610, type: bin, name: ROOKIE_MOUNTAIN_COURSE_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x1EF970, type: bin, name: SNOWBOARD_TEXTURES, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x1F1ED0, type: bin, name: _1F1A90, vram: 0, align: 1, subalign: 1 }
+  # race_animation
   - { start: 0x1F2660, type: bin, name: SLASH_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  # race_animation
   - { start: 0x1F8160, type: bin, name: WENDY_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  # race_animation
   - { start: 0x1FECA0, type: bin, name: JAM_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  # race_animation
   - { start: 0x2048F0, type: bin, name: LINDA_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  # race_animation
   - { start: 0x20AD80, type: bin, name: TOMMY_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  # race_animation
   - { start: 0x2118B0, type: bin, name: NINJA_RACE_ANIMATIONS, vram: 0, align: 1, subalign: 1 }
+  # scene_animation
   - { start: 0x216020, type: bin, name: _215BE0, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x21DE10, type: bin, name: BIG_SNOWMAN_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x222940, type: bin, name: SUNSET_ROCK_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x2278E0, type: bin, name: NIGHT_HIGHWAY_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x22B290, type: bin, name: GRASS_VALLEY_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x230D20, type: bin, name: DIZZY_LAND_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x234E20, type: bin, name: QUICKSAND_VALLEY_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x23AC10, type: bin, name: SILVER_MOUNTAIN_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x23EE10, type: bin, name: ANIMAL_LAND_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x240100, type: bin, name: NINJA_LAND_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # course_surface_data
   - { start: 0x2415A0, type: bin, name: ROOKIE_MOUNTAIN_COURSE_SURFACE_DATA, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x242C10, type: bin, name: _2427D0, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x2436B0, type: bin, name: RACE_ITEM_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x245EC0, type: bin, name: SHARED_UI_SPRITES, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x24CD20, type: bin, name: _24C8E0, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x24E020, type: bin, name: MAIN_MENU_DEMO_ROOKIE_MOUNTAIN_REPLAY, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x2506A0, type: bin, name: MAIN_MENU_DEMO_BIG_SNOWMAN_REPLAY, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x252630, type: bin, name: MAIN_MENU_DEMO_SUNSET_ROCK_REPLAY, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x2547C0, type: bin, name: MAIN_MENU_DEMO_ANIMAL_LAND_REPLAY, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x256860, type: bin, name: MAIN_MENU_DEMO_GRASS_VALLEY_REPLAY, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x2590C0, type: bin, name: _258C80, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x25B850, type: bin, name: _25B410, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x25E3C0, type: bin, name: _25DF80, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x260E70, type: bin, name: _260A30, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x263960, type: bin, name: _263520, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x266170, type: bin, name: _265D30, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x268D00, type: bin, name: _2688C0, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x26B610, type: bin, name: _26B1D0, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x26E2A0, type: bin, name: _26DE60, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x270B70, type: bin, name: _270730, vram: 0, align: 1, subalign: 1 }
+  # replay
   - { start: 0x273720, type: bin, name: _2732E0, vram: 0, align: 1, subalign: 1 }
+  # pointer_bank
   - { start: 0x275ED0, type: bin, name: SOUND_POINTER_BANK, vram: 0, align: 1, subalign: 1 }
+  # sample_bank
   - { start: 0x27E6D0, type: bin, name: _27E290, vram: 0, align: 1, subalign: 1 }
+  # sample_bank
   - { start: 0x369440, type: bin, name: _369000, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x542190, type: bin, name: _541D50, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x546AB0, type: bin, name: _5457B0, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x547C40, type: bin, name: _546940, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x5481E0, type: bin, name: _546EE0, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x549AA0, type: bin, name: _5487A0, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x54A950, type: bin, name: _549650, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x54ADA0, type: bin, name: _549AA0, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x54B1F0, type: bin, name: _549EF0, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x54C2E0, type: bin, name: _54AFE0, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x554F90, type: bin, name: _552640, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x55E970, type: bin, name: _55C020, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x566870, type: bin, name: _563F20, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x56F940, type: bin, name: _56CFF0, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x578100, type: bin, name: _5757B0, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x580CA0, type: bin, name: _57E350, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x587EC0, type: bin, name: _585570, vram: 0, align: 1, subalign: 1 }
+  # music_sequence
   - { start: 0x592000, type: bin, name: _58F6B0, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x596660, type: bin, name: MENU_FONT_WIDE, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x59B3C0, type: bin, name: MENU_FONT_NARROW, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x59D3F0, type: bin, name: _59AAA0, vram: 0, align: 1, subalign: 1 }
+  # tilemap
   - { start: 0x5A0930, type: bin, name: MENU_LOGO_BACKGROUND, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5A1140, type: bin, name: _59E7F0, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5A4820, type: bin, name: _5A1ED0, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5C7C70, type: bin, name: _5C5320, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5CE3D0, type: bin, name: _5CBA80, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5CF690, type: bin, name: _5CCD40, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5D6BD0, type: bin, name: _5D4280, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5DD880, type: bin, name: _5DAF30, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5DE320, type: bin, name: _5DB9D0, vram: 0, align: 1, subalign: 1 }
+  # tilemap
   - { start: 0x5DF530, type: bin, name: _5DCBE0, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x5E2720, type: bin, name: _5DFDD0, vram: 0, align: 1, subalign: 1 }
+  # tilemap
   - { start: 0x5E2C20, type: bin, name: _5E0350, vram: 0, align: 1, subalign: 1 }
+  # tilemap
   - { start: 0x5E38F0, type: bin, name: _5E0E40, vram: 0, align: 1, subalign: 1 }
+  # tilemap
   - { start: 0x5E5190, type: bin, name: _5E26E0, vram: 0, align: 1, subalign: 1 }
+  # scene_animation
   - { start: 0x5E5F50, type: bin, name: _5E34A0, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x60B010, type: bin, name: _608560, vram: 0, align: 1, subalign: 1 }
+  # tilemap
   - { start: 0x60C550, type: bin, name: _609AA0, vram: 0, align: 1, subalign: 1 }
+  # tilemap
   - { start: 0x611760, type: bin, name: _60ECB0, vram: 0, align: 1, subalign: 1 }
+  # sprite_table
   - { start: 0x611C50, type: bin, name: _60F1A0, vram: 0, align: 1, subalign: 1 }
+  # ROM padding
   - { start: 0x612440, type: bin, name: _60F990, vram: 0, align: 1, subalign: 1 }
   - [0x800000]

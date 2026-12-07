@@ -253,7 +253,7 @@ Full-range byte matches establish 250 US asset ranges. Four changed payloads and
 | _5E0350 | `0x5E2C20` | `0x5E38F0` |
 | _60F990 | `0x612440` | `0x800000` |
 
-All asset ranges use `bin` extraction initially. Semantic US decoders are not assumed compatible with PAL. The YAML preserves shared asset identities while defining PAL ROM addresses.
+All asset ranges retain `bin` extraction. Format comments in the PAL YAML follow the corresponding US/JP asset identities, including the two sample-bank ranges and the final ROM padding. Semantic US decoders are not assumed compatible with PAL. The YAML preserves shared asset identities while defining PAL ROM addresses.
 
 ## Shared C reuse
 
