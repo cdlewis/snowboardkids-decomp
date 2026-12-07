@@ -7,6 +7,8 @@ gF3dlxMicrocodeText:
 glabel gspF3DLX_fifoTextStart
 #if defined(VERSION_JP)
 .incbin "assets.jp/rsp/f3dlx.textbin.bin"
+#elif defined(VERSION_PAL)
+.incbin "assets.pal/rsp/f3dlx.textbin.bin"
 #else
 .incbin "assets/rsp/f3dlx.textbin.bin"
 #endif

@@ -259,9 +259,9 @@ segments:
       - [0xB0B40, c, ultra/audio/reverb]
       - [0xB1790, c, ultra/audio/copy]
       - [0xB1810, c, ultra/libc/ldiv]
-      - [0xB19A0, textbin, rspboot]
-      - [0xB1A70, textbin, aspMain]
-      - [0xB2890, textbin, f3dlx]
+      - { start: 0xB19A0, type: textbin, use_src_path: True, name: rsp/rspboot }
+      - { start: 0xB1A70, type: textbin, use_src_path: True, name: rsp/aspMain }
+      - { start: 0xB2890, type: textbin, use_src_path: True, name: rsp/f3dlx }
       - [0xB3CC0, .data, menu/main_menu/controller_main_menu_flow]
       - [0xB3D60, .data, menu/race_setup/race_setup_menu]
       - [0xB3FD0, .data, menu/character_select/character_select_menu]
@@ -283,8 +283,8 @@ segments:
       - [0xB8D10, .data, ending/ending_credits_ui]
       - [0xBA100, .data, ending/ending_credits_effects]
       - [0xBA110, .data, race/effects/race_start_transition]
-      - [0xBC400, data, demo/main_menu_demo_race_intro_data]
-      - [0xBC460, data, demo/title_demo_race_intro_data]
+      - [0xBC400, .data, demo/main_menu_demo_race_intro_data]
+      - [0xBC460, .data, demo/title_demo_race_intro_data]
       - [0xD47D0, .data, menu/main_menu/main_menu_race_flow]
       - [0xD4880, .data, menu/main_menu/main_menu_scene_model]
       - [0xD4AD0, .data, engine/asset_manager]
@@ -302,7 +302,7 @@ segments:
       - [0xDB450, .data, race/camera/race_camera]
       - [0xDB780, .data, audio/sound_manager]
       - [0xDD060, .data, race/flow/race_flow]
-      - [0xDD1B0, data, race/player/race_player_properties]
+      - [0xDD1B0, .data, race/player/race_player_properties]
       - [0xDD4C0, .data, race/ui/race_hud]
       - [0xDEA40, .data, race/player/race_player_progress]
       - [0xDEC40, .data, race/player/race_player_model_renderer]
@@ -322,7 +322,7 @@ segments:
       - [0xDFEA0, .data, ultra/os/initialize]
       - [0xDFEC0, .data, ultra/io/pimgr]
       - [0xDFEF0, .data, ultra/io/vimgr]
-      - [0xDFF10, data, ultra/io/vitbl]
+      - [0xDFF10, .data, ultra/io/vitbl]
       - [0xE1090, .data, ultra/audio/sl]
       - [0xE10A0, .data, ultra/io/aisetnextbuf]
       - [0xE10B0, .data, ultra/os/thread]
@@ -335,9 +335,9 @@ segments:
       - [0xE11E0, .data, ultra/audio/drvrnew]
       - [0xE1370, .data, ultra/audio/env]
       - [0xE14B0, .data, ultra/libc/xlitob]
-      - [0xE14E0, data, ultra/io/vimodepallan1]
-      - [0xE1530, data, ultra/io/vimodempallan1]
-      - [0xE1580, data, ultra/io/vimodentsclan1]
+      - [0xE14E0, .data, ultra/io/vimodepallan1]
+      - [0xE1530, .data, ultra/io/vimodempallan1]
+      - [0xE1580, .data, ultra/io/vimodentsclan1]
       - [0xE15D0, .rodata, menu/main_menu/controller_subsystem]
       - [0xE18E0, .rodata, menu/main_menu/controller_main_menu_flow]
       - [0xE1930, .rodata, menu/race_setup/race_setup_menu]
@@ -394,24 +394,24 @@ segments:
       - [0xE2C70, .rodata, ultra/libc/xprintf]
       - [0xE2D70, .rodata, ultra/gu/cosf]
       - [0xE2DC0, .rodata, ultra/io/devmgr]
-      - [0xE2DE0, rodata, ultra/gu/libm_vals]
+      - [0xE2DE0, .rodata, ultra/gu/libm_vals]
       - [0xE2DF0, .rodata, ultra/audio/drvrnew]
       - [0xE2E10, .rodata, ultra/audio/resample]
       - [0xE2E50, .rodata, ultra/audio/env]
       - [0xE2EB0, .rodata, ultra/libc/xldtob]
       - [0xE2F10, .rodata, ultra/audio/reverb]
-      - [0xE2F40, rodata, rsp/aspMain]
-      - [0xE3200, rodata, rsp/f3dlx]
+      - [0xE2F40, .rodata, rsp/aspMain]
+      - [0xE3200, .rodata, rsp/f3dlx]
       - { type: .bss, name: menu/main_menu/controller_subsystem, vram: 0x800E2E00 }
       - { type: .bss, name: menu/main_menu/controller_main_menu_flow, vram: 0x800ECCF0 }
       - { type: .bss, name: menu/race_setup/race_setup_menu, vram: 0x8010B210 }
       - { type: .bss, name: menu/character_select/character_select_menu, vram: 0x8010B290 }
       - { type: .bss, name: menu/splitscreen_select/race_splitscreen_select_menu, vram: 0x8010B2B0 }
       - { type: .bss, name: menu/character_select/character_select_course_menu, vram: 0x8010B2C0 }
-      - { type: bss, name: menu/course_select/course_select_selection_state, vram: 0x8010B2E0 }
-      - { type: bss, name: menu/course_select/course_select_transition_state, vram: 0x8010B308 }
-      - { type: bss, name: menu/course_select/course_select_course_tables, vram: 0x8010B318 }
-      - { type: bss, name: menu/course_select/course_select_status, vram: 0x8010B358 }
+      - { type: .bss, name: menu/course_select/course_select_selection_state, vram: 0x8010B2E0 }
+      - { type: .bss, name: menu/course_select/course_select_transition_state, vram: 0x8010B308 }
+      - { type: .bss, name: menu/course_select/course_select_course_tables, vram: 0x8010B318 }
+      - { type: .bss, name: menu/course_select/course_select_status, vram: 0x8010B358 }
       - { type: .bss, name: menu/race_type_select/race_type_select_menu, vram: 0x8010B390 }
       - { type: .bss, name: menu/controller_pak/controller_pak_race_record_save_flow, vram: 0x8010B3A0 }
       - { type: .bss, name: menu/course_select/course_select_menu, vram: 0x8010B3B0 }
@@ -463,7 +463,7 @@ segments:
     vram: 0x801608C0
     bss_size: 0x29E740
     subsegments:
-      - { type: bss, vram: 0x801608C0, name: buffers }
+      - { type: .bss, vram: 0x801608C0, name: engine/system_runtime_buffers }
   - { start: 0xE3A00, type: bin, name: BIG_SNOWMAN_COURSE_GRAPHICS, vram: 0x2000000, align: 1, subalign: 1 }
   - { start: 0xE3B60, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_1_DISPLAY_LIST, vram: 0x2000160, align: 1, subalign: 1 }
   - { start: 0xE3E10, type: bin, name: BIG_SNOWMAN_COURSE_SCENERY_ENTRY_4_DISPLAY_LIST, vram: 0x2000410, align: 1, subalign: 1 }

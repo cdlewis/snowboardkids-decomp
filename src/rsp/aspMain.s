@@ -5,6 +5,8 @@
 glabel aspMainTextStart
 #if defined(VERSION_JP)
 .incbin "assets.jp/rsp/aspMain.textbin.bin"
+#elif defined(VERSION_PAL)
+.incbin "assets.pal/rsp/aspMain.textbin.bin"
 #else
 .incbin "assets/rsp/aspMain.textbin.bin"
 #endif

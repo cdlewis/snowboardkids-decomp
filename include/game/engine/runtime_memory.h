@@ -10,6 +10,8 @@
 /* Unclaimed space between the game-thread stack and the fixed RSP buffers. */
 #if defined(VERSION_JP)
 #define RUNTIME_BUFFER_RESERVED_SIZE 0x38860
+#elif defined(VERSION_PAL)
+#define RUNTIME_BUFFER_RESERVED_SIZE 0x37740
 #else
 #define RUNTIME_BUFFER_RESERVED_SIZE 0x37B80
 #endif

@@ -6,6 +6,8 @@
 
 #if defined(VERSION_JP)
 #define DEMO_CAPTURED_HEAP_OFFSET 3296
+#elif defined(VERSION_PAL)
+#define DEMO_CAPTURED_HEAP_OFFSET (-1088)
 #else
 #define DEMO_CAPTURED_HEAP_OFFSET 0
 #endif
